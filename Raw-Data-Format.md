@@ -1,6 +1,4 @@
-# Raw Data Format
-
-These guidelines are for anyone wishing to supply a data set for an SDG indicator.
+> These guidelines are for anyone wishing to supply a data set for an SDG indicator.
 
 ### Column Headings
 
