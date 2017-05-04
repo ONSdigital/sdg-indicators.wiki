@@ -49,3 +49,6 @@ Then if we introduce two levels it would go to something like (values just for i
 |2016	|  |		|1.15 |
 
 The idea is that the plot would start out with the all blank row (at the bottom) and then as you add disaggregations to the plot it would filter to show the right data.
+
+A full size demo data set can be [downloaded here]("data/demo_indicator.csv")
+
