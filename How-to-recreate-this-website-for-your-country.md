@@ -1,4 +1,4 @@
-When [taking a fork](https://help.github.com/articles/fork-a-repo/) of this repository for your own country, you will need to change several things. Eventually a script will be written to handle a lot of these issues for you but until then, it is a very manual process.
+When [taking a fork](https://help.github.com/articles/fork-a-repo/) of this repository for your own country, you will need to change several things. Eventually a script [will be written](https://github.com/datasciencecampus/sdg-indicators/issues/144) to handle a lot of these issues for you but until then, it is a very manual process.
 
 * Change any mentions of “UK” to your country - this can be done using the [global country field](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config.yml#L35)
 * Change [footer.html](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_includes/footer.html)
