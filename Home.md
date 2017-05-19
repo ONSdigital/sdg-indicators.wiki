@@ -4,9 +4,13 @@
 
 * [Guidelines for the raw data format](Raw-Data-Format).
 
-## Guidance for developing this website
+## Guidance for forking (copying) this website
 
 * [Guidelines for forking and setting up the website for your own country](https://github.com/datasciencecampus/sdg-indicators/wiki/How-to-recreate-this-website-for-your-country).
+
+## Guidance for developing this website
+
+* Skills required
 
 ## Additional Information
 
