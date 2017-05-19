@@ -7,3 +7,5 @@ When [taking a fork](https://help.github.com/articles/fork-a-repo/) of this repo
 * Possibly change the repository name [here](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config.yml#L23), [here](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config_prod.yml#L23) and [here](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config_staging.yml#L23) if you rename it
 * Change the organisation name [here](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config.yml#L25), [here](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config_prod.yml#L25) and [here](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config_staging.yml#L25)
 * Change the [development disclaimer](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_includes/components/dev-disclaimer.html)
+
+Further information can be found [here](file:///Users/eastn/Downloads/How.the.UK.have.set.up.their.copy.of.the.US.SDGs.tool.v0_2.pdf) and [here](https://gsa.github.io/sdg-indicators/assets/documents/Quick%20Start%20Guide%2004.28.17.pdf).
