@@ -1,0 +1,76 @@
+# Introduction
+
+When making changes to the website, it is useful to check how those changes look before committing and pushing them to GitHub. In this case, we can build the website locally first. To do this, you will need to have a few tools installed, namely you will need:
+
+* [`Ruby`](https://www.ruby-lang.org/en/downloads/)
+* [`jekyll`](https://jekyllrb.com/docs/installation/)
+* [`html-proofer`](https://github.com/gjtorikian/html-proofer)
+* [`git`](https://git-scm.com/)
+
+Note: `jekyll` and `html-proofer` are ruby gems (see [here](http://guides.rubygems.org/what-is-a-gem/) for more details).
+
+# Installation
+
+The following commands make use of the command line.
+
+## `Ruby`
+
+### Windows
+
+If you are using a Windows device, use the following [link](https://www.ruby-lang.org/en/downloads/) to download and install `Ruby`.
+
+### Mac
+
+Whilst MacOS comes with `Ruby` pre-installed, it is only updated with updates to the system. Therefore on a Mac, we recommend using [`Homebrew`](https://brew.sh/) to manage your installations. To install `Homebrew`, run the following command.
+
+```
+/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+```
+
+Now you are ready to install `Ruby`.
+
+```
+brew install ruby
+```
+
+## Gems
+
+Once you have `Ruby` successfully installed, you are now ready to install the gems. The following commands will work regardless of your operating system.
+
+```
+gem install jekyll -v 3.3.1
+gem install html-proofer
+```
+
+Note: we require the `jekyll` version 3.3.1 installation.
+
+## Git
+
+Note: we will assume you have a GitHub account for this part.
+
+We will need `git` to `clone` your forker copy of the repository. You can download and install `git` from [here](https://git-scm.com/downloads), or if you are using `Homebrew` on a Mac, just use:
+
+```
+brew install git
+```
+
+Once you have `git` installed, you will need to set `git` up by setting your [username](https://help.github.com/articles/setting-your-username-in-git/) and [email address](https://help.github.com/articles/setting-your-email-in-git/).
+
+# Building the site
+
+Once you have the necessary installations, you will be ready to `clone` the website. On the command line, change your directory (`cd`) to the relevant area of your computer where you wish to store the website files and type:
+
+```
+git clone https://github.com/{#NAME}/sdg-indicators.git
+cd sdg-indicators
+```
+
+Where `{#NAME}` is the name of the organisation or user account you have forked the repository to.
+
+At this point we can make the required changes to the site. Once these changes are made, we are ready to build and run the site locally using:
+
+```
+jekyll serve
+```
+
+You should see that `jekyll` provides us with a server address from which we can access the site. Copy and paste this URL into any web browser to see your changes. Remember you will need to `stage`, `commit` and `push` these changes to your master branch on GitHub for others to view them.
