@@ -7,9 +7,9 @@
 [[Development installation instructions]]
 
 ## Data Formats
-[[Raw Data Format]]
+[[Raw data format]]
 
-[[Metadata Format]]
+[[Metadata format]]
 
 ## Other
 [[Differences between the US and UK website]]
