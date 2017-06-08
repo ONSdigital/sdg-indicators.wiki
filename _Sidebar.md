@@ -2,7 +2,7 @@
 [[Introduction]]
 
 ## Development
-[[Required skill set]]
+[[Required skill sets]]
 
 [[How to recreate this website for your country]]
 
