@@ -2,6 +2,8 @@
 [[Introduction]]
 
 ## Development
+[[Required skill set]]
+
 [[How to recreate this website for your country]]
 
 [[Development installation instructions]]
