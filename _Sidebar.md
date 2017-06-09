@@ -5,19 +5,24 @@
 
 [[NRP-roles]]
 
-# Development
+# Initial Set Up
 [[Required skill sets]]
 
-[[How to recreate this website for your country]]
+[How do we create our own NRP?](How do we create our own NRP)
+
+[What do we need to change?](What do we need to change)
 
 [[How to set up Travis]]
 
-[[Development installation instructions]]
-
 # Data Formats
+[[Entering data]]
+
 [[Raw data format]]
 
 [[Metadata format]]
+
+# Development
+[[Development installation instructions]]
 
 # Other
 [[FAQ]]

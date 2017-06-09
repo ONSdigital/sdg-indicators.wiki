@@ -19,7 +19,9 @@ Developing the tool comes in two forms. You may wish to just fork the repo and c
 * Proficiency in git and GitHub
 * Basic web development skills, e.g. HTML, CSS.
 
-In order to change the website on a more significant level, for example add new features, you will need a developer who is knowledgable of:
+In order to change the website on a more significant level, for example adding new features, you will need a developer who is knowledgable of:
 
 * JavaScript
 * Ruby
+
+This is detailed more [here](https://github.com/datasciencecampus/sdg-indicators/wiki/Development-installation-instructions).
