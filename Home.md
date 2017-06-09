@@ -1,5 +1,7 @@
 Welcome to the `sdg-indicators` Wiki!
 
+[[images/SDG_logo_with_UN_emblem.png|alt=SDG_logo]]
+
 The purpose of this Wiki is to disseminate information on the National Reporting Platform (NRP): 
 
 * What is it? 
