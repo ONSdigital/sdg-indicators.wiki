@@ -1,5 +1,5 @@
 # Overview
-[[Home]]
+[Introduction](Home)
 
 ## Development
 [[Required skill sets]]
