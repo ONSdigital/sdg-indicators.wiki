@@ -1,4 +1,4 @@
-Welcome to the `sdg-indicators` Wiki!
+# Welcome to the `sdg-indicators` Wiki!
 
 [[images/SDG_logo_with_UN_emblem.png|alt=SDG_logo]]
 
