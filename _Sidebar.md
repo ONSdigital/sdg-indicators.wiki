@@ -1,6 +1,8 @@
 # Overview
 [Introduction](Home)
 
+[[Quick-start]]
+
 # Development
 [[Required skill sets]]
 
