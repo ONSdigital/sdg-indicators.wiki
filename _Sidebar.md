@@ -1,7 +1,7 @@
 # Overview
 [Introduction](Home)
 
-[[Quick-start]]
+[[About]]
 
 [[NRP-roles]]
 
