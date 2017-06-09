@@ -3,7 +3,7 @@
 
 [[About]]
 
-[[NRP-roles]]
+[[Roles and responsibilities]]
 
 # Initial Set Up
 [[Required skill sets]]
