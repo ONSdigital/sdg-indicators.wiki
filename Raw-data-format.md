@@ -1,13 +1,15 @@
-> These guidelines are for anyone wishing to supply a data set for an SDG indicator.
+# How the Data Format Works
 
-### Column Headings
+These guidelines are for anyone wishing to supply a data set for an SDG indicator.
+
+## Column Headings
 
 * The first row in the csv must be the column names. There can't be any extra rows with information, notes etc.
 * The first column must be `Year`, case sensitive with no extra white space.
 * The last column must be `Value`, case sensitive with no extra white space.
 * Any number of categorical columns may go in between.
 
-### Fields
+## Fields
 
 * `Year` should be integer, unquoted, e.g. `2017`.
 * You do not need to have each year present, and order does not matter.
