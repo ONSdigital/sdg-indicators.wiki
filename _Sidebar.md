@@ -10,6 +10,8 @@
 
 [How do we create our own NRP?](https://github.com/datasciencecampus/sdg-indicators/wiki/How-do-we-create-our-own-NRP)
 
+[[How to set up GitHub Pages]]
+
 [[How to set up Travis]]
 
 [What do we need to change?](https://github.com/datasciencecampus/sdg-indicators/wiki/What-do-we-need-to-change)
