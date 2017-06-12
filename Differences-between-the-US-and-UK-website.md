@@ -7,3 +7,4 @@ Data format | Wide | [Tidy (long)](https://github.com/datasciencecampus/sdg-indi
 Reporting status | Yes | Planned (in progress)
 Languages | English, Spanish | English
 Training materials | Available [here](https://gsa.github.io/sdg-indicators/training/) | In progress [here](https://github.com/datasciencecampus/sdg-indicators/wiki)
+Describe multiple sources | No | Yes

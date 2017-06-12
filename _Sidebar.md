@@ -14,7 +14,7 @@
 
 [[How to set up Travis]]
 
-# Data Formats
+# Data Usage
 [[Entering data]]
 
 [[Raw data format]]
