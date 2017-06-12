@@ -1,4 +1,10 @@
-Once you have forked the repository, you will want to get Travis up and running to ensure the tests for the website are ran. To do this:
+# Introduction
+
+Once you have forked the repository, you will want to get Travis up and running. We use Travis as a continuous integration service to run tests on the code each time a change to the NRP is made and to ensure these tests successfully run. Each time a commit to the code is made, Travis detects this change and begins to build a fresh virtual environment. Within this environment, the code needed to build the website is cloned and from that, the website is built. Tests are then ran on this code to ensure no errors occurred. Performing this process enables us to pick up any errors with the website quicker than we would otherwise.
+
+# Setup
+
+To set up Travis:
 
 * [Sign in to Travis CI](https://travis-ci.org/auth) with your GitHub account, accepting the GitHub [access permissions confirmation](https://docs.travis-ci.com/user/github-oauth-scopes).
 * Once you’re signed in, and we’ve synchronized your repositories from GitHub, go to your [profile page](https://travis-ci.org/profile) and enable Travis CI builds for your fork of the `sdg-indicators` repository.
