@@ -17,8 +17,6 @@
 [What do we need to change?](https://github.com/datasciencecampus/sdg-indicators/wiki/What-do-we-need-to-change)
 
 # Data Usage
-[[Entering data]]
-
 [[Raw data format]]
 
 [[Metadata format]]
