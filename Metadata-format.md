@@ -2,7 +2,9 @@
 
 When editing metadata, the individual fields are associated with a particular tag. This page details what each of those tags represents. This is mostly relevant for developers of the site, but users will also find it useful if they are adding additional "Raw Metadata" in the Prose interface.
 
-# National Metadata
+# Metadata Groups
+
+## National Metadata
 
 | Tag                                 | Description                  |
 |-------------------------------------|------------------------------|
@@ -18,7 +20,7 @@ When editing metadata, the individual fields are associated with a particular ta
 | comments_limitations                | Comments and limitations     |
 | admin_contact_details               | Contact details              |
 
-# Method of Computation Metadata
+## Method of Computation Metadata
 
 | Tag                                  | Description      |
 |--------------------------------------|------------------|
@@ -27,7 +29,7 @@ When editing metadata, the individual fields are associated with a particular ta
 | computation_numerator                | Numerator        |
 | computation_denominator              | Denominator      |
 
-# Global Metadata
+## Global Metadata
 
 | Tag                                 | Description                         |
 |-------------------------------------|-------------------------------------|
@@ -41,7 +43,7 @@ When editing metadata, the individual fields are associated with a particular ta
 | goal_meta_link                      | Link to UN metadata                 |
 | goal_meta_link_text                 | The text to show instead of the URL |
 
-# Data Sources Metadata
+## Data Sources Metadata
 
 These metadata tags for the sources are available for 3 separate sources at the moment (replace the `#` with a 1, 2 or 3).
 
@@ -60,7 +62,7 @@ These metadata tags for the sources are available for 3 separate sources at the 
 | source_contact_#                    | Contact details                                                                       |
 | source_other_info_#                 | Other information                                                                     |
 
-# Graph Metadata
+## Graph Metadata
 
 Some additional tags are available for the graphs, including the graph type and the graph title. Currently only longitudinal graphs are available but more are planned. These tags are experimental. Graph tags do not show up on the web page as metadata; we will use them in the future for setting how a graphic should render, some extra labels etc.
 
