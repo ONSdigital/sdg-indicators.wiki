@@ -1,4 +1,6 @@
-| National Metadata field             | Description |
+# National Metadata
+
+| Field                               | Description |
 |-------------------------------------|-------------|
 | national_indicator_available        |
 | national_indicator_description      |
@@ -12,14 +14,18 @@
 | comments_limitations                |
 | admin_contact_details               |
 
-| Method of Computation Metadata field | Description |
+# Method of Computation Metadata
+
+| Field                                | Description |
 |--------------------------------------|-------------|
 | computation_units                    |
 | computation_calculations             |
 | computation_numerator                |
 | computation_denominator              |
 
-| Global Metadata field               | Description |
+# Global Metadata
+
+| Field                               | Description |
 |-------------------------------------|-------------|
 | indicator_name                      |
 | indicator                           |
@@ -31,7 +37,11 @@
 | goal_meta_link                      |
 | goal_meta_link_text                 |
 
-| Source Metadata field               | Description |
+# Data Sources Metadata
+
+These metadata tags for the sources are available for 3 separate sources at the moment (replace the `#` with a 1, 2 or 3).
+
+| Field                               | Description |
 |-------------------------------------|-------------|
 | source_active_#                     |
 | source_organisation_#               |
@@ -46,8 +56,11 @@
 | source_contact_#                    |
 | source_other_info_#                 |
 
-| Graph Metadata field                | Description |
+# Graph Metadata
+
+Some additional 
+
+| Field                               | Description |
 |-------------------------------------|-------------|
-| data_edge_list                      |
 | graph_type                          |
 | graph_title                         |
