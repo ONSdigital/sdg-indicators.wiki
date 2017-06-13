@@ -1,3 +1,41 @@
-WORK IN PROGRESS
-
-URLs are any field that contain `_url` or `_link` in their name. For example `source_url_1` or `goal_meta_link`. These will be treated differently when the page is rendered. A corresponding text field will be the visible text and the url/link part will go into an anchor tag. So `source_url_1` will go with `source_url_text_1` etc.
+| Metadata field                   | Description |
+|----------------------------------|-------------|
+indicator_name                     |
+indicator                          |
+target                             |
+target_id                          |
+indicator_definition               |
+un_designated_tier                 |
+un_custodial_agency                |
+goal_meta_link                     |
+goal_meta_link_text                |
+national_indicator_available       |
+national_indicator_description     |
+national_indicator_periodicity     |
+national_earliest_available_data   |
+national_geographical_coverage     |
+admin_release_date                 |
+admin_next_release                 |
+admin_statistical_classification   |
+computation_disaggregation         |
+comments_limitations               |
+admin_contact_details              |
+computation_units                  |
+computation_calculations           |
+computation_numerator              |
+computation_denominator            |
+source_active_#                    |
+source_organisation_#              |
+source_periodicity_#               |
+source_earliest_available_#        |
+source_geographical_coverage_#     |
+source_url_#                       |
+source_url_text_#                  |
+source_release_date_#              |
+source_next_release_#              |
+source_statistical_classification_#|
+source_contact_#                   |
+source_other_info_#                |
+data_edge_list                     |
+graph_type                         |
+graph_title                        |
