@@ -62,7 +62,7 @@ These metadata tags for the sources are available for 3 separate sources at the 
 
 # Graph Metadata
 
-Some additional tags are available for the graphs, including the graph type and the graph title. Currently only longitudinal graphs are available but more are planned.
+Some additional tags are available for the graphs, including the graph type and the graph title. Currently only longitudinal graphs are available but more are planned. These tags are experimental.
 
 | Tag                                 | Description                        |
 |-------------------------------------|------------------------------------|
