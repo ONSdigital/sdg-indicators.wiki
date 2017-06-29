@@ -12,9 +12,9 @@
 
 [[How to set up GitHub Pages]]
 
-[[How to set up Travis]]
-
 [What do we need to change?](https://github.com/datasciencecampus/sdg-indicators/wiki/What-do-we-need-to-change)
+
+[[How to set up Travis]]
 
 # Data Usage
 [[Raw data format]]

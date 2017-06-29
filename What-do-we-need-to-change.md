@@ -1,12 +1,76 @@
-When [taking a fork](https://help.github.com/articles/fork-a-repo/) of this repository for your own country, you will need to change several things. Eventually a script [will be written](https://github.com/datasciencecampus/sdg-indicators/issues/144) to handle a lot of these issues for you but until then, it is a very manual process.
+# Introduction
 
-* Change any mentions of “UK” to your country - this can be done using the [global country field](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config.yml#L35)
-* Change [footer.html](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_includes/footer.html)
-* [Change favicons](https://github.com/datasciencecampus/sdg-indicators/tree/gh-pages/assets/img/favicons) to your country's flag
-* Reset [data](https://github.com/datasciencecampus/sdg-indicators/tree/gh-pages/data) and [metadata](https://github.com/datasciencecampus/sdg-indicators/tree/gh-pages/_indicators) so they are blank
-* Possibly change the repository name [here](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config.yml#L23), [here](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config_prod.yml#L23) and [here](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config_staging.yml#L23) if you rename it
-* Change the organisation name [here](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config.yml#L25), [here](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config_prod.yml#L25) and [here](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config_staging.yml#L25)
-* Change the [development disclaimer](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_includes/components/dev-disclaimer.html)
-* Set up Travis
+When [taking a fork](https://help.github.com/articles/fork-a-repo/) of this repository for your own country, you will need to change several things. Some of these tasks have been 
 
 Further information can be found [here](https://github.com/datasciencecampus/sdg-indicators/files/861443/How.the.UK.have.set.up.their.copy.of.the.US.SDGs.tool.v0_2.pdf) and [here](https://gsa.github.io/sdg-indicators/assets/documents/Quick%20Start%20Guide%2004.28.17.pdf).
+
+# Scripted Changes
+
+There are two scripts written to help you deal with some of the changes automatically. These are detailed below.
+
+## Requirements
+
+The user should first ensure their system has `python3` installed. Open the command line and type
+
+```
+python --version
+```
+
+If it is not installed, go and install it [from here](https://www.python.org/downloads/), otherwise, at the command line change directory (`cd`) into the `scripts` folder of the repository and run
+
+```
+pip install -r requirements.txt
+```
+
+This will install the relevant Python modules needed. 
+
+## Resetting the Data
+
+Once the requirements are installed, the user can reset the csv files stored in `/data`. This can be done by typing
+
+```
+python3 ./reset_csvs.py
+```
+
+We use a default dataset as a temporary placeholder.
+
+## Resetting the `_config*` Files
+
+Within the `_config*` files, we must change the following:
+
+* The global country name
+* The global country adjective
+* The repository name (optional)
+* The GitHub organisation name
+
+In order to reset the 3 config files ([`_config.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config.yml), [`_config_prod.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config_prod.yml) and [`_config_staging.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config_staging.yml)), the user can use the `reset_yaml` function. The usage is as follows:
+
+```
+reset_yaml [-h] -f FILE [-r REPO] [-n NAME] [-a ADJECTIVE] [-o ORG]
+```
+
+At the command line, type
+
+```
+python3 ./change_configs.py ...
+```
+
+where `...` represents some of the following options:
+
+```
+-h, --help                           show this help message and exit
+-f FILE, --file FILE                 str: The file name.
+-r REPO, --repo REPO                 str: The new repository name
+-n NAME, --name NAME                 str: The new country name
+-a ADJECTIVE, --adjective ADJECTIVE  str: The new country adjective
+-o ORG, --org ORG                    str: The new organisation name
+```
+
+# Manual Changes
+
+The following additional changes require more manual input.
+
+* Change [footer.html](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_includes/footer.html)
+* [Change favicons](https://github.com/datasciencecampus/sdg-indicators/tree/gh-pages/assets/img/favicons) to your country's flag
+* Change the [development disclaimer](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_includes/components/dev-disclaimer.html)
+* [Set up Travis](https://github.com/datasciencecampus/sdg-indicators/wiki/How-to-set-up-Travis)
