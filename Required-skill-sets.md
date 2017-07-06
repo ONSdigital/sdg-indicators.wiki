@@ -1,6 +1,6 @@
 # Introduction
 
-The purpose of this Wiki entry is to describe the necessary skill sets required for three separate taks:
+The purpose of this Wiki entry is to describe the necessary skill sets required for three separate tasks:
 
 * Providing and managing data
 * Forking the repository and basic tool set up
