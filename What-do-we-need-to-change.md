@@ -66,6 +66,8 @@ where `...` represents some of the following options:
 -o ORG, --org ORG                    str: The new organisation name
 ```
 
+> Note: The `FILE` argument will need to be specified as the folder level above, e.g. `../_config.yml`.
+
 # Manual Changes
 
 The following additional changes require more manual input.
