@@ -68,6 +68,12 @@ where `...` represents some of the following options:
 
 > Note: The `FILE` argument will need to be specified as the folder level above, e.g. `../_config.yml`.
 
+An example would be
+
+```
+python3 ./change_configs.py -f ../_config.yml -n Kenya -a Kenyan -o my_org -r my_repo
+```
+
 # Manual Changes
 
 The following additional changes require more manual input.
