@@ -1,6 +1,6 @@
 # Introduction
 
-Once you have forked the repository, you will want to get Travis up and running. We use Travis as a continuous integration service to run tests on the code each time a change to the NRP is made and to ensure these tests successfully run. Each time a commit to the code is made, Travis detects this change and begins to build a fresh virtual environment. Within this environment, the code needed to build the website is cloned and from that, the website is built. Tests are then ran on this code to ensure no errors occurred. Performing this process enables us to pick up any errors with the website quicker than we would otherwise.
+Once you have forked the repository, you will want to get [Travis](https://travis-ci.org/) up and running. We use Travis as a continuous integration service to run tests on the code each time a change to the NRP is made and to ensure these tests successfully run. Each time a commit to the code is made (and pushed to GitHub if you make those changes on a local machine), Travis detects this change and begins to build a fresh virtual environment. Within this environment, the code needed to build the website is cloned and from that, the website is built. Tests are then ran on this code to ensure no errors occurred. Performing this process enables us to pick up any errors with the website quicker than we would otherwise.
 
 # Setup
 
