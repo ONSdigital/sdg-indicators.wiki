@@ -74,3 +74,11 @@ jekyll serve
 ```
 
 You should see that `jekyll` provides us with a server address from which we can access the site. Copy and paste this URL into any web browser to see your changes. Remember you will need to `stage`, `commit` and `push` these changes to your master branch on GitHub for others to view them.
+
+# Checking this wiki
+
+Note that there is a script built to run `htmlproofer` on this wiki. Simply `clone` the wiki to your local desktop to find the script in `/scripts`. To run the tests, run:
+
+```
+sh scripts/check_md.sh
+```
