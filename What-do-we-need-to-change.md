@@ -1,6 +1,6 @@
 # Introduction
 
-When [taking a fork](https://help.github.com/articles/fork-a-repo/) of this repository for your own country, you will need to change several things. Some of these tasks have been 
+When [taking a fork](https://help.github.com/articles/fork-a-repo/) of this repository for your own country, you will need to change several things. Some of these tasks have been automated but others are manual tasks.
 
 Further information can be found [here](https://github.com/datasciencecampus/sdg-indicators/files/861443/How.the.UK.have.set.up.their.copy.of.the.US.SDGs.tool.v0_2.pdf) and [here](https://gsa.github.io/sdg-indicators/assets/documents/Quick%20Start%20Guide%2004.28.17.pdf).
 
@@ -36,7 +36,7 @@ We use a default dataset as a temporary placeholder.
 
 ## Resetting the `_config*` Files
 
-Within the `_config*` files, we must change the following:
+The repository contains three separate `_config*` files ([`_config.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config.yml), [`_config_prod.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config_prod.yml) and [`_config_staging.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config_staging.yml)) which contain various configurations for the website. Within the `_config*` files, we must change the following:
 
 * The global country name
 * The global country adjective
@@ -49,7 +49,7 @@ In order to reset the 3 config files ([`_config.yml`](https://github.com/datasci
 reset_yaml [-h] -f FILE [-r REPO] [-n NAME] [-a ADJECTIVE] [-o ORG]
 ```
 
-At the command line, type
+For each `_config*.yml` file, at the command line type
 
 ```
 python3 ./change_configs.py ...
@@ -73,6 +73,8 @@ An example would be
 ```
 python3 ./change_configs.py -f ../_config.yml -n Kenya -a Kenyan -o my_org -r my_repo
 ```
+
+Once you had made these changes, don't forget to `commit` and `push` them to GitHub to kick of the website build.
 
 # Manual Changes
 
