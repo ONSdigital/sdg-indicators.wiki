@@ -19,6 +19,16 @@ The following commands make use of the command line.
 
 If you are using a Windows device, use the following [link](https://www.ruby-lang.org/en/downloads/) to download and install `Ruby`.
 
+### Ubuntu
+
+```
+sudo apt-get install software-properties-common
+sudo apt-add-repository ppa:brightbox/ruby-ng
+sudo apt-get update
+sudo apt-get install ruby2.2 ruby2.2-dev
+sudo gem update install --system
+```
+
 ### Mac
 
 Whilst MacOS comes with `Ruby` pre-installed, it is only updated with updates to the system. Therefore on a Mac, we recommend using [`Homebrew`](https://brew.sh/) to manage your installations. To install `Homebrew`, run the following command.
