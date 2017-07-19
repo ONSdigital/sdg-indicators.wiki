@@ -34,22 +34,22 @@ python3 ./reset_csvs.py
 
 We use a default dataset as a temporary placeholder.
 
-## Resetting the `_config*` Files
+## Resetting the `_config.yml` File
 
-The repository contains three separate `_config*` files ([`_config.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config.yml), [`_config_prod.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config_prod.yml) and [`_config_staging.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config_staging.yml)) which contain various configurations for the website. Within the `_config*` files, we must change the following:
+The repository contains a [`_config.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config.yml) which contain various configurations for the website. Within this file, we must change the following:
 
 * The global country name
 * The global country adjective
 * The repository name (optional)
 * The GitHub organisation name
 
-In order to reset the 3 config files ([`_config.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config.yml), [`_config_prod.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config_prod.yml) and [`_config_staging.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config_staging.yml)), the user can use the `reset_yaml` function. The usage is as follows:
+In order to reset the config file, the user can use the `reset_yaml` function. The usage is as follows:
 
 ```
 reset_yaml [-h] -f FILE [-r REPO] [-n NAME] [-a ADJECTIVE] [-o ORG]
 ```
 
-For each `_config*.yml` file, at the command line type
+For the file, at the command line type
 
 ```
 python3 ./change_configs.py ...
@@ -67,6 +67,8 @@ where `...` represents some of the following options:
 ```
 
 > Note: The `FILE` argument will need to be specified as the folder level above, e.g. `../_config.yml`.
+
+> Further note: There used to be three config files which is why there is a `--file` argument.
 
 An example would be
 
