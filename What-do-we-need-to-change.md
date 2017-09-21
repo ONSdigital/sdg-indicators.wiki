@@ -16,7 +16,7 @@ The user should first ensure their system has `python3` installed. Open the comm
 python --version
 ```
 
-If it is not installed, go and install it [from here](https://www.python.org/downloads/), otherwise, at the command line change directory (`cd`) into the `scripts` folder of the repository and run
+If it is not installed, go and install it [from here](https://www.python.org/downloads/), otherwise, at the command line change directory (`cd`) into the `scripts/reset` folder of the repository and run
 
 ```
 pip install -r requirements.txt
