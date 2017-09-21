@@ -23,7 +23,7 @@ In order to change the website on a more significant level, for example adding n
 
 * JavaScript
 
-experience with the following would be useful
+Experience with the following would be useful
 
 * Jekyll for static site generation
 * Travis CI
