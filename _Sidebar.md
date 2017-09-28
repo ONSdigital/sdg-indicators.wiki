@@ -21,6 +21,8 @@
 
 [[Metadata format]]
 
+[[Permissions for Adding Data]]
+
 # Development
 [[Development installation instructions]]
 
