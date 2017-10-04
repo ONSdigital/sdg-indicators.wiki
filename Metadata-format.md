@@ -62,11 +62,20 @@ These metadata tags for the sources are available for 3 separate sources at the 
 | source_contact_#                    | Contact details                                                                       |
 | source_other_info_#                 | Other information                                                                     |
 
+## Data Info
+
+These are not displayed on the website but affect how it is laid out.
+
+| Tag                                 | Description                        |
+|-------------------------------------|------------------------------------|
+| reporting_status                    | One of `notstarted` (red), `inprogress` (amber), or `complete` (green). |
+| data_non_statistical                | `true` or `false` flag. Non-statistical data does not have csv or graphs. |
+
 ## Graph Metadata
 
 Some additional tags are available for the graphs, including the graph type and the graph title. Currently only longitudinal graphs are available but more are planned. These tags are experimental. Graph tags do not show up on the web page as metadata; we will use them in the future for setting how a graphic should render, some extra labels etc.
 
 | Tag                                 | Description                        |
 |-------------------------------------|------------------------------------|
-| graph_type                          | One of `Longitudinal` or `Bar`     |
+| graph_type                          | One of `line` or `bar`     |
 | graph_title                         | The title to be shown on the graph |
