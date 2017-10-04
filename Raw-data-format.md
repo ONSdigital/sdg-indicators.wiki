@@ -15,7 +15,7 @@ These guidelines are for anyone wishing to supply a data set for an SDG indicato
 * You do not need to have each year present, and order does not matter.
 * `Value` should always be numeric (no notes, or < symbols etc), or blank (signifies missing).
 * If a cell is blank (missing) this means aggregated over. So in the example below the first row is disaggregated by Grade=A, then Grade=B, and the last one is missing, which means “Both”. The blanks in the Fruit field mean “All fruits”. So blank in general means “all”.
-* There must not be trailing white-space in any categorical field.
+* There must not be trailing white-space in any categorical field. So "A Word" is OK, but "A   " is not.
       
 | Year|	Grade|	Fruit|	Value|
 |:----|:----|:--------|------:|
