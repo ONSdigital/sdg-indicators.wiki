@@ -67,6 +67,12 @@ brew install git
 
 Once you have `git` installed, you will need to set `git` up by setting your [username](https://help.github.com/articles/setting-your-username-in-git/) and [email address](https://help.github.com/articles/setting-your-email-in-git/).
 
+## Python 3
+
+The easiest way to install Python for Mac and Windows is the [Anaconda distribution.](https://www.anaconda.com/download/). Make sure to download version 3.x.
+
+For Linux you may get away with installing just the packages you need: `python3`, `pip3`, `python3-pandas`.
+
 # Building the site
 
 Once you have the necessary installations, you will be ready to `clone` the website. On the command line, change your directory (`cd`) to the relevant area of your computer where you wish to store the website files and type:
