@@ -6,7 +6,7 @@ When making changes to the website, it is useful to check how those changes look
 * [`jekyll`](https://jekyllrb.com/docs/installation/)
 * [`html-proofer`](https://github.com/gjtorikian/html-proofer)
 * [`git`](https://git-scm.com/)
-* [\python3`](https://www.anaconda.com/download/)
+* [`python3`](https://www.anaconda.com/download/)
 
 Note: `jekyll` and `html-proofer` are ruby gems (see [here](http://guides.rubygems.org/what-is-a-gem/) for more details).
 
