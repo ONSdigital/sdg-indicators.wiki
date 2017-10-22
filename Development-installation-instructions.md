@@ -26,7 +26,7 @@ If you are using a Windows device, use the following [link](https://www.ruby-lan
 sudo apt-get install software-properties-common
 sudo apt-add-repository ppa:brightbox/ruby-ng
 sudo apt-get update
-sudo apt-get install ruby2.2 ruby2.2-dev
+sudo apt-get install ruby2.4 ruby2.4-dev
 sudo gem update install --system
 ```
 
@@ -49,11 +49,11 @@ brew install ruby
 Once you have `Ruby` successfully installed, you are now ready to install the gems. The following commands will work regardless of your operating system.
 
 ```
-gem install jekyll -v 3.3.1
-gem install html-proofer
+gem install bundler
+bundle install
 ```
 
-Note: we require the `jekyll` version 3.3.1 installation.
+The `bundler` will install the package versions as listed in the `Gemfile`.
 
 ## Git
 
@@ -69,9 +69,11 @@ Once you have `git` installed, you will need to set `git` up by setting your [us
 
 ## Python 3
 
-The easiest way to install Python for Mac and Windows is the [Anaconda distribution.](https://www.anaconda.com/download/). Make sure to download version 3.x.
+The easiest way to install Python for Mac and Windows is the [Anaconda distribution](https://www.anaconda.com/download/). Make sure to download version 3.
 
-For Linux you may get away with installing just the packages you need: `python3`, `pip3`, `python3-pandas`.
+For Linux you may get away with installing just the packages you need: `python3`, `python3-yaml`, `python3-pandas`.
+
+The pre-processing works fine for version anything greater than or equal to 3.4. There are [conda environment](https://conda.io/docs/user-guide/tasks/manage-environments.html) files in `scripts/build` if you want to match the build environment closely.
 
 # Building the site
 
@@ -87,7 +89,7 @@ Where `{#NAME}` is the name of the organisation or user account you have forked 
 At this point we can make the required changes to the site. Once these changes are made, we are ready to build and run the site locally using:
 
 ```
-jekyll serve
+bundle exec jekyll serve
 ```
 
 You should see that `jekyll` provides us with a server address from which we can access the site. Copy and paste this URL into any web browser to see your changes. Remember you will need to `stage`, `commit` and `push` these changes to your master branch on GitHub for others to view them.
