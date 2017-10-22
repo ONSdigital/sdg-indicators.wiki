@@ -26,6 +26,8 @@
 # Development
 [[Development installation instructions]]
 
+[[Building on Travis]]
+
 # Other
 [[FAQ]]
 
