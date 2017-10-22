@@ -96,7 +96,7 @@ You should see that `jekyll` provides us with a server address from which we can
 
 # Checking this wiki
 
-Note that there is a script built to run `htmlproofer` on this wiki. Simply `clone` the wiki to your local desktop to find the script in `/scripts`. To run the tests, run:
+Note that there is a script built to run `htmlproofer` on this wiki. Simply [`clone` the wiki](https://help.github.com/articles/adding-and-editing-wiki-pages-locally/) to your local desktop to find the script in `/scripts`. To run the tests, run:
 
 ```
 sh scripts/check_md.sh
