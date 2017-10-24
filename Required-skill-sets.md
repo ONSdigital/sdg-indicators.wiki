@@ -27,7 +27,6 @@ Experience with the following would be useful:
 
 * Jekyll for static site generation
 * Travis CI
-* Ruby
 * Python
 
 This is detailed more [here](https://github.com/datasciencecampus/sdg-indicators/wiki/Development-installation-instructions).
