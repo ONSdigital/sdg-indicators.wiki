@@ -26,7 +26,9 @@
 # Development
 [[Development installation instructions]]
 
-[[Building on Travis]]
+[[Manual Deployment]]
+
+[[Deploying with Travis]]
 
 # Other
 [[FAQ]]
