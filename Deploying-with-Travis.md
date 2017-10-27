@@ -19,3 +19,11 @@ The UK version of this reporting platform uses [Travis](https://travis-ci.org/) 
 To deploy to production from staging we want to merge the `develop` branch into `master`. From the front page make sure you have `develop` selected and choose "New Pull Request"
 
 ![New Pull Request](img/deploy01.JPG)
+
+Because this is a fork of the [GSA](https://github.com/GSA/sdg-indicators) version you'll need to be careful to change the base fork:
+
+![Change base fork](img/deploy02.JPG)
+
+and branch
+
+![Change base branch](img/deploy03.JPG)
