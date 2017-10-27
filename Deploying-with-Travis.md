@@ -34,7 +34,7 @@ Now create a new pull request
 
 Edit message and create
 
-![Edit Pull Request Message](img/deploy04.JPG)
+![Edit Pull Request Message](img/deploy05.JPG)
 
 Because master has merge commits we need to add those onto develop before we can merge. Click the "Update Branch" button
 
