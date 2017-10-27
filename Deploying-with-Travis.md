@@ -24,6 +24,22 @@ Because this is a fork of the [GSA](https://github.com/GSA/sdg-indicators) versi
 
 ![Change base fork](img/deploy02.JPG)
 
-and branch
+and branch. We're ddeploying to **master**
 
 ![Change base branch](img/deploy03.JPG)
+
+Now create a new pull request
+
+![Create Pull Request](img/deploy04.JPG)
+
+Edit message and create
+
+![Edit Pull Request Message](img/deploy04.JPG)
+
+Because master has merge commits we need to add those onto develop before we can merge. Click the "Update Branch" button
+
+![Update Branch](img/deploy06.JPG)
+
+Wait for checks to complete (up to 10 minutes) and hit merge. **Caution: this will trigger the final deployment**
+
+![Merge](img/deploy08.JPG)
