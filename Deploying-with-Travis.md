@@ -18,4 +18,4 @@ The UK version of this reporting platform uses [Travis](https://travis-ci.org/) 
 
 To deploy to production from staging we want to merge the `develop` branch into `master`. From the front page make sure you have `develop` selected and choose "New Pull Request"
 
-
+![New Pull Request](img/deploy01.JPG)
