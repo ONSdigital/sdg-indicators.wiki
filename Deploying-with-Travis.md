@@ -40,7 +40,9 @@ Because master has merge commits we need to add those onto develop before we can
 
 ![Update Branch](img/deploy06.JPG)
 
-Wait for checks to complete (up to 10 minutes) and hit merge. **Caution: this will trigger the final deployment**
+Wait for checks to complete (up to 10 minutes) and hit merge.
+
+ **Caution: this will trigger the final deployment**
 
 ![Merge](img/deploy08.JPG)
 
