@@ -47,3 +47,5 @@ Wait for checks to complete (up to 10 minutes) and hit merge.
 ![Merge](img/deploy08.JPG)
 
 This will trigger another build and when that's complete the website deploys to production. This can take ~10 minutes
+
+![Animation of entire process](img/animation.gif)
