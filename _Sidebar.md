@@ -26,7 +26,7 @@
 # Development
 [[Development installation instructions]]
 
-[[Manual Deployment]]
+[[Deploying to GitHub Pages]]
 
 [[Deploying with Travis]]
 
