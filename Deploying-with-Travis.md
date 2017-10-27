@@ -24,7 +24,7 @@ Because this is a fork of the [GSA](https://github.com/GSA/sdg-indicators) versi
 
 ![Change base fork](img/deploy02.JPG)
 
-and branch. We're ddeploying to **master**
+and branch. We're deploying to **master**
 
 ![Change base branch](img/deploy03.JPG)
 
