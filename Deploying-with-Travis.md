@@ -6,11 +6,11 @@ Our setup has two deployed websites. One is "Staging" and, whilst publicly acces
 
 ### Staging
 
-We use the `gh-pages` branch of the main repository to serve a staging version of the website. This is accessible on `https:://<yourorgname>.github.io/sdg-indicators. We build this website using the `_config.yml` configuration in the main repo.
+The `develop` branch of our repository deploys to the `gh-pages` branch of the same repository to serve a staging version of the website. This is accessible on `https:://<yourorgname>.github.io/sdg-indicators`. We build this website using the `_config.yml` configuration in the main repo. When pull requests are accepted to `develop` this triggers builds that automatically deploy to staging.
 
 ### Production
 
-For production we push the code to another location via [SSH](https://en.wikipedia.org/wiki/Secure_Shell). 
+The `master` branch is the branch that holds production code. When this branch successfully builds the results are pushed to another location via [SSH](https://en.wikipedia.org/wiki/Secure_Shell). The website builds using the `_config_prod.yml` variant of the configuration.
 
 ## Setup
 
