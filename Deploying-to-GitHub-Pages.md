@@ -58,3 +58,7 @@ Finally clean up
 ```sh
 rm -r out
 ```
+
+## Automating this process
+
+If you are interested in automating this process, look at the documentation for [[Deploying with Travis]]
