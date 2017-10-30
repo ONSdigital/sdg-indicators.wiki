@@ -22,3 +22,33 @@ This will build the website into the `_site` directory.
 
 ## Pushing to `gh-pages`
 
+For the project root we'll make a new clone of the website in an `out` directory and copy the built website into there.
+
+```sh 
+git clone git@github.com/<orgname>/sdg-indicators out
+cd out
+git checkout gh-pages
+cd ..
+```
+
+Now you need to remove everything in here (except for the `.git` info itself) and copy in the recently built website:
+
+```sh
+# make sure you're in the out directory
+rm -rf out/**/*
+cp -r _site/* out/
+```
+
+Commit the updated version of the website
+
+```sh
+cd out
+git add -A .
+git commit -m "<your commit message here"
+```
+
+Finally we push back to `gh-pages`, this will deploy the website on GitHub
+
+```sh
+git push origin gh-pages
+```
