@@ -16,7 +16,7 @@ The `master` branch is the branch that holds production code. When this branch s
 
 ## Setup
 
-.travis.yml
+The building and checking component of our setup is controlled via the `[.travis.yml](https://github.com/datasciencecampus/sdg-indicators/blob/develop/.travis.yml)` file in the root of the repository. Whenever `master` or `develop` changes, or a pull request made in to them, then a build is triggered on Travis. See [[How to set up Travis]] for how to configure Travis for your organisation.
 
 [GitHub on deploy keys](https://developer.github.com/v3/guides/managing-deploy-keys/#deploy-keys)
 
