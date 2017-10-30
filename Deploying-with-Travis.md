@@ -2,9 +2,15 @@ The UK version of this reporting platform uses [Travis](https://travis-ci.org/) 
 
 ## Overview
 
+Our setup has two deployed websites. One is "Staging" and, whilst publicly accessible, is hidden from google searches and not generally advertised. The other is "Production", where we push the public version of the website to another location.
+
 ### Staging
 
+We use the `gh-pages` branch of the main repository to serve a staging version of the website. This is accessible on `https:://<yourorgname>.github.io/sdg-indicators. We build this website using the `_config.yml` configuration in the main repo.
+
 ### Production
+
+For production we push the code to another location via [SSH](https://en.wikipedia.org/wiki/Secure_Shell). 
 
 ## Setup
 
