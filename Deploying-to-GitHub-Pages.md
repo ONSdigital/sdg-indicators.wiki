@@ -52,3 +52,9 @@ Finally we push back to `gh-pages`, this will deploy the website on GitHub
 ```sh
 git push origin gh-pages
 ```
+
+Finally clean up
+
+```sh
+rm -r out
+```
