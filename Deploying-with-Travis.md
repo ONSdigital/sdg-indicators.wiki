@@ -1,6 +1,6 @@
 The UK version of this reporting platform uses [Travis](https://travis-ci.org/) to manage the building, checking, and deployment of the website. Setting this up requires generating and correctly placing SSH keys. As a first step you may prefer to follow the [[Deploying to GitHub Pages]] instructions.
 
-If you're just interested in the code then look at the contents of `scripts/deploy`. Most of the deployment should work without much adjustment from our setup. However, several environment variables and keys need setting and cannot be copied.
+If you're just interested in the code then look at the contents of `scripts/deploy`.
 
 ## Overview
 
