@@ -1,13 +1,13 @@
 This Wiki entry details the differences between the US and UK National Reporting Platforms (NRP).
 
-Description | US NRP | UK NRP
+Description | UK NRP | US NRP
 --------|--------|--------
-Website | [Link](https://gsa.github.io/sdg-indicators/) | [Link](https://datasciencecampus.github.io/sdg-indicators/)
-Interactive data filter | ❌ No | ✅ Yes
-Charts for disaggregated data | ❌ No | ✅ Yes
-Search functionality | ❌ No | ✅ Yes
-Data format | Wide | [Long ('Tidy')](https://github.com/datasciencecampus/sdg-indicators/wiki/Raw-Data-Format)
-Multiple Languages | ✅ | ❌ English only
-Describe multiple data sources | ❌ No | ✅ Yes
-Testing | ❌ No | ✅ Yes (csv format checking and [`html-proofer`](https://github.com/gjtorikian/html-proofer))
-Training materials | ✅ Available [here](https://gsa.github.io/sdg-indicators/training/) | ✅ Available [here](https://github.com/datasciencecampus/sdg-indicators/wiki)
+Website | [Link](https://sustainabledevelopment-uk.github.io/) | [Link](https://sdg.data.gov/)
+Interactive data filter | ✅ Yes | ❌ No
+Charts for disaggregated data | ✅ Yes | ❌ No
+Search functionality | ✅ Yes | ❌ No
+Data format | Long ('Tidy')](https://github.com/datasciencecampus/sdg-indicators/wiki/Raw-Data-Format) | Wide
+Multiple Languages | ❌ English only | ✅
+Describe multiple data sources | ✅ Yes | ❌ No
+Testing | ✅ Yes (csv format checking and [`html-proofer`](https://github.com/gjtorikian/html-proofer)) | ❌ No 
+Training materials | ✅ Available [here](https://github.com/datasciencecampus/sdg-indicators/wiki) | ✅ Available [here](https://sdg.data.gov/training/)
