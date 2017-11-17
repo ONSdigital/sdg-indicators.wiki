@@ -6,8 +6,8 @@ Website | [Link](https://gsa.github.io/sdg-indicators/) | [Link](https://datasci
 Interactive data filter | ❌ No | ✅ Yes
 Charts for disaggregated data | ❌ No | ✅ Yes
 Search functionality | ❌ No | ✅ Yes
-Data format | Wide | [Tidy (long)](https://github.com/datasciencecampus/sdg-indicators/wiki/Raw-Data-Format)
-Multiple Languages | ✅ English, Spanish | ❌ English only
-Training materials | ✅ Available [here](https://gsa.github.io/sdg-indicators/training/) | ✅ Available [here](https://github.com/datasciencecampus/sdg-indicators/wiki)
+Data format | Wide | [Long ('Tidy')](https://github.com/datasciencecampus/sdg-indicators/wiki/Raw-Data-Format)
+Multiple Languages | ✅ | ❌ English only
 Describe multiple data sources | ❌ No | ✅ Yes
 Testing | ❌ No | ✅ Yes (csv format checking and [`html-proofer`](https://github.com/gjtorikian/html-proofer))
+Training materials | ✅ Available [here](https://gsa.github.io/sdg-indicators/training/) | ✅ Available [here](https://github.com/datasciencecampus/sdg-indicators/wiki)
