@@ -1,4 +1,4 @@
-This Wiki entry details the differences between the US and UK National Reporting Platforms (NRP).
+This Wiki entry details the differences between the UK and US National Reporting Platforms (NRP).
 
 Description | [UK NRP](https://sustainabledevelopment-uk.github.io/) | [US NRP](https://sdg.data.gov/)
 --------|--------|--------
