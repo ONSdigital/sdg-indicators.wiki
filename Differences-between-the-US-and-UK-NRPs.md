@@ -1,6 +1,6 @@
 This Wiki entry details the differences between the US and UK National Reporting Platforms (NRP).
 
-Description | UK NRP | US NRP
+Description | UK | US
 --------|--------|--------
 Website | [Link](https://sustainabledevelopment-uk.github.io/) | [Link](https://sdg.data.gov/)
 Data format | [Long ('Tidy')](https://github.com/datasciencecampus/sdg-indicators/wiki/Raw-Data-Format) | Wide
