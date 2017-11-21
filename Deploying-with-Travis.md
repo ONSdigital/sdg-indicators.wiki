@@ -1,4 +1,4 @@
-The UK version of this reporting platform uses [Travis](https://travis-ci.org/) to manage the building, checking, and deployment of the website. Setting this up requires generating and correctly placing SSH keys. As a first step you may prefer to follow the [[Deploying to GitHub Pages]] instructions.
+The UK version of this reporting platform uses [Travis](https://travis-ci.org/) to manage the building, checking, and deployment of the website. Setting this up requires generating and correctly placing SSH keys. As a first step you may prefer to follow the [[Deploying to GitHub Pages]] instructions. You can see [our Travis deployment here](https://travis-ci.org/datasciencecampus/sdg-indicators)
 
 If you're just interested in the code then look at the contents of `scripts/deploy`.
 
@@ -10,11 +10,14 @@ Our setup has two deployed websites. One is "Staging" and, whilst publicly acces
 
 ### Staging
 
-The `develop` branch of our repository deploys to the `gh-pages` branch of the same repository to serve a staging version of the website. This is accessible on `https:://<yourorgname>.github.io/sdg-indicators`. We build this website using the `_config.yml` configuration in the main repo. When pull requests are accepted to `develop` this triggers builds that automatically deploy to staging.
+The `develop` branch of our repository deploys to the `gh-pages` branch of the same repository to serve a staging version of the website. This is accessible on `https:://<yourorgname>.github.io/sdg-indicators`. We build this website using the `_config.yml` configuration in the main repo. When pull requests are accepted to `develop` this triggers builds running the [deploy_staging.sh](https://github.com/datasciencecampus/sdg-indicators/blob/develop/scripts/deploy/deploy_staging.sh) script, which deploys back to your gh-pages branch. This should be the first site you get up and running.
+
 
 ### Production
 
 The `master` branch is the branch that holds production code. When this branch successfully builds the results are pushed to another location via [SSH](https://en.wikipedia.org/wiki/Secure_Shell). The website builds using the `_config_prod.yml` variant of the configuration.
+
+You need to [set an environment variable](https://docs.travis-ci.com/user/environment-variables/) in the Travis settings, or in the travis.yml file, with the location of your production site. This variable must be called `TARGET_REPO` and is the location of a git repository.
 
 ## Setup
 
