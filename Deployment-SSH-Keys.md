@@ -7,7 +7,7 @@ We use SSH deployment keys, instead of passwords, to authenticate and securely t
 
 # Generating Deployment Keys
 
-You need to generate a separate key pair for each deployment (staging and production). Follow this [GitHub guide to SSH key pairs](https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/) to make a new key pair on your system. Don't follow the section on adding to your ssh-agent -- these keys are not for your computer.
+You need to generate a separate key pair for each deployment (staging and production). Follow this [GitHub guide to SSH key pairs](https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/) to make a new key pair on your system. Don't follow the section on adding to your ssh-agent — these keys are not for your computer.
 
 The public part of the key (usually ends `.pub`) is safe to share. Be really careful with the private part, never let anyone see this part! If it accidentally ends up in the repo then revoke access and create a new pair.
 
