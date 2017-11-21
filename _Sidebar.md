@@ -30,6 +30,8 @@
 
 [[Deploying with Travis]]
 
+[[Adding Deployment ssh Keys]]
+
 # Other
 [[FAQ]]
 
