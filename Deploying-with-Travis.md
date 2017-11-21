@@ -2,6 +2,8 @@ The UK version of this reporting platform uses [Travis](https://travis-ci.org/) 
 
 If you're just interested in the code then look at the contents of `scripts/deploy`.
 
+Contact <a href="mailto:sustainabledevelopment@ons.gov.uk">sustainabledevelopment@ons.gov.uk.</a> with questions about this guide.
+
 ## Overview
 
 Our setup has two deployed websites. One is "Staging" and, whilst publicly accessible, is hidden from google searches and not generally advertised. The other is "Production", where we push the public version of the website to another location.
