@@ -25,6 +25,8 @@ The building and checking component of our setup is controlled via the [`.travis
 
 In order to be able to push the built website back to gh-pages, or to your own web server, you will need to setup deployment keys. See [[Deployment SSH Keys]]. With these keys correctly setup the website can be automatically deployed after a successful build.
 
+For production we push to another location. To do this you need to setup a git repository on the production server and add the URL to this repo as the `TARGET_REPO` environment variable on Travis. You will also need a (separate) SSH deployment key for this as well.
+
 ## Deployment Procedure
 
 To deploy to production from staging we want to merge the `develop` branch into `master`. From the front page make sure you have `develop` selected and choose "New Pull Request"
