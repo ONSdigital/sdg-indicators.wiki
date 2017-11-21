@@ -17,15 +17,13 @@ The `develop` branch of our repository deploys to the `gh-pages` branch of the s
 
 The `master` branch is the branch that holds production code. When this branch successfully builds the results are pushed to another location via [SSH](https://en.wikipedia.org/wiki/Secure_Shell). The website builds using the `_config_prod.yml` variant of the configuration.
 
-You need to [set an environment variable](https://docs.travis-ci.com/user/environment-variables/) in the Travis settings, or in the travis.yml file, with the location of your production site. This variable must be called `TARGET_REPO` and is the location of a git repository.
-
 ## Setup
 
 The building and checking component of our setup is controlled via the [`.travis.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/develop/.travis.yml) file in the root of the repository. Whenever `master` or `develop` changes, or a pull request made in to them, then a build is triggered on Travis. See [[How to set up Travis]] for how to configure Travis for your organisation.
 
 In order to be able to push the built website back to gh-pages, or to your own web server, you will need to setup deployment keys. See [[Deployment SSH Keys]]. With these keys correctly setup the website can be automatically deployed after a successful build.
 
-For production we push to another location. To do this you need to setup a git repository on the production server and add the URL to this repo as the `TARGET_REPO` environment variable on Travis. You will also need a (separate) SSH deployment key for this as well.
+For a production site you need to [set an environment variable](https://docs.travis-ci.com/user/environment-variables/) in the Travis settings, or in the travis.yml file, with the location of your production site. This variable must be called `TARGET_REPO` and is the location of a git repository. A separate [[Deployment SSH Keys]] will also be needed for this.
 
 ## Deployment Procedure
 
