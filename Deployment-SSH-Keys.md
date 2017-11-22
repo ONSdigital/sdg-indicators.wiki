@@ -3,7 +3,7 @@
 We use [SSH keys](https://help.ubuntu.com/community/SSH/OpenSSH/Keys), instead of passwords, to authenticate and securely transfer the website files from Travis back to GitHub, or to a production web server. There are a couple of advantages of this over personal access tokens (PAT).
 
 1. The public deployment key is associated with a repo, not a person.
-2. The (encrypted) private keys are actually stored *in* the main code repository. So you won't lose them.
+2. The (encrypted) private keys are actually stored in the main code repository. So you won't lose them.
 
 If you have not enabled Travis for your repository yet please see the guide first: [[How to set up Travis]].
 
