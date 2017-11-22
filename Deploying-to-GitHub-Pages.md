@@ -44,7 +44,7 @@ Commit the updated version of the website
 ```sh
 cd out
 git add -A .
-git commit -m "<your commit message here"
+git commit -m "<your commit message here>"
 ```
 
 Finally we push back to `gh-pages`, this will deploy the website on GitHub
