@@ -50,3 +50,16 @@ We will add this single file to Travis. Now we go back to the guide [Travis encr
 
 **Note: This procedure doesn't currently work from Windows. Use Linux or a Mac**
 
+The main steps in the guide are:
+
+1. Install the travis gem (requires Ruby) `gem install travis`
+2. Login to GitHub `travis login`
+3. Encrypt the keys: `travis encrypt-file keys.tar`
+
+This will paste a line of code to your screen that looks like: 
+
+```
+openssl aes-256-cbc -K $encrypted_XXXXXXXXXXXX_key -iv $encrypted_XXXXXXXXXXXX_iv -in keys.enc -out keys.tar -d
+```
+
+Note down the names of the `_key` and `_iv` variables and replace the versions in [scripts/deploy/deploy_staging.sh](https://github.com/datasciencecampus/sdg-indicators/blob/develop/scripts/deploy/deploy_staging.sh) and [scripts/deploy/deploy.sh](https://github.com/datasciencecampus/sdg-indicators/blob/develop/scripts/deploy/deploy.sh) if you are also setting up production.
