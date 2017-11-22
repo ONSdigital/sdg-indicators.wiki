@@ -19,16 +19,16 @@ If you run
 ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
 ```
 
-The only step where you should not accept the default is the file name. You could do something like:
-```sh
-Enter a file in which to save the key (/c/Users/you/.ssh/id_rsa):staging_key
+The only step where you should not accept the default is the file name. For our staging site we call it `deploy_key_ds`:
+```
+Enter a file in which to save the key (/c/Users/you/.ssh/id_rsa):deploy_key_ds
 ```
 
-you will then end up with a public key call file called `staging_key.pub` and a private key file called `staging_key`. Be **very** careful with the private key! If it accidentally ends up in the repo then revoke access and create a new pair.
+you will then end up with a public key call file called `staging_key.pub` and a private key file called `deploy_key_ds`. Be **very** careful with the private key! If it accidentally ends up in the repo then revoke access and create a new pair.
 
 ## Adding the public key to the target
 
-We place the **public** part of the key (`stagin_key.pub` above) into the target repository. If this is another GitHub repository then follow this guide from [GitHub on deploy keys](https://developer.github.com/v3/guides/managing-deploy-keys/#deploy-keys).
+We place the **public** part of the key (`deploy_key_ds.pub` above) into the target repository. If this is another GitHub repository then follow this guide from [GitHub on deploy keys](https://developer.github.com/v3/guides/managing-deploy-keys/#deploy-keys).
 
 If you're deploying to a web server then you would add this key to your `authorized_keys` file. We recommend you discuss this with your system administrator. Digital Ocean a [guide on SSH keys](https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys--2) that may be of use.
 
@@ -36,4 +36,17 @@ If you're deploying to a web server then you would add this key to your `authori
 
 You need to add the private half of the key pair into your repository. **CAUTION: You must encrypt it first**. If you add the unencrypted private key into the repo then you must immediately revoke the public key and never use this pair again.
 
-[Travis encrypt file](https://github.com/alrra/travis-scripts/blob/master/doc/github-deploy-keys.md)
+The procedure we use is nearly exactly the same as in this GitHub guide to [Travis encrypt file](https://github.com/alrra/travis-scripts/blob/master/doc/github-deploy-keys.md). However, because we have staging and deployment keys we have one extra step:
+
+1. Generate key pair for staging called `deploy_key_ds`
+2. Generate key pair for prod called `deploy_key` (optional)
+3. Tar them together:
+
+```sh
+tar cvf keys.tar deploy_key deploy_key_ds
+```
+
+We will add this single file to Travis. Now we go back to the guide [Travis encrypt file](https://github.com/alrra/travis-scripts/blob/master/doc/github-deploy-keys.md) and instead of the key we encrypt the tar file
+
+**Note: This procedure doesn't currently work from Windows. Use Linux or a Mac**
+
