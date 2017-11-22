@@ -22,7 +22,7 @@ This will build the website into the `_site` directory.
 
 ## Pushing to `gh-pages`
 
-For the project root we'll make a new clone of the website in an `out` directory and copy the built website into there.
+For the project root we'll make a new clone of the website in an `out` directory and copy the built website into there, replacing `<orgname>` with your GitHub organisation name.
 
 ```sh 
 git clone git@github.com/<orgname>/sdg-indicators out
