@@ -23,7 +23,7 @@ After you click commit it will take you to a new pull request screen. You can up
 
 ![Create the pull request](img/hotfix03.jpg)
 
-# Complete merge
+## Complete merge
 
 Once the pull request is submitted it will have to pass build checks like any other. Once checks are passed you can merge the changes onto the master branch. Once on the master branch the live site will be built and redeployed with your new changes in. These changes must be merged back in to the develop branch, this currently happens by default next time the staging site is released.
 
