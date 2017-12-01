@@ -8,7 +8,7 @@ For simple ages we can do this from the web interface.
 2. Click the branch dropdown and select ["master"](https://github.com/datasciencecampus/sdg-indicators/tree/master)
 3. Click the branch dropdown again and where it says "Find or create a new branch..." type the name of the hotfix. Suggest pre-fixing this with the word hotfix.
 
-IMG
+![Create New Branch](img/hotfix01.jpg)
 
 
 
