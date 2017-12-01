@@ -13,7 +13,17 @@ Now that you're in the master branch you can [edit the files](https://github.com
 
 ![Edit the page](img/hotfix02.jpg)
 
-Make sure that the option "Create a **new branch** for this commit and start a pull request." is selected. Branch protections should prevent you accidentally pushing directly to master.
+Make sure that the option "Create a **new branch** for this commit and start a pull request." is selected. Branch protections should prevent you accidentally pushing directly to master. 
 
+Once you're happy all looks well, write an informative message and click "Commit". This will automatically create a pull request.
 
+## Creating the pull request
+
+After you click commit it will take you to a new pull request screen. You can update your message. Check that it's merging onto the master branch and click the "Create pull request" button.
+
+![Create the pull request](img/hotfix03.jpg)
+
+# Complete merge
+
+Once the pull request is submitted it will have to pass build checks like any other. Once checks are passed you can merge the changes onto the master branch. Once on the master branch the live site will be built and redeployed with your new changes in. These changes must be merged back in to the develop branch, this currently happens by default next time the staging site is released.
 
