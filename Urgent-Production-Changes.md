@@ -11,7 +11,7 @@ If you need to change parts of the website on the live site but don't want to re
 
 Now that you're in the master branch you can [edit the files](https://github.com/datasciencecampus/sdg-indicators/edit/master/_pages/faq.md) in the `_pages` directory as normal. DO NOT CLICK COMMIT JUST YET.
 
-![Edit the page](hotfix02.jpg)
+![Edit the page](img/hotfix02.jpg)
 
 Make sure that the option "Create a **new branch** for this commit and start a pull request." is selected. Branch protections should prevent you accidentally pushing directly to master.
 
