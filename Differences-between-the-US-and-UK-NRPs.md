@@ -4,9 +4,10 @@ Description | [UK NRP](https://sustainabledevelopment-uk.github.io/) | [US NRP](
 --------|--------|--------
 Data format | [Long ('Tidy')](https://github.com/datasciencecampus/sdg-indicators/wiki/Raw-Data-Format) | Wide
 Interactive data filter | ✅ Yes | ❌ No
-Charts for disaggregated data | ✅ Yes | ❌ No
+Chart & table for disaggregated data | ✅ Yes | ❌ No
 Search functionality | ✅ Yes | ❌ No
-Multiple Languages | ❌ English only | ✅
+Multiple Languages | ❌ English only | ✅ English and Spanish
+High-contrast accessible version | ✅ Yes | ❌ No
 Describe multiple data sources | ✅ Yes | ❌ No
 Testing | ✅ Yes (csv format checking and [`html-proofer`](https://github.com/gjtorikian/html-proofer)) | ❌ No 
 Training materials | ✅ Available [here](https://github.com/datasciencecampus/sdg-indicators/wiki) | ✅ Available [here](https://sdg.data.gov/training/)
