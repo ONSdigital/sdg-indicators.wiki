@@ -23,6 +23,8 @@
 
 [[Permissions for Adding Data]]
 
+[[Data Scenarios and Characteristics]]
+
 # Development
 [[Development installation instructions]]
 
