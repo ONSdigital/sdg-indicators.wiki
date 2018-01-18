@@ -27,4 +27,8 @@ Case where disaggregation availability are only applicable when specific criteri
 * A disaggregation is dependent upon the selection of another disaggregation (e.g. [3.b.2](https://sustainabledevelopment-uk.github.io/3-b-2/)). This is hierarchical data.
 * A combination of both (e.g. [2.3.1](https://sustainabledevelopment-uk.github.io/2-3-1/)) 
 ### Disaggregation values have prerequisites 
-Within data there can be parent-child and grandparent-parent-child relationships and also grandparent-child relationships with no parent relationship inbetween
+Within data there can be parent-child, grandparent-parent-child, great grandparent-grandparent-parent-child, e.t.c. relationships between the data. Here are examples: 
+* In indicator [2.a.2](https://sustainabledevelopment-uk.github.io/2-a-2/) the `Aid description (CRS code)` `Rural development (43040)`is dependent upon the selection of `Other multisector (430)` from `Aid broad category description (DAC 5 code)`
+* In indicator [3.1.2](https://sustainabledevelopment-uk.github.io/3-1-2/), both `Region` and `Health Board` variables are dependent upon `Country` however `Region` is only dependent upon `England` being selected from `Country` and `Health Board` is only dependent upon `Wales` being selected.
+
+ variable once  also grandparent-child relationships with no parent relationship inbetween
