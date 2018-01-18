@@ -21,4 +21,10 @@ We can use a `units` column in the indicator data to separate the data. Doing th
 
 # Indicator disaggregation data circumstances
 ***
+### Disaggregation variables have prerequisites 
+Case where disaggregation availability are only applicable when specific criteria are met. Here are some examples: 
+* A specific `units` needs to be selected (e.g. [2.3.1](https://sustainabledevelopment-uk.github.io/2-3-1/))
+* A disaggregation is dependent upon the selection of another disaggregation (e.g. [3.b.2](https://sustainabledevelopment-uk.github.io/3-b-2/)). This is hierarchical data.
+* A combination of both (e.g. [2.3.1](https://sustainabledevelopment-uk.github.io/2-3-1/)) 
+### Disaggregation values have prerequisites 
 Within data there can be parent-child and grandparent-parent-child relationships and also grandparent-child relationships with no parent relationship inbetween
