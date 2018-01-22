@@ -1,4 +1,4 @@
-This page (work in progress) will list the data scenarios and characteristics we have discovered as we go through the data aquisition process.
+This page (work in progress) will list the data scenarios and characteristics we have discovered as we go through the data acquisition process.
 
 # Indicator _headline_ data circumstances
 <sup>Please note that _headline_ refers the indicators' aggregate/highest level of data</sup>
