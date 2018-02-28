@@ -71,7 +71,7 @@ Once you have `git` installed, you will need to set `git` up by setting your [us
 
 The easiest way to install Python for Mac and Windows is the [Anaconda distribution](https://www.anaconda.com/download/). Make sure to download version 3.
 
-For Linux you may get away with installing just the packages you need: `python3`, `python3-yaml`, `python3-pandas`.
+For Linux you may get away with installing just the packages you need: `python3`, `python3-yaml`, `python3-pandas`, `python3-pandas-lib`, `python3-setuptools`.
 
 The pre-processing works fine for version anything greater than or equal to 3.4. There are [conda environment](https://conda.io/docs/user-guide/tasks/manage-environments.html) files in `scripts/build` if you want to match the build environment closely.
 
