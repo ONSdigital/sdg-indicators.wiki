@@ -92,7 +92,8 @@ Once you had made these changes, don't forget to `commit` and `push` them to Git
 
 The following additional changes require more manual input.
 
-* Change [footer.html](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_includes/footer.html)
-* [Change favicons](https://github.com/datasciencecampus/sdg-indicators/tree/gh-pages/assets/img/favicons) to your country's flag
-* Change the [development disclaimer](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_includes/components/dev-disclaimer.html)
+* Change [footer.html](https://github.com/datasciencecampus/sdg-indicators/blob/develop/_includes/footer.html)
+* [Change favicons](https://github.com/datasciencecampus/sdg-indicators/tree/develop/assets/img/favicons) to your country's flag
+* Change the [development disclaimer](https://github.com/datasciencecampus/sdg-indicators/blob/develop/_includes/components/dev-disclaimer.html)
 * [Set up Travis](https://github.com/datasciencecampus/sdg-indicators/wiki/How-to-set-up-Travis)
+* Various files in the [_pages directory](https://github.com/datasciencecampus/sdg-indicators/tree/develop/_pages)
