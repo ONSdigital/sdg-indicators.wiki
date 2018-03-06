@@ -44,23 +44,28 @@ python3 ./reset_metadata.py
 
 ## Resetting the `_config.yml` File
 
-The repository contains a [`_config.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/gh-pages/_config.yml) which contain various configurations for the website. Within this file, we must change the following:
+The repository contains a [`_config.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/develop/_config.yml) and [`_config_prod.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/develop/_config_prod.yml), which contain various configurations for the website. Some of these settings are country specific. 
 
-* The global country name
-* The global country adjective
-* The repository name (optional)
-* The GitHub organisation name
+In both `_config.yml` and `_config_prod.yml` the following entries should be changed (all near the top). It's easy to do this manually using a text editor:
 
-In order to reset the config file, the user can use the `reset_yaml` function. The usage is as follows:
+| Name | Description |UK Value |
+|:--------|:----------------|:------------------------------|
+| `title` | Page title in browser | U.K. Indicators For The Sustainable Development Goals |
+| `description` | Not currently used | Data Platform Prototype |
+| `analytics:  ga_prod: ` | Links your site to Google Analytics. Only in _config_prod.yml | UK-specific code|
+| `repo_name` | The repo name on GitHub | sdg-indicators |
+| `branch` | Which branch is the development branch |develop |
+| `org_name` | Your GitHub org name | datasciencecampus |
+| `country: name`  | eg. France. Used in text in various parts of the site | UK |
+| `country: adjective` | eg. French | UK |
+
+
+In order to reset the config file in a more automated way, the user can use the `change_configs` script. The only downside is that this will not preserve comments and changes the order. The usage is as follows:
+
+For the file, at the command line type from the project root.
 
 ```
-reset_yaml [-h] -f FILE [-r REPO] [-n NAME] [-a ADJECTIVE] [-o ORG]
-```
-
-For the file, at the command line type
-
-```
-python3 ./change_configs.py ...
+python3 scripts/reset/change_configs.py ...
 ```
 
 where `...` represents some of the following options:
@@ -74,16 +79,13 @@ where `...` represents some of the following options:
 -o ORG, --org ORG                    str: The new organisation name
 ```
 
-> Note: The `FILE` argument will need to be specified as the folder level above, e.g. `../_config.yml`.
-
-> Further note: There used to be three config files which is why there is a `--file` argument.
+> Note: The file name should be `_config.yml` or `_config_prod.yml`
 
 An example would be
 
 ```
-python3 ./change_configs.py -f ../_config.yml -n Kenya -a Kenyan -o my_org -r my_repo
+python3 ./change_configs.py -f _config.yml -n Kenya -a Kenyan -o my_org -r my_repo
 ```
-
 Once you had made these changes, don't forget to `commit` and `push` them to GitHub to kick of the website build.
 
 # Manual Changes
