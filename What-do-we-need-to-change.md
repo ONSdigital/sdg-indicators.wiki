@@ -22,7 +22,7 @@ If it is not installed, go and install it [from here](https://www.python.org/dow
 pip install -r requirements.txt
 ```
 
-This will install the relevant Python modules needed. 
+This will install the relevant Python modules needed. If you're in Windows you may find that the python3 alias doesn't exist. So long as your installed version is python 3 then you can replace `python3` with `python` everywhere below.
 
 ## Resetting the Data
 
@@ -33,6 +33,14 @@ python3 ./reset_csvs.py
 ```
 
 We use a default dataset as a temporary placeholder.
+
+## Resetting the metadata
+
+The following script keeps only the `page` and `global` scope items from the metadata. All other fields tend to be nation specific. The `reporting_status` is set to `notstarted`.
+
+```
+python3 ./reset_metadata.py
+```
 
 ## Resetting the `_config.yml` File
 
