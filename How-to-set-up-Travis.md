@@ -8,9 +8,9 @@ To set up Travis:
 
 * [Sign in to Travis CI](https://travis-ci.org/auth) with your GitHub account, accepting the GitHub [access permissions confirmation](https://docs.travis-ci.com/user/github-oauth-scopes).
 * Once you’re signed in, and we’ve synchronized your repositories from GitHub, go to your [profile page](https://travis-ci.org/profile) and enable Travis CI builds for your fork of the `sdg-indicators` repository.
-* Update the URL on the README badge
 * If you're just using Travis for checks only, remove the `deploy` section from the [travis file](https://github.com/datasciencecampus/sdg-indicators/blob/develop/.travis.yml) .
 * If you're using Travis to deploy then see [[Deploying with Travis]].
+* Update the URL on the GitHub README badge
 
 > Note: You can only enable Travis CI builds for repositories you have admin access to.
 
