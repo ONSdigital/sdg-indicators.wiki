@@ -13,6 +13,12 @@ If you have not enabled Travis for your repository yet please see the guide firs
 
 You need to generate a separate key pair for each deployment (staging and production). Follow this [GitHub guide to SSH key pairs](https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/) to make a new key pair on your system. Don't follow the section on adding to your ssh-agent — these keys are not for your computer.
 
+First change to the `scripts/deploy` directory:
+
+```sh
+cd scripts/deploy
+```
+
 If you run
 
 ```sh
@@ -44,6 +50,12 @@ The procedure we use is nearly exactly the same as in this GitHub guide to [Trav
 
 ```sh
 tar cvf keys.tar deploy_key deploy_key_ds
+```
+
+It's quite a good idea to delete the private keys now. Nothing good can come from them.
+
+```sh
+rm deploy_key deploy_key_ds
 ```
 
 We will add this single file to Travis. Now we go back to the guide [Travis encrypt file](https://github.com/alrra/travis-scripts/blob/master/doc/github-deploy-keys.md) and instead of the key we encrypt the tar file
