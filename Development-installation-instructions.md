@@ -71,9 +71,9 @@ Once you have `git` installed, you will need to set `git` up by setting your [us
 
 The easiest way to install Python for Mac and Windows is the [Anaconda distribution](https://www.anaconda.com/download/). Make sure to download version 3.
 
-For Linux you may get away with installing just the packages you need: `python3`, `python3-yaml`, `python3-pandas`, `python3-pandas-lib`, `python3-setuptools`.
+For Linux you may get away with installing just the packages you need: `python3`, `python3-yaml`, `python3-pandas`, `python3-pandas-lib`, `python3-setuptools`, `python3-pip`.
 
-The pre-processing works fine for version anything greater than or equal to 3.4. There are [conda environment](https://conda.io/docs/user-guide/tasks/manage-environments.html) files in `scripts/build` if you want to match the build environment closely.
+The pre-processing works fine for version anything greater than or equal to 3.4. There are [conda environment](https://conda.io/docs/user-guide/tasks/manage-environments.html) files in `scripts/` if you want to match the build environment closely.
 
 # Building the site
 
@@ -89,6 +89,7 @@ Where `{#NAME}` is the name of the organisation or user account you have forked 
 At this point we can make the required changes to the site. Once these changes are made, we are ready to build and run the site locally using:
 
 ```
+scripts/cibuild.sh
 bundle exec jekyll serve
 ```
 
