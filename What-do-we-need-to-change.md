@@ -16,7 +16,7 @@ The user should first ensure their system has `python3` installed. Open the comm
 python --version
 ```
 
-If it is not installed, go and install it [from here](https://www.python.org/downloads/), otherwise, at the command line change directory (`cd`) into the `scripts/reset` folder of the repository and run
+If it is not installed, go and install it [from here](https://www.python.org/downloads/), otherwise, at the command line change directory (`cd`) into the `scripts` folder of the repository and run
 
 ```
 pip install -r requirements.txt
@@ -60,12 +60,12 @@ In both `_config.yml` and `_config_prod.yml` the following entries should be cha
 | `country: adjective` | eg. French | UK |
 
 
-In order to reset the config file in a more automated way, the user can use the `change_configs` script. The only downside is that this will not preserve comments and changes the order. The usage is as follows:
+In order to reset the config file in a more automated way, the user can use the `reset_configs` script. The only downside is that this will not preserve comments and changes the order. The usage is as follows:
 
 For the file, at the command line type from the project root.
 
 ```
-python3 scripts/reset/change_configs.py ...
+python3 scripts/reset_configs.py ...
 ```
 
 where `...` represents some of the following options:
@@ -84,7 +84,7 @@ where `...` represents some of the following options:
 An example would be
 
 ```
-python3 ./change_configs.py -f _config.yml -n Kenya -a Kenyan -o my_org -r my_repo
+python3 ./reset_configs.py -f _config.yml -n Kenya -a Kenyan -o my_org -r my_repo
 ```
 Once you had made these changes, don't forget to `commit` and `push` them to GitHub to kick of the website build.
 
