@@ -26,7 +26,7 @@ If you are using a Windows device, use the following [link](https://www.ruby-lan
 sudo apt-get install software-properties-common
 sudo apt-add-repository ppa:brightbox/ruby-ng
 sudo apt-get update
-sudo apt-get install ruby2.4 ruby2.4-dev
+sudo apt-get install build-essential ruby2.4 ruby2.4-dev
 sudo gem update install --system
 ```
 
