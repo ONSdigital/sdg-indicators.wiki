@@ -28,12 +28,23 @@ We need to install Ruby to use the Jekyll [_gem_](http://guides.rubygems.org/wha
   - Run `python3 ./reset_csvs.py`
   - Run `python3 ./reset_metadata.py`
 
-Edit yaml files
-- Other manual edits [OPTIONAL]
+- Resetting the `_config.yml` files
+  - The repository contains a [`_config.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/develop/_config.yml) and [`_config_prod.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/develop/_config_prod.yml), which contain various configurations for the website. Some of these settings are country specific. 
+  - In both `_config.yml` and `_config_prod.yml` the following entries need to be changed (all near the top). It's easy to do this manually using a text editor:
+
+| Name | Description |UK Value |
+|:---------|:---------|:---------|
+| `title` | Page title in browser | U.K. Indicators For The Sustainable Development Goals |
+| `analytics:  ga_prod: ` | Links your site to Google Analytics. Only in _config_prod.yml | UK-specific code|
+| `repo_name` | The repo name on GitHub | sdg-indicators |
+| `branch` | Which branch is the development branch |develop |
+| `org_name` | Your GitHub org name | datasciencecampus |
+| `country: name`  | eg. France. Used in text in various parts of the site | UK |
+| `country: adjective` | eg. French | UK |
+- Other manual edits  
+
   - Change [footer.html](https://github.com/datasciencecampus/sdg-indicators/blob/develop/_includes/footer.html)
   - Change [favicons](https://github.com/datasciencecampus/sdg-indicators/tree/develop/assets/img/favicons) to your country's flag
   - Change the [development disclaimer](https://github.com/datasciencecampus/sdg-indicators/blob/develop/_includes/components/dev-disclaimer.html)
-  - Various files in the [pages directory](https://github.com/datasciencecampus/sdg-indicators/tree/develop/_pages)
-6. Travis
- Enabled 
-Edit readme (multiple locations) update org name
+  - Various files in the [pages directory](https://github.com/datasciencecampus/sdg-indicators/tree/develop/_pages) which fill additional pages using [markdown](https://guides.github.com/features/mastering-markdown/) (e.g. [Publications](https://,atasciencecampus.github.io/sdg-indicators/publications/)) 
+
