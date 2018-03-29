@@ -1,3 +1,7 @@
+**Prerequisites**:  Windows 10 (64-bit)  
+
+To complete the Cloning of the UK National Reporting Platform you will need to install Git, Ruby, Python, Windows Subsystem for Linux, Ubuntu App, and Ruby for Linux. You will be promoted to install software as needed progressing through the step-by-step guide below, which may aid understanding of its use in this process or, alternatively, these can all be installed before.
+
 ### 1. Create a new github user
 ### 2. [_Fork_](https://guides.github.com/activities/forking/) the [datasciencecampus/sdg-indicators](https://github.com/datasciencecampus/sdg-indicators) repository 
 ### 3. Create a local copy of directory 
@@ -8,17 +12,8 @@ Creating a local repositry (a copy onto your PC) allows you to run scripts using
      - Edit, to your email, and run `git config --global user.email "email@example.com"`
      - Navigate to area on your pc you would like to save your repository using the `cd` command (e.g. `cd c\users\user`)
      - Clone the online repository locally by editing and running `git clone https://github.com/{#NAME}/sdg-indicators.git`
-     
-### 4. Install [Ruby](https://www.ruby-lang.org/en/downloads/)
-<sub> Please note when you get to the MSYS2 Installation Window you can press Enter to select all options <sub>  
-
-We need to install Ruby to use the Jekyll [_gem_](http://guides.rubygems.org/what-is-a-gem/) which is a static site generator used for hosting the National Reporting Platform on Github. Once Ruby is installed...
-- Change your working directory to your newly created local clone by running `cd sdg-indicators` (still in Git Bash)
-- Run `gem install bundler`
-- Run `bundle install`
-  - This will install [html proofer](https://github.com/gjtorikian/html-proofer) and [Jekyll](https://jekyllrb.com/) Gems for Ruby
-
-### 5. Making changes to the repository for your country
+  
+### 4. Making changes to the repository for your country
 - Install [Python](https://www.anaconda.com/download/)
   - Now using python we can run scripts to remove all UK metadata and data in bulk. 
 - Running Python scripts  
@@ -48,3 +43,11 @@ We need to install Ruby to use the Jekyll [_gem_](http://guides.rubygems.org/wha
   - Change the [development disclaimer](https://github.com/datasciencecampus/sdg-indicators/blob/develop/_includes/components/dev-disclaimer.html)
   - Various files in the [pages directory](https://github.com/datasciencecampus/sdg-indicators/tree/develop/_pages) which fill additional pages using [markdown](https://guides.github.com/features/mastering-markdown/) (e.g. [Publications](https://,atasciencecampus.github.io/sdg-indicators/publications/)) 
 
+### 5. Install [Ruby](https://www.ruby-lang.org/en/downloads/)
+<sub> Please note when you get to the MSYS2 Installation Window you can press Enter to select all options <sub>  
+
+We need to install Ruby to use the Jekyll [_gem_](http://guides.rubygems.org/what-is-a-gem/) which is a static site generator used for hosting the National Reporting Platform on Github. Once Ruby is installed...
+- Change your working directory to your newly created local clone by running `cd sdg-indicators` (still in Git Bash)
+- Run `gem install bundler`
+- Run `bundle install`
+  - This will install [html proofer](https://github.com/gjtorikian/html-proofer) and [Jekyll](https://jekyllrb.com/) Gems for Ruby
