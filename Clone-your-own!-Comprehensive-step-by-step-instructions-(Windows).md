@@ -7,18 +7,33 @@ Creating a local repositry (a copy onto your PC) allows you to run scripts using
      - Edit, to your username, and run `git config --global user.name "Mona Lisa"`
      - Edit, to your email, and run `git config --global user.email "email@example.com"`
      - Navigate to area on your pc you would like to save your repository using the `cd` command (e.g. `cd c\users\user`)
-Clone the online repository locally by editing and running git clone https://github.com/{#NAME}/sdg-indicators.git
-cd sdg-indicators
+     - Clone the online repository locally by editing and running `git clone https://github.com/{#NAME}/sdg-indicators.git`
+     
+### 4. Install [Ruby](https://www.ruby-lang.org/en/downloads/)
+<sub> Please note when you get to the MSYS2 Installation Window you can press Enter to select all options <sub>  
 
-Install Ruby (with MSYS2 Ruby devkit) 
-Which terminal should we be using for next steps? Does it matter? Should we cd somewhere?
-Run gem install bundler
-Run Bundle install This will install html proofer and jekyll Gems for Ruby
-Make relevant changes
-Install python
-Run vsc script
-Run metadata script
+We need to install Ruby to use the Jekyll [_gem_](http://guides.rubygems.org/what-is-a-gem/) which is a static site generator used for hosting the National Reporting Platform on Github. Once Ruby is installed...
+- Change your working directory to your newly created local clone by running `cd sdg-indicators` (still in Git Bash)
+- Run `gem install bundler`
+- Run `bundle install`
+  - This will install [html proofer](https://github.com/gjtorikian/html-proofer) and [Jekyll](https://jekyllrb.com/) Gems for Ruby
+
+### 5. Making changes to the repository for your country
+- Install [Python](https://www.anaconda.com/download/)
+  - Now using python we can run scripts to remove all UK metadata and data in bulk. 
+- Running Python scripts  
+<sub> If you have errors using the Git Bash method below please note that this step can be done with any python interface of your choice instaled with Anaconda (e.g. Spyder) <sub>  
+
+  - Run `cd scripts` (still in Git Bash)
+  - Run `python3 ./reset_csvs.py`
+  - Run `python3 ./reset_metadata.py`
+
 Edit yaml files
+- Other manual edits [OPTIONAL]
+  - Change [footer.html](https://github.com/datasciencecampus/sdg-indicators/blob/develop/_includes/footer.html)
+  - Change [favicons](https://github.com/datasciencecampus/sdg-indicators/tree/develop/assets/img/favicons) to your country's flag
+  - Change the [development disclaimer](https://github.com/datasciencecampus/sdg-indicators/blob/develop/_includes/components/dev-disclaimer.html)
+  - Various files in the [pages directory](https://github.com/datasciencecampus/sdg-indicators/tree/develop/_pages)
 6. Travis
  Enabled 
 Edit readme (multiple locations) update org name
