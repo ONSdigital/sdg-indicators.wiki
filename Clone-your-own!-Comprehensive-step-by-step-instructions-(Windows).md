@@ -2,6 +2,8 @@
 
 To complete the Cloning of the UK National Reporting Platform you will need to install Git, Ruby, Python, Windows Subsystem for Linux, Ubuntu App, and Ruby for Linux. You will be prompted to install software as needed whilst progressing through the step-by-step guide below, which may aid understanding of its use, or, alternatively, these can all be installed before.
 
+<sub> <b>Technical Note:</b> Using the Windows subsystem for Linux is only necessary to run <code>travis encrypt</code> as <a href="https://docs.travis-ci.com/user/encrypting-files/#Caveat">this step errors in Windows</a>
+
 ### 1. Create a new github user
 ### 2. [_Fork_](https://guides.github.com/activities/forking/) the [datasciencecampus/sdg-indicators](https://github.com/datasciencecampus/sdg-indicators) repository 
 ### 3. Create a local copy of directory 
@@ -64,5 +66,27 @@ You should see that `jekyll` provides us with a server address from which we can
 
 ***
 
-### 6. Set up [Travis](https://travis-ci.org/)
+### 6. Set up [Travis](https://travis-ci.org/) [Part 1]
 We use Travis as a continuous integration service to run tests on the code each time a change to the NRP is made and to ensure these tests successfully run.
+
+- [Sign in to Travis CI](https://travis-ci.org/auth) with your GitHub account, accepting the GitHub [access permissions confirmation](https://docs.travis-ci.com/user/github-oauth-scopes).
+  - Go to your [profile page](https://travis-ci.org/profile) and enable Travis CI builds for your fork of the `sdg-indicators` repository.
+
+### 7. Install Linux Subsystem for Windows
+
+- Go to Control Panel > Programs > Turn Windows Features On Or Off. Enable the “Windows Subsystem for Linux” option in the list, and then click the “OK” button.
+  - Click “Restart now” when you’re prompted to restart your computer. The feature won’t work until you reboot.
+- After your computer restarts, open the Microsoft Store from the Start menu, and search for and install “Unbuntu"
+- Launch the Unbuntu environment
+  - Enter a UNIX username and password
+  - These don’t have to match your Windows username and password, but will be used within the Linux environment
+
+### 8. Install Ruby on Unbuntu
+- Run `sudo apt-get install software-properties-common`
+- Run `sudo apt-add-repository ppa:brightbox/ruby-ng`
+- Run `sudo apt-get update`
+- Run `sudo apt-get install build-essential ruby2.4 ruby2.4-dev`
+
+### 9. Set up [Travis](https://travis-ci.org/) [Part 2]
+- In Unbuntu change directory to your repository
+  - Run `cd /mnt/c/Users/[User]/sdg-indicators`
