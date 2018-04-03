@@ -80,6 +80,11 @@ Generating public/private rsa key pair.
 `
   - When you're prompted to "Enter a file in which to save the key" you should not accept the default is the file name. For our staging site we call it `deploy_key_ds`:  
 `Enter a file in which to save the key (/c/Users/you/.ssh/id_rsa):deploy_key_ds`
+  - At the prompt, type a secure passphrase:  
+```
+Enter passphrase (empty for no passphrase): [Type a passphrase]
+Enter same passphrase again: [Type passphrase again]
+```
 
 ### 7. Install Linux Subsystem for Windows
 
