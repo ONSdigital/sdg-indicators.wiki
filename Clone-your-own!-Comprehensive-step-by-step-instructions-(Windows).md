@@ -51,3 +51,15 @@ We need to install Ruby to use the Jekyll [_gem_](http://guides.rubygems.org/wha
 - Run `gem install bundler`
 - Run `bundle install`
   - This will install [html proofer](https://github.com/gjtorikian/html-proofer) and [Jekyll](https://jekyllrb.com/) Gems for Ruby
+
+***
+
+### OPTIONAL
+We are now ready to build and run the site locally using:
+
+`bundle exec jekyll serve`
+
+
+You should see that `jekyll` provides us with a server address from which we can access the site. Copy and paste this URL into any web browser to see your changes. Remember you will need to `stage`, `commit` and `push` these changes to your master branch on GitHub for others to view them.
+
+***
