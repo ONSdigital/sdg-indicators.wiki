@@ -1,6 +1,6 @@
 **Prerequisites**:  Windows 10 (64-bit)  
 
-To complete the Cloning of the UK National Reporting Platform you will need to install Git, Ruby, Python, Windows Subsystem for Linux, Ubuntu App, and Ruby for Linux. You will be promoted to install software as needed progressing through the step-by-step guide below, which may aid understanding of its use in this process or, alternatively, these can all be installed before.
+To complete the Cloning of the UK National Reporting Platform you will need to install Git, Ruby, Python, Windows Subsystem for Linux, Ubuntu App, and Ruby for Linux. You will be prompted to install software as needed whilst progressing through the step-by-step guide below, which may aid understanding of its use, or, alternatively, these can all be installed before.
 
 ### 1. Create a new github user
 ### 2. [_Fork_](https://guides.github.com/activities/forking/) the [datasciencecampus/sdg-indicators](https://github.com/datasciencecampus/sdg-indicators) repository 
