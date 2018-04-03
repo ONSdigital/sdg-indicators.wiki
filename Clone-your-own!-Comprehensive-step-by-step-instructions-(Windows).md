@@ -4,9 +4,9 @@ To complete the Cloning of the UK National Reporting Platform you will need to i
 
 <sub> <b>Technical Note:</b> Using the Windows subsystem for Linux is only necessary to run <code>travis encrypt</code> as <a href="https://docs.travis-ci.com/user/encrypting-files/#Caveat">this step errors in Windows</a>
 
-### 1. Create a new github user
-### 2. [_Fork_](https://guides.github.com/activities/forking/) the [datasciencecampus/sdg-indicators](https://github.com/datasciencecampus/sdg-indicators) repository 
-### 3. Create a local copy of directory 
+## 1. Create a new github user
+## 2. [_Fork_](https://guides.github.com/activities/forking/) the [datasciencecampus/sdg-indicators](https://github.com/datasciencecampus/sdg-indicators) repository 
+## 3. Create a local copy of directory 
 Creating a local repositry (a copy onto your PC) allows you to run scripts using python which save a lot of time in making bulk changes such as removing the UK's data and metadata.
    - Install [Git](https://git-scm.com/)
    - Open Git Bash
@@ -45,7 +45,7 @@ Creating a local repositry (a copy onto your PC) allows you to run scripts using
   - Change the [development disclaimer](https://github.com/datasciencecampus/sdg-indicators/blob/develop/_includes/components/dev-disclaimer.html)
   - Various files in the [pages directory](https://github.com/datasciencecampus/sdg-indicators/tree/develop/_pages) which fill additional pages using [markdown](https://guides.github.com/features/mastering-markdown/) (e.g. [Publications](https://,atasciencecampus.github.io/sdg-indicators/publications/)) 
 
-### 5. Install [Ruby](https://www.ruby-lang.org/en/downloads/)
+### 5. Install [Ruby](https://www.ruby-lang.org/en/downloads/) and Gems
 <sub> Please note when you get to the MSYS2 Installation Window you can press Enter to select all options <sub>  
 
 We need to install Ruby to use the Jekyll [_gem_](http://guides.rubygems.org/what-is-a-gem/) which is a static site generator used for hosting the National Reporting Platform on Github. Once Ruby is installed...
@@ -71,6 +71,15 @@ We use Travis as a continuous integration service to run tests on the code each 
 
 - [Sign in to Travis CI](https://travis-ci.org/auth) with your GitHub account, accepting the GitHub [access permissions confirmation](https://docs.travis-ci.com/user/github-oauth-scopes).
   - Go to your [profile page](https://travis-ci.org/profile) and enable Travis CI builds for your fork of the `sdg-indicators` repository.
+- Open Git Bash and change directory to scripts/deploy
+  - Run `cd scripts/deploy`
+- Edit and run `ssh-keygen -t rsa -b 4096 -C "your_email@example.com"`
+  - This creates a new ssh key, using the provided email as a label:   
+`
+Generating public/private rsa key pair.
+`
+  - When you're prompted to "Enter a file in which to save the key" you should not accept the default is the file name. For our staging site we call it `deploy_key_ds`:  
+`Enter a file in which to save the key (/c/Users/you/.ssh/id_rsa):deploy_key_ds`
 
 ### 7. Install Linux Subsystem for Windows
 
