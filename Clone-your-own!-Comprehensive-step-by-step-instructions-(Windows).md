@@ -116,5 +116,21 @@ The next step, encrypting the Tar file, requires us to install and use the Linux
 - Run `sudo apt-get install build-essential ruby2.4 ruby2.4-dev`
 
 ### 9. Set up [Travis](https://travis-ci.org/) [Part 2]
-- In Unbuntu change directory to your repository
-  - Run `cd /mnt/c/Users/[User]/sdg-indicators`
+- In Unbuntu change directory to your repository scripts deploy folder
+  - Run `cd /mnt/c/Users/[User]/sdg-indicators/scripts/deploy`
+- Run `gem install travis` 
+- Run `travis encrypt-file keys.tar`
+
+This will paste a line of code to your screen that looks like: 
+
+```
+openssl aes-256-cbc -K $encrypted_XXXXXXXXXXXX_key -iv $encrypted_XXXXXXXXXXXX_iv -in keys.enc -out keys.tar -d
+```
+Note down the names of the `_key` and `_iv` variables and replace the versions in [scripts/deploy/deploy_staging.sh](https://github.com/datasciencecampus/sdg-indicators/blob/develop/scripts/deploy/deploy_staging.sh), and [scripts/deploy/deploy.sh](https://github.com/datasciencecampus/sdg-indicators/blob/develop/scripts/deploy/deploy.sh)
+
+- Using Github [Create a new repository](https://help.github.com/articles/create-a-repo/) for your production site
+  -  Initialize this repository with a README file (make sure to commit the file)
+- For a production site you need to [set an environment variable](https://docs.travis-ci.com/user/environment-variables/#Defining-Variables-in-Repository-Settings) in the [Travis](https://travis-ci.org/)settings with the location of your production site. 
+  - This variable must be called `TARGET_REPO` and is the location of a git repository.
+
+### 10. 
