@@ -93,6 +93,13 @@ Repeat from step **A)** changing the file name at step **B)**
 
 You will then end up with a pair of public (`.pub`) and private keys for `deploy_key` and `deploy_key_ds`. Be very careful with the private key! If it accidentally ends up in the GitHub repository then revoke access and create a new pair.
 
+Now we are going to Tar our private keys together, ready for encryption, and delete the originals:
+
+- Run `tar cvf keys.tar deploy_key deploy_key_ds`
+- Run `rm deploy_key deploy_key_ds`
+
+The next step, encrypting the Tar file, requires us to install and use the Linux Subsystem for Windows.
+
 ### 7. Install Linux Subsystem for Windows
 
 - Go to Control Panel > Programs > Turn Windows Features On Or Off. Enable the “Windows Subsystem for Linux” option in the list, and then click the “OK” button.
