@@ -130,7 +130,50 @@ Note down the names of the `_key` and `_iv` variables and replace the versions i
 
 - Using Github [Create a new repository](https://help.github.com/articles/create-a-repo/) for your production site
   -  Initialize this repository with a README file (make sure to commit the file)
-- For a production site you need to [set an environment variable](https://docs.travis-ci.com/user/environment-variables/#Defining-Variables-in-Repository-Settings) in the [Travis](https://travis-ci.org/)settings with the location of your production site. 
+- For a production site you need to [set an environment variable](https://docs.travis-ci.com/user/environment-variables/#Defining-Variables-in-Repository-Settings) in the [Travis](https://travis-ci.org/) settings with the location of your production site. 
   - This variable must be called `TARGET_REPO` and is the location of a git repository.
+- Place the **public** (`.pub`) key text (`deploy_key_ds.pub` above) into the target repository for both the staging and production repository. 
+  - You can follow this guide from [GitHub on deploy keys](https://developer.github.com/v3/guides/managing-deploy-keys/#deploy-keys).
 
-### 10. 
+### 10. `Stage`, `Commit`, and `Push` changes to Github (staging/develop site)
+- In Git Bash ensure you are working within the sd-indicators directory
+  - Edit and run `cd c\users\[User]\sdg-indicators`
+- Run `git add .`
+- Edit and run `git commit -m "Insert message"`
+- Run `git push`
+
+You should now be able to see all of your changes online in your GitHub repository and staging website (`https://[UserName/OrgName].github.io/sdg-indicators/`)
+
+### 11. Pushing to Production Site
+
+To deploy to production from staging we want to merge the `develop` branch into `master`. From the front page make sure you have `develop` selected and choose "New Pull Request"
+
+![New Pull Request](img/deploy01.JPG)
+
+Because this is a fork of the [GSA](https://github.com/GSA/sdg-indicators) version you'll need to be careful to change the base fork:
+
+![Change base fork](img/deploy02.JPG)
+
+and branch. We're deploying to **master**
+
+![Change base branch](img/deploy03.JPG)
+
+Now create a new pull request
+
+![Create Pull Request](img/deploy04.JPG)
+
+Edit message and create
+
+![Edit Pull Request Message](img/deploy05.JPG)
+
+Because master has merge commits we need to add those onto develop before we can merge. Click the "Update Branch" button
+
+![Update Branch](img/deploy06.JPG)
+
+Wait for checks to complete (up to 10 minutes) and hit merge.
+
+ **Caution: this will trigger the final deployment**
+
+![Merge](img/deploy08.JPG)
+
+This will trigger another build and when that's complete the website deploys to production. This can take ~10 minutes
