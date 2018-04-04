@@ -70,21 +70,28 @@ You should see that `jekyll` provides us with a server address from which we can
 We use Travis as a continuous integration service to run tests on the code each time a change to the NRP is made and to ensure these tests successfully run.
 
 - [Sign in to Travis CI](https://travis-ci.org/auth) with your GitHub account, accepting the GitHub [access permissions confirmation](https://docs.travis-ci.com/user/github-oauth-scopes).
-  - Go to your [profile page](https://travis-ci.org/profile) and enable Travis CI builds for your fork of the `sdg-indicators` repository.
+  - Go to your [profile page](https://travis-ci.org/profile) and enable Travis CI builds for your fork of the `sdg-indicators` repository.  
+
+We use [SSH keys](https://help.ubuntu.com/community/SSH/OpenSSH/Keys), instead of passwords, to authenticate and securely transfer the website files from Travis back to GitHub, or to a production web server. You need to generate a separate key pair for each deployment (staging and production).
 - Open Git Bash and change directory to scripts/deploy
-  - Run `cd scripts/deploy`
-- Edit and run `ssh-keygen -t rsa -b 4096 -C "your_email@example.com"`
-  - This creates a new ssh key, using the provided email as a label:   
-`
+  - Run `cd scripts/deploy`  
+
+**A)**  Edit and run `ssh-keygen -t rsa -b 4096 -C "your_email@example.com"`.This creates a new ssh key, using the provided email as a label:   
+```
 Generating public/private rsa key pair.
-`
-  - When you're prompted to "Enter a file in which to save the key" you should not accept the default is the file name. For our staging site we call it `deploy_key_ds`:  
-`Enter a file in which to save the key (/c/Users/you/.ssh/id_rsa):deploy_key_ds`
-  - At the prompt, type a secure passphrase:  
+```
+**B)**  When you're prompted to "Enter a file in which to save the key" you should not accept the default is the file name. For our staging site we call it `deploy_key_ds` and for live we call it `deploy_key`:  
+```
+Enter a file in which to save the key (/c/Users/you/.ssh/id_rsa):deploy_key_ds
+```
+**C)**  At the prompt, type a secure passphrase:  
 ```
 Enter passphrase (empty for no passphrase): [Type a passphrase]
 Enter same passphrase again: [Type passphrase again]
 ```
+Repeat from step **A)** changing the file name at step **B)**
+
+You will then end up with a pair of public (`.pub`) and private keys for `deploy_key` and `deploy_key_ds`. Be very careful with the private key! If it accidentally ends up in the GitHub repository then revoke access and create a new pair.
 
 ### 7. Install Linux Subsystem for Windows
 
