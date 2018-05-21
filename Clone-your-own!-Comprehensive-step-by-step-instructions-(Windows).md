@@ -62,7 +62,16 @@ We are now ready to build and run the site locally using:
 `bundle exec jekyll serve`
 
 
-You should see that `jekyll` provides us with a server address from which we can access the site. Copy and paste this URL into any web browser to see your changes. Remember you will need to `stage`, `commit` and `push` these changes to your master branch on GitHub for others to view them.
+You should see that `jekyll` provides us with a server address from which we can access the site. Copy and paste this URL into any web browser to see your changes.
+
+Remember you will need to `stage`, `commit` and `push` these changes to your remote branch on GitHub for others to view them.
+
+- To stage your changes run one of the options below
+  - `git add -A` stages All
+  - `git add .` stages new and modified, without deleted
+  - `git add -u` stages modified and deleted, without new
+- To commit your changes edit and run `git commit -m "Commit message"`
+- To push your changes run `git push`
 
 ***
 
