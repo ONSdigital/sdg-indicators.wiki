@@ -30,7 +30,7 @@ The only step where you should not accept the default is the file name. For our 
 Enter a file in which to save the key (/c/Users/you/.ssh/id_rsa):deploy_key_ds
 ```
 
-you will then end up with a public key call file called `staging_key.pub` and a private key file called `deploy_key_ds`. Be **very** careful with the private key! If it accidentally ends up in the repo then revoke access and create a new pair.
+you will then end up with a public key call file called `deploy_key_ds.pub` and a private key file called `deploy_key_ds`. Be **very** careful with the private key! If it accidentally ends up in the repo then revoke access and create a new pair.
 
 ## Adding the public key to the target
 
