@@ -5,6 +5,8 @@
 
 [[Roles and responsibilities]]
 
+[[Design Principles]]
+
 # Initial Set Up
 [[Required skill sets]]
 
