@@ -1,12 +1,12 @@
 # Introduction
 
-When [taking a fork](https://help.github.com/articles/fork-a-repo/) of this repository for your own country, you will need to change several things. Some of these tasks have been automated but others are manual tasks.
+When [taking a fork](https://help.github.com/articles/fork-a-repo/) of this repository, and of the [data](https://github.com/ONSdigital/sdg-data) repository, for your own country, you will need to change several things. Some of these tasks have been automated but others are manual tasks.
 
 Further information can be found [here](https://github.com/datasciencecampus/sdg-indicators/files/861443/How.the.UK.have.set.up.their.copy.of.the.US.SDGs.tool.v0_2.pdf) and [here](https://gsa.github.io/sdg-indicators/assets/documents/Quick%20Start%20Guide%2004.28.17.pdf).
 
-# Scripted Changes
+# Data Repository
 
-There are two scripts written to help you deal with some of the changes automatically. These are detailed below.
+After cloning [ONSdigital/sdg-data](https://github.com/ONSdigital/sdg-data) there are two scripts written to help you deal with some of the changes automatically. These are detailed below.
 
 ## Requirements
 
@@ -42,9 +42,13 @@ The following script keeps only the `page` and `global` scope items from the met
 python3 ./reset_metadata.py
 ```
 
+# Web Repository
+
+The web respository is this one, [sdg-indicators](https://github.com/ONSdigital/sdg-indicators). There are some manual changes required in this repository.
+
 ## Resetting the `_config.yml` File
 
-The repository contains a [`_config.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/develop/_config.yml) and [`_config_prod.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/develop/_config_prod.yml), which contain various configurations for the website. Some of these settings are country specific. 
+The repository contains a [`_config.yml`](https://github.com/ONSdigital/sdg-indicators/blob/develop/_config.yml) and [`_config_prod.yml`](https://github.com/ONSdigital/sdg-indicators/blob/develop/_config_prod.yml), which contain various configurations for the website. Some of these settings are country specific. 
 
 In both `_config.yml` and `_config_prod.yml` the following entries should be changed (all near the top). It's easy to do this manually using a text editor:
 
@@ -53,9 +57,11 @@ In both `_config.yml` and `_config_prod.yml` the following entries should be cha
 | `title` | Page title in browser | U.K. Indicators For The Sustainable Development Goals |
 | `description` | Not currently used | Data Platform Prototype |
 | `analytics:  ga_prod: ` | Links your site to Google Analytics. Only in _config_prod.yml | UK-specific code|
-| `repo_name` | The repo name on GitHub | sdg-indicators |
+| `remotedatabaseurl` | The base URL of the data service | "https://ONSdigital.github.io/sdg-data"
+| `jekyll_get_data` | URL of the data service | e.g. "https://ONSdigital.github.io/sdg-data/meta/all.json" |
+| `repo_name` | The repo name on GitHub for the *data* | sdg-data |
 | `branch` | Which branch is the development branch |develop |
-| `org_name` | Your GitHub org name | datasciencecampus |
+| `org_name` | Your GitHub org name | ONSdigital |
 | `country: name`  | eg. France. Used in text in various parts of the site | UK |
 | `country: adjective` | eg. French | UK |
 
