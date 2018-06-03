@@ -66,34 +66,6 @@ In both `_config.yml` and `_config_prod.yml` the following entries should be cha
 | `country: adjective` | eg. French | UK |
 
 
-In order to reset the config file in a more automated way, the user can use the `reset_configs` script. The only downside is that this will not preserve comments and changes the order. The usage is as follows:
-
-For the file, at the command line type from the project root.
-
-```
-python3 scripts/reset_configs.py ...
-```
-
-where `...` represents some of the following options:
-
-```
--h, --help                           show this help message and exit
--f FILE, --file FILE                 str: The file name.
--r REPO, --repo REPO                 str: The new repository name
--n NAME, --name NAME                 str: The new country name
--a ADJECTIVE, --adjective ADJECTIVE  str: The new country adjective
--o ORG, --org ORG                    str: The new organisation name
-```
-
-> Note: The file name should be `_config.yml` or `_config_prod.yml`
-
-An example would be
-
-```
-python3 ./reset_configs.py -f _config.yml -n Kenya -a Kenyan -o my_org -r my_repo
-```
-Once you had made these changes, don't forget to `commit` and `push` them to GitHub to kick of the website build.
-
 # Manual Changes
 
 The following additional changes require more manual input.
