@@ -5,7 +5,7 @@ To complete the Cloning of the UK National Reporting Platform you will need to i
 <sub> <b>Technical Note:</b> Using the Windows subsystem for Linux is only necessary to run <code>travis encrypt</code> as <a href="https://docs.travis-ci.com/user/encrypting-files/#Caveat">this step errors in Windows</a>
 
 ## 1. Create a new github user
-## 2. [_Fork_](https://guides.github.com/activities/forking/) the [datasciencecampus/sdg-indicators](https://github.com/datasciencecampus/sdg-indicators) repository 
+## 2. [_Fork_](https://guides.github.com/activities/forking/) the [ONSdigital/sdg-indicators](https://github.com/ONSdigital/sdg-indicators) repository 
 ## 3. Create a local copy of directory 
 Creating a local repositry (a copy onto your PC) allows you to run scripts using python which save a lot of time in making bulk changes such as removing the UK's data and metadata.
    - Install [Git](https://git-scm.com/)
@@ -26,7 +26,7 @@ Creating a local repositry (a copy onto your PC) allows you to run scripts using
   - Run `python3 ./reset_metadata.py`
 
 - Resetting the `_config.yml` files
-  - The repository contains a [`_config.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/develop/_config.yml) and [`_config_prod.yml`](https://github.com/datasciencecampus/sdg-indicators/blob/develop/_config_prod.yml), which contain various configurations for the website. Some of these settings are country specific. 
+  - The repository contains a [`_config.yml`](https://github.com/ONSdigital/sdg-indicators/blob/develop/_config.yml) and [`_config_prod.yml`](https://github.com/ONSdigital/sdg-indicators/blob/develop/_config_prod.yml), which contain various configurations for the website. Some of these settings are country specific. 
   - In both `_config.yml` and `_config_prod.yml` the following entries need to be changed (all near the top). It's easy to do this manually using a text editor:
 
 | Name | Description |UK Value |
@@ -35,15 +35,15 @@ Creating a local repositry (a copy onto your PC) allows you to run scripts using
 | `analytics:  ga_prod: ` | Links your site to Google Analytics. Only in _config_prod.yml | UK-specific code|
 | `repo_name` | The repo name on GitHub | sdg-indicators |
 | `branch` | Which branch is the development branch |develop |
-| `org_name` | Your GitHub org name | datasciencecampus |
+| `org_name` | Your GitHub org name | ONSdigital |
 | `country: name`  | eg. France. Used in text in various parts of the site | UK |
 | `country: adjective` | eg. French | UK |
 - Other manual edits  
 
-  - Change [footer.html](https://github.com/datasciencecampus/sdg-indicators/blob/develop/_includes/footer.html)
-  - Change [favicons](https://github.com/datasciencecampus/sdg-indicators/tree/develop/assets/img/favicons) to your country's flag
-  - Change the [development disclaimer](https://github.com/datasciencecampus/sdg-indicators/blob/develop/_includes/components/dev-disclaimer.html)
-  - Various files in the [pages directory](https://github.com/datasciencecampus/sdg-indicators/tree/develop/_pages) which fill additional pages using [markdown](https://guides.github.com/features/mastering-markdown/) (e.g. [Publications](https://,atasciencecampus.github.io/sdg-indicators/publications/)) 
+  - Change [footer.html](https://github.com/ONSdigital/sdg-indicators/blob/develop/_includes/footer.html)
+  - Change [favicons](https://github.com/ONSdigital/sdg-indicators/tree/develop/assets/img/favicons) to your country's flag
+  - Change the [development disclaimer](https://github.com/ONSdigital/sdg-indicators/blob/develop/_includes/components/dev-disclaimer.html)
+  - Various files in the [pages directory](https://github.com/ONSdigital/sdg-indicators/tree/develop/_pages) which fill additional pages using [markdown](https://guides.github.com/features/mastering-markdown/) (e.g. [Publications](https://,atasciencecampus.github.io/sdg-indicators/publications/)) 
 
 ### 5. Install [Ruby](https://www.ruby-lang.org/en/downloads/) and Gems
 <sub> Please note when you get to the MSYS2 Installation Window you can press Enter to select all options <sub>  
@@ -135,7 +135,7 @@ This will paste a line of code to your screen that looks like:
 ```
 openssl aes-256-cbc -K $encrypted_XXXXXXXXXXXX_key -iv $encrypted_XXXXXXXXXXXX_iv -in keys.enc -out keys.tar -d
 ```
-Note down the names of the `_key` and `_iv` variables and replace the versions in [scripts/deploy/deploy_staging.sh](https://github.com/datasciencecampus/sdg-indicators/blob/develop/scripts/deploy/deploy_staging.sh), and [scripts/deploy/deploy.sh](https://github.com/datasciencecampus/sdg-indicators/blob/develop/scripts/deploy/deploy.sh)
+Note down the names of the `_key` and `_iv` variables and replace the versions in [scripts/deploy/deploy_staging.sh](https://github.com/ONSdigital/sdg-indicators/blob/develop/scripts/deploy/deploy_staging.sh), and [scripts/deploy/deploy.sh](https://github.com/ONSdigital/sdg-indicators/blob/develop/scripts/deploy/deploy.sh)
 
 - Using Github [Create a new repository](https://help.github.com/articles/create-a-repo/) for your production site
   -  Initialize this repository with a README file (make sure to commit the file)
