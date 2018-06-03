@@ -2,7 +2,9 @@
 
 When [taking a fork](https://help.github.com/articles/fork-a-repo/) of this repository, and of the [data](https://github.com/ONSdigital/sdg-data) repository, for your own country, you will need to change several things. Some of these tasks have been automated but others are manual tasks.
 
-Further information can be found [here](https://github.com/datasciencecampus/sdg-indicators/files/861443/How.the.UK.have.set.up.their.copy.of.the.US.SDGs.tool.v0_2.pdf) and [here](https://gsa.github.io/sdg-indicators/assets/documents/Quick%20Start%20Guide%2004.28.17.pdf).
+IMPORTANT: You need to fork **two** repositories. This one, [sdg-indicators](https://github.com/ONSdigital/sdg-indicators), and [sdg-data](https://github.com/ONSdigital/sdg-data).
+
+Further information can be found [here](https://github.com/ONSdigital/sdg-indicators/files/861443/How.the.UK.have.set.up.their.copy.of.the.US.SDGs.tool.v0_2.pdf) and [here](https://gsa.github.io/sdg-indicators/assets/documents/Quick%20Start%20Guide%2004.28.17.pdf).
 
 # Data Repository
 
