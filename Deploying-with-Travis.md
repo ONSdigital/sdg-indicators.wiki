@@ -6,7 +6,7 @@ Contact <a href="mailto:sustainabledevelopment@ons.gov.uk">sustainabledevelopmen
 
 ## Overview
 
-Our setup has two deployed websites. One is "Staging" and, whilst publicly accessible, is hidden from google searches and not generally advertised. The other is "Production", where we push the public version of the website to another location.
+Our setup has two deployed websites. One is "Staging" and, whilst publicly accessible, is hidden from google searches and not generally advertised. The other is "Production", where we push the public version of the website to another location. Both are serviced by a corresponding data service, built from [sdg-data](https://github.com/ONSdigital/sdg-data), which also follows a staging/production pattern. The instructions for setting up Travis for [sdg-indicators](https://github.com/ONSdigital/sdg-indicators) are identical to [sdg-data](https://github.com/ONSdigital/sdg-data).
 
 ### Staging
 
