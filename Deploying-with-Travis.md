@@ -60,3 +60,7 @@ Wait for checks to complete (up to 10 minutes) and hit merge.
 This will trigger another build and when that's complete the website deploys to production. This can take ~10 minutes
 
 ![Animation of entire process](img/animation.gif)
+
+# Deploying the Data Service
+
+Note that all of these procedures are identical for the data service, [sdg-data](https://github.com/ONSdigital/sdg-data). Both need to be released independently and can be managed by separate teams if preferred.
