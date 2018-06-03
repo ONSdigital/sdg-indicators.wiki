@@ -11,9 +11,6 @@ scripts/build/cibuild.sh
 If you are in Windows you may need to run the `cibuild.sh` steps separately:
 
 ```sh
-# Run the preprocessors
-python scripts/build/headlines.py
-python scripts/build/edge_detect.py
 # Build the website
 bundle exec jekyll build --config _config_prod.yml
 ```
