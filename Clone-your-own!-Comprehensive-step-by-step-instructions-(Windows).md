@@ -4,7 +4,7 @@ To complete the Cloning of the UK National Reporting Platform you will need to i
 
 <sub> <b>Technical Note:</b> Using the Windows subsystem for Linux is only necessary to run <code>travis encrypt</code> as <a href="https://docs.travis-ci.com/user/encrypting-files/#Caveat">this step errors in Windows</a>
 
-## 1. Create a new github user
+## 1. Create a new github user and [organisation](https://help.github.com/articles/creating-a-new-organization-from-scratch/)
 ## 2. [_Fork_](https://guides.github.com/activities/forking/) the [ONSdigital/sdg-indicators](https://github.com/ONSdigital/sdg-indicators) and  [ONSdigital/sdg-data](https://github.com/ONSdigital/sdg-data) repositories 
 ## 3. Create a local copy of both directories 
 Creating a local repository (a copy onto your PC) allows you to run scripts using python which save a lot of time in making bulk changes such as removing the UK's data and metadata.
