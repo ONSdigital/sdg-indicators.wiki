@@ -54,7 +54,7 @@ Creating a local repository (a copy onto your PC) allows you to run scripts usin
 <sub> Please note when you get to the MSYS2 Installation Window you can press Enter to select all options <sub>  
 
 We need to install Ruby to use the Jekyll [_gem_](http://guides.rubygems.org/what-is-a-gem/) which is a static site generator used for hosting the National Reporting Platform on Github. Once Ruby is installed...
-- Change your working directory to your newly created local clone by running `cd sdg-indicators` (still in Git Bash)
+- Change your working directory to your clone of sdg-indicators by running `cd sdg-indicators` (still in Git Bash)
 - Run `gem install bundler`
 - Run `bundle install`
   - This will install [html proofer](https://github.com/gjtorikian/html-proofer) and [Jekyll](https://jekyllrb.com/) Gems for Ruby
@@ -66,10 +66,11 @@ We are now ready to build and run the site locally using:
 
 `bundle exec jekyll serve`
 
-
 You should see that `jekyll` provides us with a server address from which we can access the site. Copy and paste this URL into any web browser to see your changes.
 
-Remember you will need to `stage`, `commit` and `push` these changes to your remote branch on GitHub for others to view them.
+<sub> Data changes may not display without `sdg-indicators` being updated with `sdg-data` <sub>
+
+Remember you will need to `stage`, `commit` and `push` these changes to your remote branch on GitHub for others to view them. You will need to do this for both repositories.
 
 - To stage your changes run one of the options below
   - `git add -A` stages All
