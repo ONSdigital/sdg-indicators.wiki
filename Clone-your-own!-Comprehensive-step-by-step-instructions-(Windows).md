@@ -85,9 +85,16 @@ Remember you will need to `stage`, `commit` and `push` these changes to your rem
 We use Travis as a continuous integration service to run tests on the code each time a change to the NRP is made and to ensure these tests successfully run.
 
 - [Sign in to Travis CI](https://travis-ci.org/auth) with your GitHub account, accepting the GitHub [access permissions confirmation](https://docs.travis-ci.com/user/github-oauth-scopes).
-  - Go to your [profile page](https://travis-ci.org/profile) and enable Travis CI builds for your fork of the `sdg-indicators` repository.  
+  - Go to your [profile page](https://travis-ci.org/profile)
+  - Grant Travis access to your organisation
+  - Enable Travis CI builds for your fork of the `sdg-indicators` and `sdg-data` repositories.  
 
 We use [SSH keys](https://help.ubuntu.com/community/SSH/OpenSSH/Keys), instead of passwords, to authenticate and securely transfer the website files from Travis back to GitHub, or to a production web server. You need to generate a separate key pair for each deployment (staging and production).
+
+***
+
+**Repeat these steps for `sdg-indicators` and `sdg-data`:**
+
 - Open Git Bash and change directory to scripts/deploy
   - Run `cd scripts/deploy`  
 
@@ -113,6 +120,8 @@ Now we are going to Tar our private keys together, ready for encryption, and del
 - Run `tar cvf keys.tar deploy_key deploy_key_ds`
 - Run `rm deploy_key deploy_key_ds`
 
+***
+
 The next step, encrypting the Tar file, requires us to install and use the Linux Subsystem for Windows.
 
 ### 7. Install Linux Subsystem for Windows
@@ -131,6 +140,8 @@ The next step, encrypting the Tar file, requires us to install and use the Linux
 - Run `sudo apt-get install build-essential ruby2.4 ruby2.4-dev`
 
 ### 9. Set up [Travis](https://travis-ci.org/) [Part 2]
+
+**Repeat these steps for `sdg-indicators` and `sdg-data`:**
 - In Unbuntu change directory to your repository scripts deploy folder
   - Run `cd /mnt/c/Users/[User]/sdg-indicators/scripts/deploy`
 - Run `gem install travis` 
@@ -147,6 +158,7 @@ Note down the names of the `_key` and `_iv` variables and replace the versions i
   -  Initialize this repository with a README file (make sure to commit the file)
 - For a production site you need to [set an environment variable](https://docs.travis-ci.com/user/environment-variables/#Defining-Variables-in-Repository-Settings) in the [Travis](https://travis-ci.org/) settings with the location of your production site. 
   - This variable must be called `TARGET_REPO` and is the location of a git repository.
+    - `TARGET_REPO` for `sdg-indicators` ->
 - Place the **public** (`.pub`) key text (`deploy_key_ds.pub` above) into the target repository for both the staging and production repository. 
   - You can follow this guide from [GitHub on deploy keys](https://developer.github.com/v3/guides/managing-deploy-keys/#deploy-keys).
 
