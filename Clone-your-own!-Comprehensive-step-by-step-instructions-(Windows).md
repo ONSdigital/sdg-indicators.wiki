@@ -5,39 +5,44 @@ To complete the Cloning of the UK National Reporting Platform you will need to i
 <sub> <b>Technical Note:</b> Using the Windows subsystem for Linux is only necessary to run <code>travis encrypt</code> as <a href="https://docs.travis-ci.com/user/encrypting-files/#Caveat">this step errors in Windows</a>
 
 ## 1. Create a new github user
-## 2. [_Fork_](https://guides.github.com/activities/forking/) the [ONSdigital/sdg-indicators](https://github.com/ONSdigital/sdg-indicators) repository 
-## 3. Create a local copy of directory 
-Creating a local repositry (a copy onto your PC) allows you to run scripts using python which save a lot of time in making bulk changes such as removing the UK's data and metadata.
+## 2. [_Fork_](https://guides.github.com/activities/forking/) the [ONSdigital/sdg-indicators](https://github.com/ONSdigital/sdg-indicators) and  [ONSdigital/sdg-data](https://github.com/ONSdigital/sdg-data) repositories 
+## 3. Create a local copy of both directories 
+Creating a local repository (a copy onto your PC) allows you to run scripts using python which save a lot of time in making bulk changes such as removing the UK's data and metadata.
    - Install [Git](https://git-scm.com/)
    - Open Git Bash
      - Edit, to your username, and run `git config --global user.name "Mona Lisa"`
      - Edit, to your email, and run `git config --global user.email "email@example.com"`
      - Navigate to area on your pc you would like to save your repository using the `cd` command (e.g. `cd c\users\user`)
-     - Clone the online repository locally by editing and running `git clone https://github.com/{#NAME}/sdg-indicators.git`
+     - Clone the online repository locally by editing and running `git clone https://github.com/{#NAME}/sdg-indicators.git` and `git clone https://github.com/{#NAME}/sdg-data.git`
   
-### 4. Making changes to the repository for your country
+### 4. Making changes to the repositories for your country
 - Install [Python](https://www.anaconda.com/download/)
   - Now using python we can run scripts to remove all UK metadata and data in bulk. 
 - Running Python scripts  
 <sub> If you have errors using the Git Bash method below please note that this step can be done with any python interface of your choice instaled with Anaconda (e.g. Spyder) <sub>  
 
+  - Ensure your working directory is in `sdg-data`
   - Run `cd scripts` (still in Git Bash)
   - Run `python3 ./reset_csvs.py`
   - Run `python3 ./reset_metadata.py`
 
 - Resetting the `_config.yml` files
-  - The repository contains a [`_config.yml`](https://github.com/ONSdigital/sdg-indicators/blob/develop/_config.yml) and [`_config_prod.yml`](https://github.com/ONSdigital/sdg-indicators/blob/develop/_config_prod.yml), which contain various configurations for the website. Some of these settings are country specific. 
+  - The `sdg-indicators` repository contains a [`_config.yml`](https://github.com/ONSdigital/sdg-indicators/blob/develop/_config.yml) and [`_config_prod.yml`](https://github.com/ONSdigital/sdg-indicators/blob/develop/_config_prod.yml), which contain various configurations for the website. Some of these settings are country specific. 
   - In both `_config.yml` and `_config_prod.yml` the following entries need to be changed (all near the top). It's easy to do this manually using a text editor:
 
 | Name | Description |UK Value |
-|:---------|:---------|:---------|
+|:--------|:----------------|:------------------------------|
 | `title` | Page title in browser | U.K. Indicators For The Sustainable Development Goals |
+| `description` | Not currently used | Data Platform Prototype |
 | `analytics:  ga_prod: ` | Links your site to Google Analytics. Only in _config_prod.yml | UK-specific code|
-| `repo_name` | The repo name on GitHub | sdg-indicators |
+| `remotedatabaseurl` | The base URL of the data service | "https://ONSdigital.github.io/sdg-data"
+| `jekyll_get_data` | URL of the data service | e.g. "https://ONSdigital.github.io/sdg-data/meta/all.json" |
+| `repo_name` | The repo name on GitHub for the *data* | sdg-data |
 | `branch` | Which branch is the development branch |develop |
 | `org_name` | Your GitHub org name | ONSdigital |
 | `country: name`  | eg. France. Used in text in various parts of the site | UK |
 | `country: adjective` | eg. French | UK |
+
 - Other manual edits  
 
   - Change [footer.html](https://github.com/ONSdigital/sdg-indicators/blob/develop/_includes/footer.html)
