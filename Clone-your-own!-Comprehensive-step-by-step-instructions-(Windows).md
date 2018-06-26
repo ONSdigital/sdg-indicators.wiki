@@ -1,6 +1,13 @@
-**Prerequisites**:  Windows 10 (64-bit)  
+<table style="border: 1px solid black">
+<tr>
+<td>
+<b>Prerequisites</b>:  Windows 10 (64-bit)  
 
 To complete the Cloning of the UK National Reporting Platform you will need to install Git, Ruby, Python, Windows Subsystem for Linux, Ubuntu App, and Ruby for Linux. You will be prompted to install software as needed whilst progressing through the step-by-step guide below, which may aid understanding of its use, or, alternatively, these can all be installed before.
+</td>
+</tr>
+</table>
+
 
 <sub> <b>Technical Note:</b> Using the Windows subsystem for Linux is only necessary to run <code>travis encrypt</code> as <a href="https://docs.travis-ci.com/user/encrypting-files/#Caveat">this step errors in Windows</a>
 
@@ -59,28 +66,6 @@ We need to install Ruby to use the Jekyll [_gem_](http://guides.rubygems.org/wha
 - Run `bundle install`
   - This will install [html proofer](https://github.com/gjtorikian/html-proofer) and [Jekyll](https://jekyllrb.com/) Gems for Ruby
 
-***
-
-### OPTIONAL
-We are now ready to build and run the site locally using:
-
-`bundle exec jekyll serve`
-
-You should see that `jekyll` provides us with a server address from which we can access the site. Copy and paste this URL into any web browser to see your changes.
-
-<sub> Data changes may not display without `sdg-indicators` being updated with `sdg-data` <sub>
-
-Remember you will need to `stage`, `commit` and `push` these changes to your remote branch on GitHub for others to view them. You will need to do this for both repositories.
-
-- To stage your changes run one of the options below
-  - `git add -A` stages All
-  - `git add .` stages new and modified, without deleted
-  - `git add -u` stages modified and deleted, without new
-- To commit your changes edit and run `git commit -m "Commit message"`
-- To push your changes run `git push`
-
-***
-
 ### 6. Set up [Travis](https://travis-ci.org/) [Part 1]
 We use Travis as a continuous integration service to run tests on the code each time a change to the NRP is made and to ensure these tests successfully run.
 
@@ -93,12 +78,12 @@ We use [SSH keys](https://help.ubuntu.com/community/SSH/OpenSSH/Keys), instead o
 
 ***
 
-**Repeat these steps for `sdg-indicators` and `sdg-data`:**
+ **Repeat these steps for `sdg-indicators` and `sdg-data`:**
 
 - Open Git Bash and change directory to scripts/deploy
   - Run `cd scripts/deploy`  
 
-**A)**  Edit and run `ssh-keygen -t rsa -b 4096 -C "your_email@example.com"`.This creates a new ssh key, using the provided email as a label:   
+ **A)**  Edit and run `ssh-keygen -t rsa -b 4096 -C "your_email@example.com"`.This creates a new ssh key, using the provided email as a label:   
 ```
 Generating public/private rsa key pair.
 ```
@@ -119,6 +104,8 @@ Now we are going to Tar our private keys together, ready for encryption, and del
 
 - Run `tar cvf keys.tar deploy_key deploy_key_ds`
 - Run `rm deploy_key deploy_key_ds`
+
+### &#8634;
 
 ***
 
@@ -146,6 +133,8 @@ The next step, encrypting the Tar file, requires us to install and use the Linux
 - Run `travis login`
   - Enter your Github username and password
 
+***
+
 **Repeat these steps for `sdg-indicators` and `sdg-data`:**
 - Change directory to your repository scripts/deploy/ folder
   - Run `cd /mnt/c/Users/[User]/sdg-[indicators/data]/scripts/deploy`
@@ -164,19 +153,27 @@ At this point we need to create two new repositories which will be used to host 
   - This variable must be called `TARGET_REPO` and its value is the location of a git repository (SSH URL).
     - `TARGET_REPO` for `sdg-indicators` &#8594; sustainabledevelopment-[Country].github.io SSH URL
     - `TARGET_REPO` for `sdg-data` &#8594; sdg-data-pub SSH URL
-- Place the **public** (`.pub`) key text (`deploy_key_ds.pub` above) into the target repository for both the staging and production repository. 
+- Place the **public** (`.pub`) key text (`deploy_key_ds.pub` above) into the target repository for both the staging and public repository. 
   - You can follow this guide from [GitHub on deploy keys](https://developer.github.com/v3/guides/managing-deploy-keys/#deploy-keys).
 
+### &#8634;
+
+***
+
 ### 10. `Stage`, `Commit`, and `Push` changes to Github (staging/develop site)
-- In Git Bash ensure you are working within the sd-indicators directory
-  - Edit and run `cd c\users\[User]\sdg-indicators`
-- Run `git add .`
-- Edit and run `git commit -m "Insert message"`
-- Run `git push`
+
+Remember you will need to `stage`, `commit` and `push` these changes to your remote branches on GitHub for others to view them. You will need to do this for both repositories.
+
+- To stage your changes run one of the options below
+  - `git add -A` stages All
+  - `git add .` stages new and modified, without deleted
+  - `git add -u` stages modified and deleted, without new
+- To commit your changes edit and run `git commit -m "Commit message"`
+- To push your changes run `git push`
 
 You should now be able to see all of your changes online in your GitHub repository and staging website (`https://[UserName/OrgName].github.io/sdg-indicators/`)
 
-### 11. Pushing to Production Site
+### 11. Pushing to Public/Production Site
 
 To deploy to production from staging we want to merge the `develop` branch into `master`. From the front page make sure you have `develop` selected and choose "New Pull Request"
 
