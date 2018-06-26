@@ -165,7 +165,7 @@ At this point we need to create two new repositories which will be used to host 
 
 Remember you will need to `stage`, `commit` and `push` these changes to your remote branches on GitHub for others to view them. You will need to do this for both repositories.
 
-- To stage your changes run one of the options below
+- To stage your changes run one of the options below in Git Bash
   - `git add -A` stages All
   - `git add .` stages new and modified, without deleted
   - `git add -u` stages modified and deleted, without new
