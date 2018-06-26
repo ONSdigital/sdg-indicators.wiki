@@ -176,15 +176,15 @@ You should now be able to see all of your changes online in your GitHub reposito
 
 ### 11. Pushing to Public/Production Site
 
-To deploy to production from staging we want to merge the `develop` branch into `master`. From the front page make sure you have `develop` selected and choose "New Pull Request"
+To deploy to production from staging we want to merge the `develop` branch into `master`. From the front page make sure you have `develop` selected and choose "New Pull Request". This process need to be completed for both `sdg-indicators` and `sdg-data`
 
 ![New Pull Request](img/deploy01.JPG)
 
-Change the base fork:
+Ensure the base fork is your repository:
 
 ![Change base fork](img/deploy02.JPG)
 
-and branch. We're deploying to **master**
+Change base branch to **master**
 
 ![Change base branch](img/deploy03.JPG)
 
@@ -192,18 +192,11 @@ Now create a new pull request
 
 ![Create Pull Request](img/deploy04.JPG)
 
-Edit message and create
-
-![Edit Pull Request Message](img/deploy05.JPG)
-
 Because master has merge commits we need to add those onto develop before we can merge. Click the "Update Branch" button
 
 ![Update Branch](img/deploy06.JPG)
 
-Wait for checks to complete (up to 10 minutes) and hit merge.
-
- **Caution: this will trigger the final deployment**
+Wait for checks to complete and then click merge.
 
 ![Merge](img/deploy08.JPG)
 
-This will trigger another build and when that's complete the website deploys to production. This can take ~10 minutes
