@@ -72,7 +72,8 @@ We use Travis as a continuous integration service to run tests on the code each 
 - [Sign in to Travis CI](https://travis-ci.org/auth) with your GitHub account, accepting the GitHub [access permissions confirmation](https://docs.travis-ci.com/user/github-oauth-scopes).
   - Go to your [profile page](https://travis-ci.org/profile)
   - Grant Travis access to your organisation
-  - Enable Travis CI builds for your fork of the `sdg-indicators` and `sdg-data` repositories.  
+  - Enable Travis CI builds for your fork of the `sdg-indicators` and `sdg-data` repositories. 
+    - For `sdg-data` go the the Travis settings and limit concurrent jobs to `1`
 
 We use [SSH keys](https://help.ubuntu.com/community/SSH/OpenSSH/Keys), instead of passwords, to authenticate and securely transfer the website files from Travis back to GitHub, or to a production web server. You need to generate a separate key pair for each deployment (staging and production).
 
@@ -179,7 +180,7 @@ To deploy to production from staging we want to merge the `develop` branch into 
 
 ![New Pull Request](img/deploy01.JPG)
 
-Because this is a fork of the [GSA](https://github.com/GSA/sdg-indicators) version you'll need to be careful to change the base fork:
+Change the base fork:
 
 ![Change base fork](img/deploy02.JPG)
 
