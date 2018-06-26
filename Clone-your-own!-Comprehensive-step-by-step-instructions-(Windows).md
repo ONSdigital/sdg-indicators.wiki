@@ -176,7 +176,7 @@ You should now be able to see all of your changes online in your GitHub reposito
 
 ### 11. Pushing to Public/Production Site
 
-To deploy to production from staging we want to merge the `develop` branch into `master`. This process need to be completed for both `sdg-indicators` and `sdg-data`.
+To deploy to production from staging we want to merge the `develop` branch into `master`. This process need to be completed for both `sdg-indicators` and `sdg-data`:
 
 1. From the front page make sure you have `develop` selected and choose ["New Pull Request"](img/deploy01.JPG). 
 
