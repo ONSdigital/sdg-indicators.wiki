@@ -141,25 +141,29 @@ The next step, encrypting the Tar file, requires us to install and use the Linux
 
 ### 9. Set up [Travis](https://travis-ci.org/) [Part 2]
 
-**Repeat these steps for `sdg-indicators` and `sdg-data`:**
-- In Unbuntu change directory to your repository scripts deploy folder
-  - Run `cd /mnt/c/Users/[User]/sdg-indicators/scripts/deploy`
-- Run `gem install travis` 
-- Run `travis encrypt-file keys.tar`
+- In Unbuntu install Travis gem
+  - Run `gem install travis` 
+- Run `travis login`
+  - Enter your Github username and password
 
-This will paste a line of code to your screen that looks like: 
+**Repeat these steps for `sdg-indicators` and `sdg-data`:**
+- Change directory to your repository scripts/deploy/ folder
+  - Run `cd /mnt/c/Users/[User]/sdg-[indicators/data]/scripts/deploy`
+- Run `travis encrypt-file keys.tar`
+  - This will paste a line of code to your screen that looks like: 
 
 ```
 openssl aes-256-cbc -K $encrypted_XXXXXXXXXXXX_key -iv $encrypted_XXXXXXXXXXXX_iv -in keys.enc -out keys.tar -d
 ```
-Note down the names of the `_key` and `_iv` variables and replace the versions in [scripts/deploy/deploy_staging.sh](https://github.com/ONSdigital/sdg-indicators/blob/develop/scripts/deploy/deploy_staging.sh), and [scripts/deploy/deploy.sh](https://github.com/ONSdigital/sdg-indicators/blob/develop/scripts/deploy/deploy.sh)
+  - Note down the names of the `_key` and `_iv` variables and replace the versions in [scripts/deploy/deploy_staging.sh](https://github.com/ONSdigital/sdg-indicators/blob/develop/scripts/deploy/deploy_staging.sh), and [scripts/deploy/deploy.sh](https://github.com/ONSdigital/sdg-indicators/blob/develop/scripts/deploy/deploy.sh) for both sdg-indicators and sdg-data.
 
-- Using Github [Create a new repository](https://help.github.com/articles/create-a-repo/) for your production site
+At this point we need to create two new repositories which will be used to host your public site.
+- Using Github [Create a new repository](https://help.github.com/articles/create-a-repo/) in your organisation for your public site HTML, called sustainabledevelopment-[Country].github.io, and another for data, called sdg-data-pub.
   -  Initialize this repository with a README file (make sure to commit the file)
 - For a production site you need to [set an environment variable](https://docs.travis-ci.com/user/environment-variables/#Defining-Variables-in-Repository-Settings) in the [Travis](https://travis-ci.org/) settings with the location of your production site. 
   - This variable must be called `TARGET_REPO` and its value is the location of a git repository (SSH URL).
-    - `TARGET_REPO` for `sdg-indicators` &#8594; `sustainabledevelopment-[Country].github.io` SSH URL
-    - `TARGET_REPO` for `sdg-data` &#8594; `sdg-data-prod` SSH URL
+    - `TARGET_REPO` for `sdg-indicators` &#8594; sustainabledevelopment-[Country].github.io SSH URL
+    - `TARGET_REPO` for `sdg-data` &#8594; sdg-data-pub SSH URL
 - Place the **public** (`.pub`) key text (`deploy_key_ds.pub` above) into the target repository for both the staging and production repository. 
   - You can follow this guide from [GitHub on deploy keys](https://developer.github.com/v3/guides/managing-deploy-keys/#deploy-keys).
 
