@@ -157,8 +157,9 @@ Note down the names of the `_key` and `_iv` variables and replace the versions i
 - Using Github [Create a new repository](https://help.github.com/articles/create-a-repo/) for your production site
   -  Initialize this repository with a README file (make sure to commit the file)
 - For a production site you need to [set an environment variable](https://docs.travis-ci.com/user/environment-variables/#Defining-Variables-in-Repository-Settings) in the [Travis](https://travis-ci.org/) settings with the location of your production site. 
-  - This variable must be called `TARGET_REPO` and is the location of a git repository.
-    - `TARGET_REPO` for `sdg-indicators` ->
+  - This variable must be called `TARGET_REPO` and its value is the location of a git repository (SSH URL).
+    - `TARGET_REPO` for `sdg-indicators` &#8594; `sustainabledevelopment-[Country].github.io` SSH URL
+    - `TARGET_REPO` for `sdg-data` &#8594; `sdg-data-prod` SSH URL
 - Place the **public** (`.pub`) key text (`deploy_key_ds.pub` above) into the target repository for both the staging and production repository. 
   - You can follow this guide from [GitHub on deploy keys](https://developer.github.com/v3/guides/managing-deploy-keys/#deploy-keys).
 
