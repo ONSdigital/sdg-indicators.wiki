@@ -11,5 +11,5 @@ The SDG National Reporting Platform has both a [staging](https://onsdigital.gith
 - [ONS Digital: sdg-indicators](https://github.com/ONSdigital/sdg-indicators) holds CSS, Javascript, and HTML which controls website styling and data/metadata display.
 - [ONS Digital: sdg-build](https://github.com/ONSdigital/sdg-build) contains python which controls and checks the build of the data and metadata.
  
-- [Sustainable Development UK:sdg-data](https://github.com/sustainabledevelopment-uk/sdg-data) holds CSV and JSON files which contain data and metadata for the live site.
-- [Sustainable Development UK:sustainabledevelopment-uk.github.io](https://github.com/sustainabledevelopment-uk/sustainabledevelopment-uk.github.io) contains HTML for the styling and data/metadata display of live site.
+- [Sustainable Development UK: sdg-data](https://github.com/sustainabledevelopment-uk/sdg-data) holds CSV and JSON files which contain data and metadata for the live site.
+- [Sustainable Development UK: sustainabledevelopment-uk.github.io](https://github.com/sustainabledevelopment-uk/sustainabledevelopment-uk.github.io) contains HTML for the styling and data/metadata display of live site.
