@@ -63,4 +63,4 @@ Some indicators are reported using different units of measure. A special column 
 
 ## White space
 
-You can double check for white space within an Excel file using a COUNTIF formula or running a macro
+You can double check for white space within an Excel file using a COUNTIF formula or by running a macro. We will add more information on this soon.
