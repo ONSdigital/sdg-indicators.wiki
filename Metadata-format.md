@@ -2,6 +2,33 @@
 
 When editing metadata, the individual fields are associated with a particular tag. This page details what each of those tags represents. This is mostly relevant for developers of the site, but users will also find it useful if they are adding additional "Raw Metadata" in the Prose interface.
 
+# Mandatory fields (** = mandatory * = recommended)
+
+##Already populated from UN.STAT
+
+Indicator name (**)
+Target name (**)
+Target number (**)
+UN designated tier (*)
+UN custodian agency (*)
+Link to UN metadata (*)
+Link to UN metadata text (*)
+
+##Require populating
+
+Geographical coverage (**)
+Unit of measurement (**)
+Reporting status (needs to be complete')' (**)
+Graph type (line by default) (**)
+Graph title (**)
+data_non_statistical (true/false) (**)
+Source 1 active (checkbox) (*)
+Source 1: Organisation (*)
+Source 1: Link to data source (*)
+Source 1: Link to data source text (*)
+
+The rest are optional fields (incl. data sources 2-6)
+
 # Metadata Groups
 
 ## National Metadata
