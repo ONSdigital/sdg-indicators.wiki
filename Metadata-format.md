@@ -4,7 +4,7 @@ When editing metadata, the individual fields are associated with a particular ta
 
 # Mandatory fields
 
-##Already populated from UN.STAT
+## Already populated from UN.STAT
 
 Indicator name MANDATORY
 
@@ -20,7 +20,7 @@ Link to UN metadata RECOMMENDED
 
 Link to UN metadata text RECOMMENDED
 
-##Require populating
+## Require populating
 
 Geographical coverage  MANDATORY
 
