@@ -25,6 +25,8 @@
 
 [[Metadata format]]
 
+[[Push to Staging and Live]]
+
 [[Permissions for Adding Data]]
 
 [[Data Scenarios and Characteristics]]
