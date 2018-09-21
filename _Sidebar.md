@@ -25,13 +25,13 @@
 
 [[Metadata format]]
 
-[[Push to Staging and Live]]
-
 [[Permissions for Adding Data]]
 
 [[Data Scenarios and Characteristics]]
 
 # Development
+[[Push to Live]]
+
 [[Development installation instructions]]
 
 [[Deploying to GitHub Pages]]
