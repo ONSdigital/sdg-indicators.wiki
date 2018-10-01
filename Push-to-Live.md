@@ -28,6 +28,7 @@ Changes to the develop branch of [sdg-data](https://github.com/ONSdigital/sdg-da
 
 ![](https://github.com/ONSdigital/sdg-indicators/blob/develop/assets/img/guidance%20push%20to%20live%204.png)
 ![](https://github.com/ONSdigital/sdg-indicators/blob/develop/assets/img/guidance%20push%20to%20live%205.png)
+________________________________________________________________________
 
 Changes to the master branch of [sdg-data](https://github.com/ONSdigital/sdg-data) will appear on the [Live](https://sustainabledevelopment-uk.github.io/) site after a delay of 10 minutes to several hours. If no changes are visible after 1 day, proceed to the instructions below. 
 
