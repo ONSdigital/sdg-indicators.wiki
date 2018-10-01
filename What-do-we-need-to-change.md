@@ -26,6 +26,8 @@ pip install -r requirements.txt
 
 This will install the relevant Python modules needed. If you're in Windows you may find that the python3 alias doesn't exist. So long as your installed version is python 3 then you can replace `python3` with `python` everywhere below.
 
+**Note**: If you are having trouble running these scripts through the command line, you can try adding python to your system's [environmental variables](https://stackoverflow.com/questions/3701646/how-to-add-to-the-pythonpath-in-windows), or simply run the scripts through the Anaconda Prompt (or manually, by navigating to sdg-data/scripts and double clicking the reset_csvs.py and reset_metadata.py files).
+
 ## Resetting the Data
 
 Once the requirements are installed, the user can reset the csv files stored in `/data`. This can be done by typing
