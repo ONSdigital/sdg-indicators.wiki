@@ -1,23 +1,14 @@
 Instructions on how to push changes to the Live/Production site.
-1. How to Push to Staging
-2. How to Push to Live
+1. How to Push to Staging - https://onsdigital.github.io/sdg-indicators/
+2. How to Push to Live - https://sustainabledevelopment-uk.github.io/
 
 ________________________________________________________________________
 
 # How to Push to Staging
 
-Changes to the develop branch of [sdg-data](https://github.com/ONSdigital/sdg-data) will appear on the [Staging](https://onsdigital.github.io/sdg-indicators/) site after a delay of 10 minutes to several hours (data uploads faster). If no changes are visible after 1 day, try clearing your browser cache.
+Changes to the develop branch of [sdg-data](https://github.com/ONSdigital/sdg-data) will appear on the [Staging](https://onsdigital.github.io/sdg-indicators/) site after a delay of 10 minutes to several hours. If no changes are visible after 1 day, try clearing your browser cache.
 
 # How to Push to Live
-## This will push all data and metadata to the [Production/Live](https://sustainabledevelopment-uk.github.io/) site. Note that changes can take 1-2 days to appear on the NRP.
-1.	Go to [Travis-ci.org](https://travis-ci.org/ONSdigital/sdg-indicators) and find the sdg-indicators branch. If the most recent commit is ‘Push to Live’ and it passed, then click ‘Restart Build’ and you’re done. If this isn’t the case, then follow the steps below.
-
-![](https://github.com/ONSdigital/sdg-indicators/blob/develop/assets/img/guidance%20push%20to%20live%206.png)
-
-2.	Go to [sdg-indicators](https://github.com/ONSdigital/sdg-indicators), and make sure branch is 'develop'. Add/delete an empty line at the bottom of [Readme.md](https://github.com/onsdigital/sdg-indicators/edit/develop/README.md) and merge this change to the develop branch. Develop is now a change ahead of master, allowing you to merge them.
-3.	Click 'new pull request', then follow steps 2-6 of ‘Push to Staging’ below, ensuring that you title the pull request ‘Push to Live’ rather than ‘Push to Staging’.
-
-
 
 1. Go into the [sdg-data](https://github.com/ONSdigital/sdg-data) repository. Make sure branch is 'develop' and click 'new pull request'.
 
@@ -37,3 +28,13 @@ Changes to the develop branch of [sdg-data](https://github.com/ONSdigital/sdg-da
 
 ![](https://github.com/ONSdigital/sdg-indicators/blob/develop/assets/img/guidance%20push%20to%20live%204.png)
 ![](https://github.com/ONSdigital/sdg-indicators/blob/develop/assets/img/guidance%20push%20to%20live%205.png)
+
+Changes to the master branch of [sdg-data](https://github.com/ONSdigital/sdg-data) will appear on the [Live](https://sustainabledevelopment-uk.github.io/) site after a delay of 10 minutes to several hours. If no changes are visible after 1 day, proceed to the instructions below. 
+
+1.	Go to [Travis-ci.org](https://travis-ci.org/ONSdigital/sdg-indicators) and find the sdg-indicators branch. If the most recent commit is ‘Push to Live’ and it passed, then click ‘Restart Build’ and the live site will rebuild. If this isn’t the case, then follow the steps below.
+Note: The repo is set up to rebuild automatically every evening (6pm), but this feature can be disabled by going to sdg-indicator [Settings](https://travis-ci.org/ONSdigital/sdg-indicators/settings), and turning off 'Build Pushed Branches'. Manual rebuilds will still succeed. 
+
+![](https://github.com/ONSdigital/sdg-indicators/blob/develop/assets/img/guidance%20push%20to%20live%206.png)
+
+2.	Go to [sdg-indicators](https://github.com/ONSdigital/sdg-indicators), and make sure branch is 'develop'. Add/delete an empty line at the bottom of [Readme.md](https://github.com/onsdigital/sdg-indicators/edit/develop/README.md) and merge this change to the develop branch. Develop is now a change ahead of master, allowing you to merge them.
+3.	Click 'new pull request', then follow steps 2-6 of ‘Push to Staging’ below, ensuring that you title the pull request ‘Push to Live’ rather than ‘Push to Staging’.
