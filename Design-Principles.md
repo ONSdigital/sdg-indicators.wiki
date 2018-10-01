@@ -16,7 +16,7 @@ There are two main components for this project: **Data** and **Web**.
 
 The data side of the project aims to support the reporting of national indicators by (optionally) managing data storage and dissemination in standard formats so it can easily be read by *machines*.
 
-The [sdg-data](https://github.com/ONSdigital/sdg-data) repository is the home of the data component and it calls upon other supporting tools, such as the [sdg-build]([sdg-indicators](https://github.com/ONSdigital/sdg-build) component, that turns the raw data into a web service.
+The [sdg-data](https://github.com/ONSdigital/sdg-data) repository is the home of the data component and it calls upon other supporting tools, such as the [sdg-build](https://github.com/ONSdigital/sdg-build) component, that turns the raw data into a web service.
 
 Road map includes:
 
