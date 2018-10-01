@@ -1,6 +1,6 @@
 Instructions on how to push changes to the Live/Production site.
-1. How to Push to Staging - https://onsdigital.github.io/sdg-indicators/
-2. How to Push to Live - https://sustainabledevelopment-uk.github.io/
+1. **How to Push to Staging** - https://onsdigital.github.io/sdg-indicators/
+2. **How to Push to Live** - https://sustainabledevelopment-uk.github.io/
 
 ________________________________________________________________________
 
