@@ -34,5 +34,5 @@ Note: The repo is set up to rebuild automatically every evening (6pm), but this 
 
 ![](https://github.com/ONSdigital/sdg-indicators/blob/develop/assets/img/guidance%20push%20to%20live%206.png)
 
-2.	Go to [sdg-indicators](https://github.com/ONSdigital/sdg-indicators), and make sure branch is 'develop'. Add/delete an empty line at the bottom of [Readme.md](https://github.com/onsdigital/sdg-indicators/edit/develop/README.md) and merge this change to the develop branch. Develop is now a change ahead of master, allowing you to merge them.
+2.	Go to [sdg-indicators](https://github.com/ONSdigital/sdg-indicators), and make sure branch is 'develop'. Add/delete an empty line at the bottom of [Readme.md](https://github.com/onsdigital/sdg-indicators/edit/develop/README.md) and merge this change to the develop branch. Develop is now a change ahead of master, allowing you to merge them - if there are no changes, then a merge cannot be done.
 3.	Click 'new pull request', then follow steps 2-6 of ‘How to pushsdg-data to live’ above, ensuring that you title the pull request ‘Push to Live’.
