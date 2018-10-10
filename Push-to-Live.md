@@ -3,7 +3,7 @@ This page includes instructions on how to push changes on the staging site to th
 Important: Before you do the push to live, make sure all data and metadata pull requests submitted to the staging site have been merged in - anything not merged in will be ignored and won't go live.
 ________________________________________________________________________
 
-# How to Push to Live
+## How to Push to Live
 
 1. Go into the [sdg-data](https://github.com/ONSdigital/sdg-data) repository. Make sure branch is 'develop' and click 'new pull request'.
 
