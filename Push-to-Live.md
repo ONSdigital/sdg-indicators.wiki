@@ -1,12 +1,7 @@
-Instructions on how to push changes to the Live/Production site.
-1. **How to Push to Staging** - https://onsdigital.github.io/sdg-indicators/
-2. **How to Push to Live** - https://sustainabledevelopment-uk.github.io/
+This page includes instructions on how to push changes on the staging site to the live production site.
 
+Important: Before you do the push to live, make sure all data and metadata pull requests submitted to the staging site have been merged in - anything not merged in will be ignored and won't go live.
 ________________________________________________________________________
-
-# How to Push to Staging
-
-Changes to the develop branch of [sdg-data](https://github.com/ONSdigital/sdg-data) will appear on the [Staging](https://onsdigital.github.io/sdg-indicators/) site after a delay of 10 minutes to several hours. If no changes are visible after 1 day, try clearing your browser cache.
 
 # How to Push to Live
 
