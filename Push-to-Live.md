@@ -1,6 +1,6 @@
 This page includes instructions on how to push changes on the staging site to the live production site. This includes pushing changes from the sdg-data repository and the sdg-indicators repository (including publications).
 
-Important: Before you do the push to live, make sure all relevant pull requests submitted to the staging site have been merged in - anything not merged in will be ignored and won't go live.
+Important: Before you do the push to live, make sure all relevant pull requests submitted to the staging site have been merged in - anything not merged in will be ignored and won't go live. You will need write access for both [sdg-data](https://github.com/ONSdigital/sdg-data) and [sdg-indicators](https://github.com/ONSdigital/sdg-indicators) repositories, which can be added by an admin on the repo 'Settings' > 'Collaborators & Teams' tab.
 ________________________________________________________________________
 
 ## How to push sdg-data to live
