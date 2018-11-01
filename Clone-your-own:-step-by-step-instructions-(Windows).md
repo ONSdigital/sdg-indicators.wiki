@@ -48,11 +48,11 @@ Creating a local repository (a copy onto your PC) allows you to run scripts usin
    - Go to sdg-indicators ‘Settings’ and change the GitHub Pages ‘Source’ to ‘gh-pages’
 
 **SDG-data**
-   - Travis.yml: Install > Pip install: git+git://github.com/{#NAME}/sdg-build@${SDG_REF}
+   - Travis.yml: Install > Pip install: git+git://github.com/{#NAME}/sdg-build@${SDG_REF} (the SSH URL you cloned it with).
    - Go to sdg-data ‘Settings’ and change the GitHub Pages ‘Source’ to ‘gh-pages’
 
 **SDG-build**
-   - Setup.py: url= 'https://github.com/mikebolton10/sdg-build'
+   - Setup.py: url= 'https://github.com/{#NAME}/sdg-build'
 
 - Other manual edits  
 
