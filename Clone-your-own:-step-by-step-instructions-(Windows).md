@@ -12,43 +12,51 @@ To complete the Cloning of the UK National Reporting Platform you will need to i
 <sub> <b>Technical Note:</b> Using the Windows subsystem for Linux is only necessary to run <code>travis encrypt</code> as <a href="https://docs.travis-ci.com/user/encrypting-files/#Caveat">this step errors in Windows</a>
 
 ## 1. Create a new github user and [organisation](https://help.github.com/articles/creating-a-new-organization-from-scratch/)
-## 2. [_Fork_](https://guides.github.com/activities/forking/) the [ONSdigital/sdg-indicators](https://github.com/ONSdigital/sdg-indicators) and  [ONSdigital/sdg-data](https://github.com/ONSdigital/sdg-data) repositories 
-## 3. Create a local copy of both directories 
+## 2. [_Fork_](https://guides.github.com/activities/forking/) the [ONSdigital/sdg-indicators](https://github.com/ONSdigital/sdg-indicators) and  [ONSdigital/sdg-data](https://github.com/ONSdigital/sdg-data) repositories **(2 minutes)**
+## 3. Create a local copy of both directories **(5 minutes)**
 Creating a local repository (a copy onto your PC) allows you to run scripts using python which save a lot of time in making bulk changes such as removing the UK's data and metadata.
-   - Install [Git](https://git-scm.com/)
-   - Open Git Bash
-     - Edit, to your username, and run `git config --global user.name "Mona Lisa"`
-     - Edit, to your email, and run `git config --global user.email "email@example.com"`
-     - Navigate to area on your pc you would like to save your repository using the `cd` command (e.g. `cd c\users\user`)
-     - Clone the online repository locally by editing and running `git clone https://github.com/{#NAME}/sdg-indicators.git` and `git clone https://github.com/{#NAME}/sdg-data.git`
+   - Install [Git](https://git-scm.com/) (select the default editor 'Vim' and the 'Git Bash' terminal when prompted).
+   - Open Git Bash (Search for 'Git' using the window key - it's often the 1st option)
+     - Edit, to your GitHub username, and run `git config --global user.name "Mona Lisa"`
+     - Edit, to your GitHub email, and run `git config --global user.email "email@example.com"`
+     - Navigate to area on your PC you would like to save your repository using the `cd` command (e.g. `cd c\users\user`). To refer to a branch from your current filepath, you can use the cd ./ shortcut (e.g. `cd .\sdg-data` to update the file path to the 'sdg-data' folder in your current location).
+     - Clone the online repository locally by editing and running `git clone git@github.com:{#NAME}/sdg-data.git`, `git clone git@github.com:{#NAME}/sdg-indicators.git` and `git clone git@github.com:{#NAME}/sdg-build.git` in turn ({#NAME} is your GitHub username). You can get these by opening each forked repo, clicking the green 'Clone or download' button, and copying the SSH URL. To paste into Git Bash, use **SHIFT + INSERT**.
   
-### 4. Making changes to the repositories for your country
-- Install [Python](https://www.anaconda.com/download/)
-  - Now using python we can run scripts to remove all UK metadata and data in bulk. 
+### 4. Making changes to the repositories for your country **(15-30 minutes)**
+- Install Python through [Anaconda](https://www.anaconda.com/download/), if it isn't already set up on your machine.
+   - Now using python we can run scripts to remove all UK metadata and data in bulk. 
 - Running Python scripts  
-<sub> If you have errors using the Git Bash method below please note that this step can be done with any python interface of your choice instaled with Anaconda (e.g. Spyder) <sub>  
-
   - Ensure your working directory is in `sdg-data`
   - Run `cd scripts` (still in Git Bash)
   - Run `python3 ./reset_csvs.py`
   - Run `python3 ./reset_metadata.py`
+  - If you have errors using the Git Bash method above, try running the same code in the Anaconda Prompt. If that doesn't work, simply run them manually (they are stored in the 'scripts' folder in sdg-data). Using 'Spyder' will detail any errors that occur in the console output. 
 
 - Resetting the `_config.yml` files
-  - The `sdg-indicators` repository contains a [`_config.yml`](https://github.com/ONSdigital/sdg-indicators/blob/develop/_config.yml) and [`_config_prod.yml`](https://github.com/ONSdigital/sdg-indicators/blob/develop/_config_prod.yml), which contain various configurations for the website. Some of these settings are country specific. 
-  - In both `_config.yml` and `_config_prod.yml` the following entries need to be changed (all near the top). It's easy to do this manually using a text editor:
+  - The `sdg-indicators` repository contains a [`_config.yml`](https://github.com/ONSdigital/sdg-indicators/blob/develop/_config.yml) and [`_config_prod.yml`](https://github.com/ONSdigital/sdg-indicators/blob/develop/_config_prod.yml), which contain various configurations for the website. Some of these settings are country specific. For the 3 cloned repositories, the following files need to be changed in Notepad++.
 
-| Name | Description |UK Value |
-|:--------|:----------------|:------------------------------|
-| `title` | Page title in browser | U.K. Indicators For The Sustainable Development Goals |
-| `description` | Not currently used | Data Platform Prototype |
-| `analytics:  ga_prod: ` | Links your site to Google Analytics. Only in _config_prod.yml | UK-specific code|
-| `remotedatabaseurl` | The base URL of the data service | "https://ONSdigital.github.io/sdg-data"
-| `jekyll_get_data` | URL of the data service | e.g. "https://ONSdigital.github.io/sdg-data/meta/all.json" |
-| `repo_name` | The repo name on GitHub for the *data* | sdg-data |
-| `branch` | Which branch is the development branch |develop |
-| `org_name` | Your GitHub org name | ONSdigital |
-| `country: name`  | eg. France. Used in text in various parts of the site | UK |
-| `country: adjective` | eg. French | UK |
+**SDG-indicators**
+   - _config.yml + _config_prog.yml
+1.	title: change UK to [COUNTRY]
+2.	remotedatabaseurl: https://{#NAME}.github.io/sdg-data
+3.	Jekyll_get_data > json: https://{#NAME}.github.io/sdg-data/meta/all.json
+4.	Jekyll_get_data > json: https://{#NAME}.github.io/sdg-data/headline/all.json
+5.	Jekyll_get_data > json: https://{#NAME}.github.io/sdg-data/meta/schema.json
+6.	Org_name: [COUNTRY]
+7.	Country > name: [COUNTRY]
+8.	Country > name: [COUNTRY]
+   - Go to sdg-indicators ‘Settings’ and change the GitHub Pages ‘Source’ to ‘gh-pages’
+
+**SDG-data**
+   - Travis.yml
+1.	Install > Pip install: git+git://github.com/mikebolton10/sdg-build@${SDG_REF}
+   - Go to the repo's 'Settings' and change the GitHub Pages 'Source' to 'gh-pages'
+
+**SDG-build**
+   - Setup.py
+1.	url= 'https://github.com/mikebolton10/sdg-build'
+
+   - Also remember to to sdg-indicators ‘Settings’ and change the GitHub Pages ‘Source’ to ‘gh-pages’.
 
 - Other manual edits  
 
