@@ -3,9 +3,9 @@
 2. Fork the repositories **(1-2 minutes)**
 3. Create a local copy of the SDG repositories **(5 minutes)**
 4. Making changes to the repositories for your country **(10-20 minutes)**
-5. Install Ruby and Gems **(5-10 minutes)** - FIRST TIME ONLY
-6. Install Linux Subsystem for Windows **(5 minutes)** - FIRST TIME ONLY
-7. Install Ruby on Unbuntu  **(10 minutes)** - FIRST TIME ONLY
+5. Install Ruby and Gems **(5-10 minutes)** - *REQUIRED ONCE*
+6. Install Linux Subsystem for Windows **(5 minutes)** - *REQUIRED ONCE*
+7. Install Ruby on Unbuntu  **(10 minutes)** - *REQUIRED ONCE*
 8. Set up Travis - part 1: activate forked repositories **(5 minutes)**
 9. Set up Travis - part 2: generate deploy keys **(10-20 minutes)**
 10. Set up Travis - part 3: uploading deploy keys **(5-10 minutes)**
