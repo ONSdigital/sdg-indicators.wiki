@@ -91,16 +91,42 @@ You must install **Ruby** to use the **Jekyll** [_gem_](http://guides.rubygems.o
 If a gem isn't recognised, try adding Ruby > bin to your Computer's [Environmental Variables](http://www.oxfordmathcenter.com/drupal7/node/13). You can check if a command or gem is recognised using --version.
 - For example, `git --version` will show the version of git currently being used by the Git Bash console
 
-### 6. Set up [Travis](https://travis-ci.org/) - part 1: generate deploy keys **(10-30 minutes)**
+
+### 6. Install Linux Subsystem for Windows **(5 minutes)**
+
+If you already have Linux for Windows, skip this step.
+
+- Go to Control Panel > Programs > Turn Windows Features On Or Off. Enable the “Windows Subsystem for Linux” option in the list, and then click the “OK” button.
+  - Click “Restart now” when you’re prompted to restart your computer. The feature won’t work until you reboot.
+- After your computer restarts, open the Microsoft Store from the Start menu, and search for and install “Unbuntu"
+- Launch the Unbuntu environment
+  - Enter a UNIX username and password
+  - These don’t have to match your Windows username and password, but will be used within the Linux environment
+
+### 7. Install Ruby on Unbuntu  **(10 minutes)**
+
+If you already have Ruby on Ubuntu, skip this step.
+
+- Run `sudo apt-get install software-properties-common`
+- Run `sudo apt-add-repository ppa:brightbox/ruby-ng`
+- Run `sudo apt-get update`
+- Run `sudo apt-get install build-essential ruby2.4 ruby2.4-dev`
+
+### 8. Set up [Travis](https://travis-ci.org/) - part 1: activate forked repositories **(5 minutes)**
+
 We use Travis as a continuous integration service to run tests on the code each time a change to the NRP is made and to ensure these tests successfully run.
 
 - [Sign in to Travis CI](https://travis-ci.org/auth) with your GitHub account, accepting the GitHub [access permissions confirmation](https://docs.travis-ci.com/user/github-oauth-scopes).
   - Go to your [profile page](https://travis-ci.org/profile)
   - Grant Travis access to your organisation
   - Enable Travis CI builds for your fork of the `sdg-indicators` and `sdg-data` repositories by clicking the toggle next to your forked repo. If you don't see them yet, click 'Sync with GitHub' and they should appear.
-    - For `sdg-data` go the the Travis settings and limit 'concurrent jobs' to `1`
+  - For `sdg-data` go to the the Travis settings and limit 'concurrent jobs' to `1`
+
+### 9. Set up [Travis](https://travis-ci.org/) - part 2: generate deploy keys **(5-20 minutes)**
 
 We use [SSH keys](https://help.ubuntu.com/community/SSH/OpenSSH/Keys), instead of passwords, to authenticate and securely transfer the website files from Travis back to GitHub, or to a production web server. You need to generate a separate deploy key pair for each deployment (preview/staging and live/production).
+
+__________
 
 Here is an overview of the deploy keys you will produce...
 
@@ -117,9 +143,11 @@ Here is an overview of the deploy keys you will produce...
 **Sdg-build deploy keys**
 * No keys required
 
+__________
+
 To generate these keys, repeat these steps in your local clone of `sdg-indicators` and `sdg-data`:
 
-1. Open Git Bash and change directory to scripts/deploy (`cd ./scripts/deploy`)  
+1. Open Git Bash and change directory to scripts/deploy - `cd ./scripts/deploy`
 
 2. Edit and run `ssh-keygen -t rsa -b 4096 -C "your_email@example.com"`. Ensure that this matches your GitHub email exactly. This creates a new SSH key, and you will see the following message:   
 ```
@@ -127,18 +155,18 @@ Generating public/private rsa key pair.
 ```
 3. When you're prompted to "Enter a file in which to save the key" you should not accept the default is the file name. For our test/staging site we call it `deploy_key_ds` and for live/production we call it `deploy_key`. You will save each of these in scripts/deploy. Begin by typing deploy_key_ds when prompted:
 ```
-Enter a file in which to save the key (/c/Users/you/.ssh/id_rsa): deploy_key_ds
+Enter a file in which to save the key (/c/Users/you/.ssh/id_rsa): `deploy_key_ds`
 ```
 4. At the password prompt, press ENTER twice to proceed. You can enter a password, but this is not required.
 ```
 Enter passphrase (empty for no passphrase):
 Enter same passphrase again:
 ```
-5. When this has completed, repeat the process from stage 2, simply changing deploy_key_ds to deploy_key. you can save time by pressing the UP arrow on your keyboard to revisit previous commands.
+5. When this has completed, repeat the process from stage 2, simply changing `deploy_key_ds` to `deploy_key`. you can save time by pressing the UP arrow on your keyboard to revisit previous commands.
 
 You now have a pair of public (`.pub`) and private keys for `deploy_key` and `deploy_key_ds`. Be very careful with the private key! If it accidentally ends up in the GitHub repository then revoke access and create a new pair.
 
-Now we are going to Tar our private keys together, ready for encryption, and delete the originals:
+Now we are going to tar our private keys together, ready for encryption, and delete the originals:
 
 - Run `tar cvf keys.tar deploy_key deploy_key_ds` to join your two private keys together
 - Run `rm deploy_key deploy_key_ds` to delete the two original private keys
@@ -147,47 +175,31 @@ Now we are going to Tar our private keys together, ready for encryption, and del
 
 ***
 
-The next step, encrypting the Tar file, requires us to install and use the Linux Subsystem for Windows.
+The next step, encrypting the tar file, requires us to use the Linux Subsystem for Windows and Ubuntu (**Steps 6 + 7**).
 
-### 7. Install Linux Subsystem for Windows **(5 minutes)**
+### 10. Set up [Travis](https://travis-ci.org/) - part 3: uploading deploy keys **(5-10 minutes)**
 
-If you already have Linux for Windows, skip this step.
-
-- Go to Control Panel > Programs > Turn Windows Features On Or Off. Enable the “Windows Subsystem for Linux” option in the list, and then click the “OK” button.
-  - Click “Restart now” when you’re prompted to restart your computer. The feature won’t work until you reboot.
-- After your computer restarts, open the Microsoft Store from the Start menu, and search for and install “Unbuntu"
-- Launch the Unbuntu environment
-  - Enter a UNIX username and password
-  - These don’t have to match your Windows username and password, but will be used within the Linux environment
-
-### 8. Install Ruby on Unbuntu  **(10 minutes)**
-
-If you already have Ruby on Ubuntu, skip this step.
-
-- Run `sudo apt-get install software-properties-common`
-- Run `sudo apt-add-repository ppa:brightbox/ruby-ng`
-- Run `sudo apt-get update`
-- Run `sudo apt-get install build-essential ruby2.4 ruby2.4-dev`
-
-### 9. Set up [Travis](https://travis-ci.org/) [Part 2]
-
-- In Unbuntu install Travis gem
-  - Run `gem install travis` 
-- Run `travis login`
-  - Enter your Github username and password
+- In Unbuntu install Travis gem - `gem install travis` 
+- Run `travis login`, and enter your Github username and password
 
 ***
 
-**Repeat these steps for `sdg-indicators` and `sdg-data`:**
-- Change directory to your repository scripts/deploy/ folder
-  - Run `cd /mnt/c/Users/[User]/sdg-[indicators/data]/scripts/deploy`
-- Run `travis encrypt-file keys.tar`
-  - This will paste a line of code to your screen that looks like: 
+To generate these keys, repeat these steps in your local clone of `sdg-indicators` and `sdg-data`:
+
+1. Change directory to the **sdg-data** scripts/deploy folder, and run `cd /mnt/c/Users/[User]/**sdg-data**/scripts/deploy`
+2. Run `travis encrypt-file keys.tar --add`. This will generate your encrypted key: 
 
 ```
 openssl aes-256-cbc -K $encrypted_XXXXXXXXXXXX_key -iv $encrypted_XXXXXXXXXXXX_iv -in keys.enc -out keys.tar -d
 ```
-  - Note down the names of the `_key` and `_iv` variables and replace the versions in [scripts/deploy/deploy_staging.sh](https://github.com/ONSdigital/sdg-indicators/blob/develop/scripts/deploy/deploy_staging.sh), and [scripts/deploy/deploy.sh](https://github.com/ONSdigital/sdg-indicators/blob/develop/scripts/deploy/deploy.sh) for both sdg-indicators and sdg-data.
+3. Copy the `_key` / `_iv` variable and replace the code in the following files...
+- scripts/deploy/deploy_staging.sh
+- scripts/deploy/deploy.sh
+4. Run `rm keys.tar` to delete the unencrypted key !
+5. Check that `keys.tar.enc` is saved in scripts/deploy, and also copy a version to the repository root (e.g. sdg-data/).
+5. Repeat from Step 1, changing the directory to **sdg-indicators**
+
+### 10. Set up [Travis](https://travis-ci.org/) - part 4: set up live/production site **(5-20 minutes)**
 
 At this point we need to create two new repositories which will be used to host your public site.
 - Using Github [Create a new repository](https://help.github.com/articles/create-a-repo/) in your organisation for your public site HTML, called sustainabledevelopment-[Country].github.io, and another for data, called sdg-data-pub.
