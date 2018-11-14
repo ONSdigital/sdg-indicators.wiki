@@ -1,16 +1,16 @@
 ## Steps
-### 1. Create a new GitHub user and organisation **(5 minutes)**
-### 2. Fork the repositories **(2 minutes)**
-### 3. Create a local copy of the SDG repositories **(5 minutes)**
-### 4. Making changes to the repositories for your country **(15-30 minutes)**
-### 5. Install Ruby and Gems **(5-10 minutes)**
-### 6. Install Linux Subsystem for Windows **(5 minutes)**
-### 7. Install Ruby on Unbuntu  **(10 minutes)**
-### 8. Set up Travis - part 1: activate forked repositories **(5 minutes)**
-### 9. Set up Travis - part 2: generate deploy keys **(10-20 minutes)**
-### 10. Set up Travis - part 3: uploading deploy keys **(5-10 minutes)**
-### 11. Set up Travis - part 4: set up live/production site **(5-15 minutes)**
-### 12. `Stage`, `Commit`, and `Push` changes to Github **(5 minutes)**
+1. Create a new GitHub user and organisation **(5 minutes)**
+2. Fork the repositories **(2 minutes)**
+3. Create a local copy of the SDG repositories **(5 minutes)**
+4. Making changes to the repositories for your country **(15-30 minutes)**
+5. Install Ruby and Gems **(5-10 minutes)**
+6. Install Linux Subsystem for Windows **(5 minutes)**
+7. Install Ruby on Unbuntu  **(10 minutes)**
+8. Set up Travis - part 1: activate forked repositories **(5 minutes)**
+9. Set up Travis - part 2: generate deploy keys **(10-20 minutes)**
+10. Set up Travis - part 3: uploading deploy keys **(5-10 minutes)**
+11. Set up Travis - part 4: set up live/production site **(5-15 minutes)**
+12. `Stage`, `Commit`, and `Push` changes to Github **(5 minutes)**
 
 _______________
 
