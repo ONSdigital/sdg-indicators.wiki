@@ -1,3 +1,19 @@
+##Steps
+1. Create a new GitHub user and organisation **(5 minutes)**
+2. Fork the repositories **(2 minutes)**
+3. Create a local copy of the SDG repositories **(5 minutes)**
+4. Making changes to the repositories for your country **(15-30 minutes)**
+5. Install Ruby and Gems **(5-10 minutes)**
+6. Install Linux Subsystem for Windows **(5 minutes)**
+7. Install Ruby on Unbuntu  **(10 minutes)**
+8. Set up Travis - part 1: activate forked repositories **(5 minutes)**
+9. Set up Travis - part 2: generate deploy keys **(10-20 minutes)**
+10. Set up Travis - part 3: uploading deploy keys **(5-10 minutes)**
+11. Set up Travis - part 4: set up live/production site **(5-15 minutes)**
+12. `Stage`, `Commit`, and `Push` changes to Github **(5 minutes)**
+
+_______________
+
 <table style="border: 1px solid black">
 <tr>
 <td>
@@ -8,10 +24,9 @@ To complete the Cloning of the UK National Reporting Platform you will need to i
 </tr>
 </table>
 
-
 <sub> <b>Technical Note:</b> Using the Windows subsystem for Linux is only necessary to run <code>travis encrypt</code> as <a href="https://docs.travis-ci.com/user/encrypting-files/#Caveat">this step errors in Windows</a>
 
-## 1. Create a new github user and [organisation](https://help.github.com/articles/creating-a-new-organization-from-scratch/)
+## 1. Create a new GitHub user and [organisation](https://help.github.com/articles/creating-a-new-organization-from-scratch/) **(5 minutes)**
 
 ## 2. [_Fork_](https://guides.github.com/activities/forking/) the repositories **(2 minutes)**
 
@@ -227,7 +242,7 @@ Live/production repos use `deploy_key.pub`
 
 ***
 
-### 12. `Stage`, `Commit`, and `Push` changes to Github **(2 minutes)**
+### 12. `Stage`, `Commit`, and `Push` changes to Github **(5 minutes)**
 
 Remember you will need to `stage`, `commit` and `push` these changes to your remote branches on GitHub for others to view them. You will need to do this for both repositories.
 
@@ -241,9 +256,7 @@ Remember you will need to `stage`, `commit` and `push` these changes to your rem
 
 Congratulations! You should now be able to see all of your changes online in your GitHub repository and staging website (`https://[UserName/OrgName].github.io/sdg-indicators/`). your deploy keys in sdg-data should have turned green.
 
-### 11. Pushing to Public/Production Site
-
-To deploy to production from staging we want to merge the `develop` branch into `master`. This process need to be completed for both `sdg-indicators` and `sdg-data`:
+To deploy to live/production from test/staging we want to merge the `develop` branch into `master`. This process need to be completed for both `sdg-indicators` and `sdg-data`:
 
 1. From the front page make sure you have `develop` selected and choose ["New Pull Request"](img/deploy01.JPG). 
 
