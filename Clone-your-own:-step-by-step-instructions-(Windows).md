@@ -122,7 +122,7 @@ We use Travis as a continuous integration service to run tests on the code each 
   - Enable Travis CI builds for your fork of the `sdg-indicators` and `sdg-data` repositories by clicking the toggle next to your forked repo. If you don't see them yet, click 'Sync with GitHub' and they should appear.
   - For `sdg-data` go to the the Travis settings and limit 'concurrent jobs' to `1`
 
-### 9. Set up [Travis](https://travis-ci.org/) - part 2: generate deploy keys **(5-20 minutes)**
+### 9. Set up [Travis](https://travis-ci.org/) - part 2: generate deploy keys **(10-20 minutes)**
 
 We use [SSH keys](https://help.ubuntu.com/community/SSH/OpenSSH/Keys), instead of passwords, to authenticate and securely transfer the website files from Travis back to GitHub, or to a production web server. You need to generate a separate deploy key pair for each deployment (preview/staging and live/production).
 
@@ -131,21 +131,22 @@ __________
 Here is an overview of the deploy keys you will produce...
 
 **Sdg-data deploy keys**
-* deploy_key_ds.pub – copy this public (.pub) key for the staging site (_ds) into Settings > Deploy keys of {#USER}/sdg-data
-* deploy_key.pub – copy this public (.pub) key for the live site into Settings > Deploy keys of sustainabledevelopment-{#USER}/sdg-data-pub
-* deploy_key_ds + deploy_key – merge these private keys into a single private key, encode (.enc) and delete the original. Save one .enc file in scripts/deploy of {#USER}/sdg-data and the other in the root of {#USER}/sdg-data
+* deploy_key_ds.pub – copy this public (.pub) key for the staging site (_ds) into Settings > Deploy keys of {#USER}/sdg-data (**Step 9**)
+* deploy_key_ds + deploy_key – merge these private keys into a single private key, encode (.enc) and delete the original. Save one .enc file in scripts/deploy of {#USER}/sdg-data and the other in the root of {#USER}/sdg-data (**Step 10**)
+* deploy_key.pub – copy this public (.pub) key for the live site into Settings > Deploy keys of sustainabledevelopment-{#USER}/sdg-data-pub (**Step 11**)
 
 **Sdg-indicators deploy keys**
-* deploy_key_ds.pub – copy this public (.pub) key for the staging site (_ds) into Settings > Deploy keys of {#USER}/sdg-indicators
-* deploy_key.pub – copy this public (.pub) key for the live site into Settings > Deploy keys of sustainabledevelopment-{#USER}/sustainabledevelopment-germany.github.io
-* deploy_key_ds + deploy_key – merge these into a single key, encode (.enc) and delete the original. Save one .enc file in scripts/deploy of {#USER}/sdg-indicators and the other in the root of {#USER}/sdg-indicators
+* deploy_key_ds.pub – copy this public (.pub) key for the staging site (_ds) into Settings > Deploy keys of {#USER}/sdg-indicators (**Step 9**)
+* deploy_key_ds + deploy_key – merge these into a single key, encode (.enc) and delete the original. Save one .enc file in scripts/deploy of {#USER}/sdg-indicators and the other in the root of {#USER}/sdg-indicators (**Step 10**)
+* deploy_key.pub – copy this public (.pub) key for the live site into Settings > Deploy keys of sustainabledevelopment-{#USER}/sustainabledevelopment-germany.github.io (**Step 11**)
+
 
 **Sdg-build deploy keys**
 * No keys required
 
 __________
 
-To generate these keys, repeat these steps in your local clone of `sdg-indicators` and `sdg-data`:
+To generate these keys, perform these steps in your local clone of `sdg-data`:
 
 1. Open Git Bash and change directory to scripts/deploy - `cd ./scripts/deploy`
 
@@ -162,14 +163,20 @@ Enter a file in which to save the key (/c/Users/you/.ssh/id_rsa): `deploy_key_ds
 Enter passphrase (empty for no passphrase):
 Enter same passphrase again:
 ```
-5. When this has completed, repeat the process from stage 2, simply changing `deploy_key_ds` to `deploy_key`. you can save time by pressing the UP arrow on your keyboard to revisit previous commands.
+5. You need to add deploy_key.pub to your GitHub account. Copy it using the Git Bash terminal:
+- `clip < [#PATH]/deploy_key.pub` or just open the file in notepad and copy it manually
+Open Github 'Settings' for this repo (sdg-data/sdg-indicators) and go to 'SSH and GPG keys'. Add a new SSH key, and then paste the key into the textbox. If it says '...RSA PRIVATE KEY' then do not save it - you have copied the private key by mistake. Otherwise, save the SSH key as 'Deploy Key'. It will turn green once you start making changes through Travis.
 
-You now have a pair of public (`.pub`) and private keys for `deploy_key` and `deploy_key_ds`. Be very careful with the private key! If it accidentally ends up in the GitHub repository then revoke access and create a new pair.
+6. When this has completed, repeat the process from stage 2, simply changing `deploy_key_ds` to `deploy_key`. you can save time by pressing the UP arrow on your keyboard to revisit previous commands.
+
+You now have a pair of public (`.pub`) and private keys for `deploy_key` and `deploy_key_ds` for one of the repos! Be careful with the private key. If it accidentally ends up in the GitHub repository then revoke access and create a new pair.
 
 Now we are going to tar our private keys together, ready for encryption, and delete the originals:
 
 - Run `tar cvf keys.tar deploy_key deploy_key_ds` to join your two private keys together
 - Run `rm deploy_key deploy_key_ds` to delete the two original private keys
+
+Finally, you must repeat this entire process from stage 1 for `sdg-indicators`, updating the directory accordingly.
 
 ### &#8634;
 
@@ -199,17 +206,20 @@ openssl aes-256-cbc -K $encrypted_XXXXXXXXXXXX_key -iv $encrypted_XXXXXXXXXXXX_i
 5. Check that `keys.tar.enc` is saved in scripts/deploy, and also copy a version to the repository root (e.g. sdg-data/).
 5. Repeat from Step 1, changing the directory to **sdg-indicators**
 
-### 10. Set up [Travis](https://travis-ci.org/) - part 4: set up live/production site **(5-20 minutes)**
+### 11. Set up [Travis](https://travis-ci.org/) - part 4: set up live/production site **(5-15 minutes)**
 
-At this point we need to create two new repositories which will be used to host your public site.
-- Using Github [Create a new repository](https://help.github.com/articles/create-a-repo/) in your organisation for your public site HTML, called sustainabledevelopment-[Country].github.io, and another for data, called sdg-data-pub.
-  -  Initialize this repository with a README file (make sure to commit the file)
-- For a production site you need to [set an environment variable](https://docs.travis-ci.com/user/environment-variables/#Defining-Variables-in-Repository-Settings) in the [Travis](https://travis-ci.org/) settings with the location of your production site. 
-  - This variable must be called `TARGET_REPO` and its value is the location of a git repository (SSH URL).
-    - `TARGET_REPO` for `sdg-indicators` &#8594; sustainabledevelopment-[Country].github.io SSH URL
-    - `TARGET_REPO` for `sdg-data` &#8594; sdg-data-pub SSH URL
+1. Create two new repositories which will be used to host your live/production site. Go to Github, and create a new organisation with the name: **sustainabledevelopment-[Country]**.
+2. Next, create two [new repositories](https://help.github.com/articles/create-a-repo/), being sure to 'initialize this repository with a README file' when prompted...
+- **sustainabledevelopment-[Country].github.io** (the live equivalent of sdg-indicators)
+- **sdg-data-pub** (the live equivalent of sdg-data)
+3. After each repo is created, copy its SSH URL - you can find this by clicking the green 'Clone or download' button in the repository root page, and selecting 'SSH' (**see Step 3**) - and then go to the [Travis](https://travis-ci.org/) Settings of the corresponding repo (sdg-data/sdg-indicators).
+4. [Set an environmental variable](https://docs.travis-ci.com/user/environment-variables/#Defining-Variables-in-Repository-Settings) with the SSH URL of your production site. Call this variable `TARGET_REPO`, and make the value the SSH URL of its corresponding live repository.
+- `TARGET_REPO` for `sdg-indicators`: sustainabledevelopment-[Country].github.io **SSH URL**
+- `TARGET_REPO` for `sdg-data`: sdg-data-pub **SSH URL**
+
 - Place the **public** (`.pub`) key text (`deploy_key_ds.pub` above) into the target repository for both the staging and public repository. 
-  - You can follow this guide from [GitHub on deploy keys](https://developer.github.com/v3/guides/managing-deploy-keys/#deploy-keys).
+
+>> [**Guidance on deploy keys**](https://developer.github.com/v3/guides/managing-deploy-keys/#deploy-keys)
 
 ### &#8634;
 
