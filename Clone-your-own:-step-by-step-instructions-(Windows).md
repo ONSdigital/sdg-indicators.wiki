@@ -78,9 +78,10 @@ The `sdg-indicators` repository contains [`_config.yml`](https://github.com/ONSd
   - Various files in the [pages directory](https://github.com/ONSdigital/sdg-indicators/tree/develop/_pages) which fill additional pages using [markdown](https://guides.github.com/features/mastering-markdown/) (e.g. [Publications](https://onsdigital.github.io/sdg-indicators/publications/)) 
 
 ### 5. Install [Ruby](https://rubyinstaller.org/) and Gems **(5-10 minutes)**
-<sub> Please note <sub>  
 
-If you haven't already, you must install **Ruby** to use the **Jekyll** [_gem_](http://guides.rubygems.org/what-is-a-gem/) which is a static site generator used for hosting the National Reporting Platform on GitHub. There will be two stages to the installation: Basic and MSYS2 (for MSYS2 installation, press Enter to select all options). Once Ruby is installed...
+If you already have Ruby installed, skip this step.
+
+You must install **Ruby** to use the **Jekyll** [_gem_](http://guides.rubygems.org/what-is-a-gem/) which is a static site generator used for hosting the National Reporting Platform on GitHub. There will be two stages to the installation: Basic and MSYS2 (for MSYS2 installation, press Enter to select all options). Once Ruby is installed...
 
 - Change your working directory to your clone of sdg-indicators by running `cd [PATH]/sdg-indicators` (see **Step 3**)
 - Run `gem install bundler`
@@ -90,45 +91,57 @@ If you haven't already, you must install **Ruby** to use the **Jekyll** [_gem_](
 If a gem isn't recognised, try adding Ruby > bin to your Computer's [Environmental Variables](http://www.oxfordmathcenter.com/drupal7/node/13). You can check if a command or gem is recognised using --version.
 - For example, `git --version` will show the version of git currently being used by the Git Bash console
 
-### 6. Set up [Travis](https://travis-ci.org/) [Part 1]
+### 6. Set up [Travis](https://travis-ci.org/) - part 1: generate deploy keys **(10-30 minutes)**
 We use Travis as a continuous integration service to run tests on the code each time a change to the NRP is made and to ensure these tests successfully run.
 
 - [Sign in to Travis CI](https://travis-ci.org/auth) with your GitHub account, accepting the GitHub [access permissions confirmation](https://docs.travis-ci.com/user/github-oauth-scopes).
   - Go to your [profile page](https://travis-ci.org/profile)
   - Grant Travis access to your organisation
-  - Enable Travis CI builds for your fork of the `sdg-indicators` and `sdg-data` repositories. 
-    - For `sdg-data` go the the Travis settings and limit concurrent jobs to `1`
+  - Enable Travis CI builds for your fork of the `sdg-indicators` and `sdg-data` repositories by clicking the toggle next to your forked repo. If you don't see them yet, click 'Sync with GitHub' and they should appear.
+    - For `sdg-data` go the the Travis settings and limit 'concurrent jobs' to `1`
 
-We use [SSH keys](https://help.ubuntu.com/community/SSH/OpenSSH/Keys), instead of passwords, to authenticate and securely transfer the website files from Travis back to GitHub, or to a production web server. You need to generate a separate key pair for each deployment (staging and production).
+We use [SSH keys](https://help.ubuntu.com/community/SSH/OpenSSH/Keys), instead of passwords, to authenticate and securely transfer the website files from Travis back to GitHub, or to a production web server. You need to generate a separate deploy key pair for each deployment (preview/staging and live/production).
 
-***
+Here is an overview of the deploy keys you will produce...
 
- **Repeat these steps for `sdg-indicators` and `sdg-data`:**
+**Sdg-data deploy keys**
+* deploy_key_ds.pub – copy this public (.pub) key for the staging site (_ds) into Settings > Deploy keys of {#USER}/sdg-data
+* deploy_key.pub – copy this public (.pub) key for the live site into Settings > Deploy keys of sustainabledevelopment-{#USER}/sdg-data-pub
+* deploy_key_ds + deploy_key – merge these private keys into a single private key, encode (.enc) and delete the original. Save one .enc file in scripts/deploy of {#USER}/sdg-data and the other in the root of {#USER}/sdg-data
 
-- Open Git Bash and change directory to scripts/deploy
-  - Run `cd scripts/deploy`  
+**Sdg-indicators deploy keys**
+* deploy_key_ds.pub – copy this public (.pub) key for the staging site (_ds) into Settings > Deploy keys of {#USER}/sdg-indicators
+* deploy_key.pub – copy this public (.pub) key for the live site into Settings > Deploy keys of sustainabledevelopment-{#USER}/sustainabledevelopment-germany.github.io
+* deploy_key_ds + deploy_key – merge these into a single key, encode (.enc) and delete the original. Save one .enc file in scripts/deploy of {#USER}/sdg-indicators and the other in the root of {#USER}/sdg-indicators
 
- **A)**  Edit and run `ssh-keygen -t rsa -b 4096 -C "your_email@example.com"`.This creates a new ssh key, using the provided email as a label:   
+**Sdg-build deploy keys**
+* No keys required
+
+To generate these keys, repeat these steps in your local clone of `sdg-indicators` and `sdg-data`:
+
+1. Open Git Bash and change directory to scripts/deploy (`cd ./scripts/deploy`)  
+
+2. Edit and run `ssh-keygen -t rsa -b 4096 -C "your_email@example.com"`. Ensure that this matches your GitHub email exactly. This creates a new SSH key, and you will see the following message:   
 ```
 Generating public/private rsa key pair.
 ```
-**B)**  When you're prompted to "Enter a file in which to save the key" you should not accept the default is the file name. For our staging site we call it `deploy_key_ds` and for live we call it `deploy_key`:  
+3. When you're prompted to "Enter a file in which to save the key" you should not accept the default is the file name. For our test/staging site we call it `deploy_key_ds` and for live/production we call it `deploy_key`. You will save each of these in scripts/deploy. Begin by typing deploy_key_ds when prompted:
 ```
-Enter a file in which to save the key (/c/Users/you/.ssh/id_rsa):deploy_key_ds
+Enter a file in which to save the key (/c/Users/you/.ssh/id_rsa): deploy_key_ds
 ```
-**C)**  At the prompt, type a secure passphrase:  
+4. At the password prompt, press ENTER twice to proceed. You can enter a password, but this is not required.
 ```
-Enter passphrase (empty for no passphrase): [Type a passphrase]
-Enter same passphrase again: [Type passphrase again]
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
 ```
-Repeat from step **A)** changing the file name at step **B)**
+5. When this has completed, repeat the process from stage 2, simply changing deploy_key_ds to deploy_key. you can save time by pressing the UP arrow on your keyboard to revisit previous commands.
 
-You will then end up with a pair of public (`.pub`) and private keys for `deploy_key` and `deploy_key_ds`. Be very careful with the private key! If it accidentally ends up in the GitHub repository then revoke access and create a new pair.
+You now have a pair of public (`.pub`) and private keys for `deploy_key` and `deploy_key_ds`. Be very careful with the private key! If it accidentally ends up in the GitHub repository then revoke access and create a new pair.
 
 Now we are going to Tar our private keys together, ready for encryption, and delete the originals:
 
-- Run `tar cvf keys.tar deploy_key deploy_key_ds`
-- Run `rm deploy_key deploy_key_ds`
+- Run `tar cvf keys.tar deploy_key deploy_key_ds` to join your two private keys together
+- Run `rm deploy_key deploy_key_ds` to delete the two original private keys
 
 ### &#8634;
 
@@ -136,7 +149,9 @@ Now we are going to Tar our private keys together, ready for encryption, and del
 
 The next step, encrypting the Tar file, requires us to install and use the Linux Subsystem for Windows.
 
-### 7. Install Linux Subsystem for Windows
+### 7. Install Linux Subsystem for Windows **(5 minutes)**
+
+If you already have Linux for Windows, skip this step.
 
 - Go to Control Panel > Programs > Turn Windows Features On Or Off. Enable the “Windows Subsystem for Linux” option in the list, and then click the “OK” button.
   - Click “Restart now” when you’re prompted to restart your computer. The feature won’t work until you reboot.
@@ -145,7 +160,10 @@ The next step, encrypting the Tar file, requires us to install and use the Linux
   - Enter a UNIX username and password
   - These don’t have to match your Windows username and password, but will be used within the Linux environment
 
-### 8. Install Ruby on Unbuntu
+### 8. Install Ruby on Unbuntu  **(10 minutes)**
+
+If you already have Ruby on Ubuntu, skip this step.
+
 - Run `sudo apt-get install software-properties-common`
 - Run `sudo apt-add-repository ppa:brightbox/ruby-ng`
 - Run `sudo apt-get update`
