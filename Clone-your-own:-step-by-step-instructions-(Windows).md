@@ -17,6 +17,11 @@ To complete the Cloning of the UK National Reporting Platform you will need to i
 
 Make a fork of [ONSdigital/sdg-data](https://github.com/ONSdigital/sdg-data) (metadata / CSVs), [ONSdigital/sdg-indicators](https://github.com/ONSdigital/sdg-indicators) (layout scripts) and [ONSdigital/sdg-build](https://github.com/ONSdigital/sdg-build) (build scripts) by navigating to each repository, and selecting '**Fork**'.
 
+In GitHub, go to 'Settings' and update the GitHub Pages 'Source' for the three repositories
+- sdg-data: change 'Source' to gh-pages branch
+- sdg-indicators: change 'Source' to gh-pages branch
+- sdg-build: change 'Source' to master
+
 ## 3. Create a local copy of the SDG repositories **(5 minutes)**
 
 Creating a local repository (a copy onto your PC) allows you to run scripts using python which save a lot of time in making bulk changes such as removing the UK's data and metadata.
@@ -71,11 +76,6 @@ The `sdg-indicators` repository contains [`_config.yml`](https://github.com/ONSd
   - Change [favicons](https://github.com/ONSdigital/sdg-indicators/tree/develop/assets/img/favicons) to your country's flag
   - Change the [development disclaimer](https://github.com/ONSdigital/sdg-indicators/blob/develop/_includes/components/dev-disclaimer.html)
   - Various files in the [pages directory](https://github.com/ONSdigital/sdg-indicators/tree/develop/_pages) which fill additional pages using [markdown](https://guides.github.com/features/mastering-markdown/) (e.g. [Publications](https://onsdigital.github.io/sdg-indicators/publications/)) 
-
-Finally (in GitHub), go to 'Settings' and update the GitHub Pages Source for the three repositories
-- sdg-data: change 'Source' to gh-pages branch
-- sdg-indicators: change 'Source' to gh-pages branch
-- sdg-build: change 'Source' to master
 
 ### 5. Install [Ruby](https://rubyinstaller.org/) and Gems **(5-10 minutes)**
 <sub> Please note <sub>  
