@@ -1,11 +1,11 @@
 ## Steps
 1. Create a new GitHub user and organisation **(5 minutes)**
-2. Fork the repositories **(2 minutes)**
+2. Fork the repositories **(1-2 minutes)**
 3. Create a local copy of the SDG repositories **(5 minutes)**
-4. Making changes to the repositories for your country **(15-30 minutes)**
-5. Install Ruby and Gems **(5-10 minutes)**
-6. Install Linux Subsystem for Windows **(5 minutes)**
-7. Install Ruby on Unbuntu  **(10 minutes)**
+4. Making changes to the repositories for your country **(10-20 minutes)**
+5. Install Ruby and Gems **(5-10 minutes)** - FIRST TIME ONLY
+6. Install Linux Subsystem for Windows **(5 minutes)** - FIRST TIME ONLY
+7. Install Ruby on Unbuntu  **(10 minutes)** - FIRST TIME ONLY
 8. Set up Travis - part 1: activate forked repositories **(5 minutes)**
 9. Set up Travis - part 2: generate deploy keys **(10-20 minutes)**
 10. Set up Travis - part 3: uploading deploy keys **(5-10 minutes)**
@@ -28,7 +28,7 @@ To complete the Cloning of the UK National Reporting Platform you will need to i
 
 ## 1. Create a new GitHub user and [organisation](https://help.github.com/articles/creating-a-new-organization-from-scratch/) **(5 minutes)**
 
-## 2. [_Fork_](https://guides.github.com/activities/forking/) the repositories **(2 minutes)**
+## 2. [_Fork_](https://guides.github.com/activities/forking/) the repositories **(1-2 minutes)**
 
 Make a fork of [ONSdigital/sdg-data](https://github.com/ONSdigital/sdg-data) (metadata / CSVs), [ONSdigital/sdg-indicators](https://github.com/ONSdigital/sdg-indicators) (layout scripts) and [ONSdigital/sdg-build](https://github.com/ONSdigital/sdg-build) (build scripts) by navigating to each repository, and selecting '**Fork**'.
 
@@ -55,7 +55,7 @@ To refer to a branch from your current filepath, you can use the cd ./ shortcut 
      - {#NAME} is your GitHub username
    - You can find these by opening each forked repo, clicking the green 'Clone or download' button, and copying the SSH URL. To paste into Git Bash, use **SHIFT + INSERT**.
   
-### 4. Making changes to the repositories for your country **(15-30 minutes)**
+### 4. Making changes to the repositories for your country **(10-20 minutes)**
 
 - If you haven't already, install Python through [Anaconda](https://www.anaconda.com/download/). Now using Python we can run scripts in Git Bash to reset data and metadata.
   - Ensure your working directory is in `sdg-data`
