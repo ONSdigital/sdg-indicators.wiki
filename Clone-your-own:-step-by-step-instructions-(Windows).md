@@ -85,12 +85,10 @@ You must install **Ruby** to use the **Jekyll** [_gem_](http://guides.rubygems.o
 
 - Change your working directory to your clone of sdg-indicators by running `cd [PATH]/sdg-indicators` (see **Step 3**)
 - Run `gem install bundler`
-- Run `bundle install`
-  - This will install [html proofer](https://github.com/gjtorikian/html-proofer) and [Jekyll](https://jekyllrb.com/) Gems for Ruby
+- Run `bundle install` - this will install [html proofer](https://github.com/gjtorikian/html-proofer) and [Jekyll](https://jekyllrb.com/) Gems for Ruby
 
 If a gem isn't recognised, try adding Ruby > bin to your Computer's [Environmental Variables](http://www.oxfordmathcenter.com/drupal7/node/13). You can check if a command or gem is recognised using --version.
 - For example, `git --version` will show the version of git currently being used by the Git Bash console
-
 
 ### 6. Install Linux Subsystem for Windows **(5 minutes)**
 
@@ -163,8 +161,8 @@ Enter a file in which to save the key (/c/Users/you/.ssh/id_rsa): `deploy_key_ds
 Enter passphrase (empty for no passphrase):
 Enter same passphrase again:
 ```
-5. You need to add deploy_key.pub to your GitHub account. Copy it using the Git Bash terminal:
-- `clip < [#PATH]/deploy_key.pub` or just open the file in notepad and copy it manually
+5. You need to add deploy_key_ds.pub to your GitHub account. Copy it using the Git Bash terminal:
+- `clip < [#PATH]/deploy_key_ds.pub` or just open the file in notepad and copy it manually
 Open Github 'Settings' for this repo (sdg-data/sdg-indicators) and go to 'SSH and GPG keys'. Add a new SSH key, and then paste the key into the textbox. If it says '...RSA PRIVATE KEY' then do not save it - you have copied the private key by mistake. Otherwise, save the SSH key as 'Deploy Key'. It will turn green once you start making changes through Travis.
 
 6. When this has completed, repeat the process from stage 2, simply changing `deploy_key_ds` to `deploy_key`. you can save time by pressing the UP arrow on your keyboard to revisit previous commands.
@@ -200,8 +198,8 @@ To generate these keys, repeat these steps in your local clone of `sdg-indicator
 openssl aes-256-cbc -K $encrypted_XXXXXXXXXXXX_key -iv $encrypted_XXXXXXXXXXXX_iv -in keys.enc -out keys.tar -d
 ```
 3. Copy the `_key` / `_iv` variable and replace the code in the following files...
-- scripts/deploy/deploy_staging.sh
-- scripts/deploy/deploy.sh
+  - scripts/deploy/deploy_staging.sh
+  - scripts/deploy/deploy.sh
 4. Run `rm keys.tar` to delete the unencrypted key !
 5. Check that `keys.tar.enc` is saved in scripts/deploy, and also copy a version to the repository root (e.g. sdg-data/).
 5. Repeat from Step 1, changing the directory to **sdg-indicators**
@@ -210,14 +208,18 @@ openssl aes-256-cbc -K $encrypted_XXXXXXXXXXXX_key -iv $encrypted_XXXXXXXXXXXX_i
 
 1. Create two new repositories which will be used to host your live/production site. Go to Github, and create a new organisation with the name: **sustainabledevelopment-[Country]**.
 2. Next, create two [new repositories](https://help.github.com/articles/create-a-repo/), being sure to 'initialize this repository with a README file' when prompted...
-- **sustainabledevelopment-[Country].github.io** (the live equivalent of sdg-indicators)
-- **sdg-data-pub** (the live equivalent of sdg-data)
+  - **sustainabledevelopment-[Country].github.io** (the live equivalent of sdg-indicators)
+  - **sdg-data-pub** (the live equivalent of sdg-data)
 3. After each repo is created, copy its SSH URL - you can find this by clicking the green 'Clone or download' button in the repository root page, and selecting 'SSH' (**see Step 3**) - and then go to the [Travis](https://travis-ci.org/) Settings of the corresponding repo (sdg-data/sdg-indicators).
 4. [Set an environmental variable](https://docs.travis-ci.com/user/environment-variables/#Defining-Variables-in-Repository-Settings) with the SSH URL of your production site. Call this variable `TARGET_REPO`, and make the value the SSH URL of its corresponding live repository.
-- `TARGET_REPO` for `sdg-indicators`: sustainabledevelopment-[Country].github.io **SSH URL**
-- `TARGET_REPO` for `sdg-data`: sdg-data-pub **SSH URL**
+  - `TARGET_REPO` value for `sdg-indicators`: sustainabledevelopment-[Country].github.io **SSH URL**
+  - `TARGET_REPO` value for `sdg-data`: sdg-data-pub **SSH URL**
+5. You need to add deploy_key.pub to your GitHub account (**see Step 9**). Open the corresponding repo in Git Bash, and copy it using:
+- `clip < [#PATH]/deploy_key.pub` or just open the file in notepad and copy it manually
+Open Github 'Settings' for this repo (sustainabledevelopment-[Country]/sdg-data-pub) and go to 'SSH and GPG keys'. Add a new SSH key, and then paste the key into the textbox. If it says '...RSA PRIVATE KEY' then do not save it - you have copied the private key by mistake. Otherwise, save the SSH key as 'Deploy Key'. It will turn green once you start making changes through Travis.
 
-- Place the **public** (`.pub`) key text (`deploy_key_ds.pub` above) into the target repository for both the staging and public repository. 
+Test/staging repos use `deploy_key_ds.pub`
+Live/production repos use `deploy_key.pub`
 
 >> [**Guidance on deploy keys**](https://developer.github.com/v3/guides/managing-deploy-keys/#deploy-keys)
 
@@ -225,18 +227,19 @@ openssl aes-256-cbc -K $encrypted_XXXXXXXXXXXX_key -iv $encrypted_XXXXXXXXXXXX_i
 
 ***
 
-### 10. `Stage`, `Commit`, and `Push` changes to Github (staging/develop site)
+### 12. `Stage`, `Commit`, and `Push` changes to Github **(2 minutes)**
 
 Remember you will need to `stage`, `commit` and `push` these changes to your remote branches on GitHub for others to view them. You will need to do this for both repositories.
 
 - To stage your changes run one of the options below in Git Bash
-  - `git add -A` stages All
+  - `git status` - optional, but shows you the changes that have been made to that repo
+  - `git add -A` stages all of the above changes
   - `git add .` stages new and modified, without deleted
   - `git add -u` stages modified and deleted, without new
 - To commit your changes edit and run `git commit -m "Commit message"`
-- To push your changes run `git push`
+- To push your changes run `git push` (you may have to use `git push -f` the first time).
 
-You should now be able to see all of your changes online in your GitHub repository and staging website (`https://[UserName/OrgName].github.io/sdg-indicators/`)
+Congratulations! You should now be able to see all of your changes online in your GitHub repository and staging website (`https://[UserName/OrgName].github.io/sdg-indicators/`). your deploy keys in sdg-data should have turned green.
 
 ### 11. Pushing to Public/Production Site
 
