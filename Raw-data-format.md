@@ -1,6 +1,7 @@
 # How the Data Format Works
 
 These guidelines are for anyone wishing to supply a data set for an SDG indicator.
+For data guidance and troubleshooting, please visit [ONSDigital/sdg-data](https://github.com/ONSdigital/sdg-data/tree/develop/%23guidance).
 
 ## Column Headings
 
