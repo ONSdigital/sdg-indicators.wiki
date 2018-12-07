@@ -54,7 +54,7 @@ To refer to a branch from your current filepath, you can use the cd ./ shortcut 
      - `git clone git@github.com:{#NAME}/sdg-build.git`
      - {#NAME} is your GitHub username
    - You can find these by opening each forked repo, clicking the green 'Clone or download' button, and copying the SSH URL. To paste into Git Bash, use **SHIFT + INSERT**.
-   - **Note**: you might get the error "fatal: Could not read from remote repository" - this can occur if you are using a Virtual Machine (VM). Resolve the problem by using the https:// URL instead of the SSH URL from the 'Clone or download' button. Before running `git clone ...` you will need to set the proxies as follows:
+   - **Note**: you might get the error "fatal: Could not read from remote repository" - this can occur if you are using a Virtual Machine (VM). Resolve the problem by using the **HTTPS URL** instead of the **SSH URL** from the 'Clone or download' button. Before running `git clone ...` you will need to set the proxies as follows:
      - `git config --global http.proxy http://10.173.132.9:8080`
      - `git config --global https.proxy http://10.173.132.9:8080`
 
