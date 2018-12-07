@@ -3,14 +3,14 @@
 2. Fork the repositories **(1-2 minutes)**
 3. Create a local copy of the SDG repositories **(5 minutes)**
 4. Making changes to the repositories for your country **(10-20 minutes)**
-5. Install Ruby and Gems **(5-10 minutes)** - *REQUIRED ONCE*
-6. Install Linux Subsystem for Windows **(5 minutes)** - *REQUIRED ONCE*
-7. Install Ruby on Unbuntu  **(10 minutes)** - *REQUIRED ONCE*
+5. Install Ruby and Gems **(5-10 minutes)** - *IF NOT INSTALLED*
+6. Install Linux Subsystem for Windows **(5 minutes)** - *IF NOT INSTALLED*
+7. Install Ruby on Unbuntu  **(10 minutes)** - *IF NOT INSTALLED*
 8. Set up Travis - part 1: activate forked repositories **(5 minutes)**
 9. Set up Travis - part 2: generate deploy keys **(10-20 minutes)**
 10. Set up Travis - part 3: uploading deploy keys **(5-10 minutes)**
 11. Set up Travis - part 4: set up live/production site **(5-15 minutes)**
-12. `Stage`, `Commit`, and `Push` changes to Github **(5 minutes)**
+12. Stage, Commit, and Push changes to Github **(5 minutes)**
 
 _______________
 
@@ -32,7 +32,7 @@ To complete the Cloning of the UK National Reporting Platform you will need to i
 
 Make a fork of [ONSdigital/sdg-data](https://github.com/ONSdigital/sdg-data) (metadata / CSVs), [ONSdigital/sdg-indicators](https://github.com/ONSdigital/sdg-indicators) (layout scripts) and [ONSdigital/sdg-build](https://github.com/ONSdigital/sdg-build) (build scripts) by navigating to each repository, and selecting '**Fork**'.
 
-In GitHub, go to 'Settings' and update the GitHub Pages 'Source' for the three repositories
+In GitHub, go to the 'Settings' tab in the forked repo, and scroll down to the 'GitHub Pages' section. Update the 'Source' option for the three repositories as follows:
 - sdg-data: change 'Source' to gh-pages branch
 - sdg-indicators: change 'Source' to gh-pages branch
 - sdg-build: change 'Source' to master
@@ -43,8 +43,8 @@ Creating a local repository (a copy onto your PC) allows you to run scripts usin
 
    - Install [Git](https://git-scm.com/) (select the default editor 'Vim' and the 'Git Bash' terminal when prompted).
    - Open Git Bash (Search for 'Git' using the window key - it's often the 1st option)
-     - Edit, to your GitHub username, and run `git config --global user.name "Mona Lisa"`
-     - Edit, to your GitHub email, and run `git config --global user.email "email@example.com"`
+     - Run `git config --global user.name "XXXX"`, where XXXX is your GitHub username.
+     - Run `git config --global user.email "XXXX"` where XXXX is the email you used to set up your GitHub account.
      - Navigate to area on your PC you would like to save your repository using the `cd` command (e.g. `cd c\users\user`)
 
 To refer to a branch from your current filepath, you can use the cd ./ shortcut (e.g. `cd .\sdg-data` to update the file path to the 'sdg-data' folder in your current location). This is shorthand for typing the entire filepath.
@@ -54,14 +54,17 @@ To refer to a branch from your current filepath, you can use the cd ./ shortcut 
      - `git clone git@github.com:{#NAME}/sdg-build.git`
      - {#NAME} is your GitHub username
    - You can find these by opening each forked repo, clicking the green 'Clone or download' button, and copying the SSH URL. To paste into Git Bash, use **SHIFT + INSERT**.
-  
-### 4. Making changes to the repositories for your country **(10-20 minutes)**
+   - **Note**: you might get the error "fatal: Could not read from remote repository" - this can occur if you are using a Virtual Machine (VM). Resolve the problem by using the https:// URL instead of the SSH URL from the 'Clone or download' button. Before running `git clone ...` you will need to set the proxies as follows:
+     - `git config --global http.proxy http://10.173.132.9:8080`
+     - `git config --global https.proxy http://10.173.132.9:8080`
+
+## 4. Making changes to the repositories for your country **(10-20 minutes)**
 
 - If you haven't already, install Python through [Anaconda](https://www.anaconda.com/download/). Now using Python we can run scripts in Git Bash to reset data and metadata.
   - Ensure your working directory is in `sdg-data`
   - Run `cd ./scripts`
-  - Run `python3 ./reset_csvs.py`
-  - Run `python3 ./reset_metadata.py`
+  - Run `python3 ./reset_csvs.py` OR `python ./reset_csvs.py`
+  - Run `python3 ./reset_metadata.py` OR `python ./reset_csvs.py`
 
 If you have errors using the Git Bash method above, try running the same code in the Anaconda Prompt. If that doesn't work, simply run them manually (they are stored in the 'scripts' folder in sdg-data). Using 'Spyder' will detail any errors that occur in the console output. 
 
@@ -76,23 +79,23 @@ The `sdg-indicators` repository contains [`_config.yml`](https://github.com/ONSd
   - Jekyll_get_data > json:  https://{#NAME}.github.io/sdg-data/meta/schema.json
   - Org_name:  [COUNTRY]
   - Country > name:  [COUNTRY]
-  - Country > name:  [COUNTRY]
+  - Country > adjective:  [COUNTRY]
 - Clear the Google Analytics UA code ('ga_prod') in _config_prod.yml
-- Go to sdg-indicators ‘Settings’ and change the GitHub Pages ‘Source’ to ‘gh-pages’
+- Go to the sdg-indicators repo on GitHub, navigate to the ‘Settings’ tab and change the GitHub Pages ‘Source’ section to ‘gh-pages’
 
 **SDG-data**
-- Travis.yml: Install > Pip install: git+git://github.com/{#NAME}/sdg-build@${SDG_REF} (the SSH URL you cloned it with)
+- .travis.yml: Install > Pip install: git+git://github.com/{#NAME}/sdg-build@${SDG_REF} (the SSH / HTTPS URL you cloned it with in Step 3)
 
 **SDG-build**
-- Setup.py:  url= 'https://github.com/{#NAME}/sdg-build'
+- setup.py:  url= 'https://github.com/{#NAME}/sdg-build'
 
-- Other manual edits (optional)
-  - Change [footer.html](https://github.com/ONSdigital/sdg-indicators/blob/develop/_includes/footer.html)
-  - Change [favicons](https://github.com/ONSdigital/sdg-indicators/tree/develop/assets/img/favicons) to your country's flag
-  - Change the [development disclaimer](https://github.com/ONSdigital/sdg-indicators/blob/develop/_includes/components/dev-disclaimer.html)
-  - Various files in the [pages directory](https://github.com/ONSdigital/sdg-indicators/tree/develop/_pages) which fill additional pages using [markdown](https://guides.github.com/features/mastering-markdown/) (e.g. [Publications](https://onsdigital.github.io/sdg-indicators/publications/)) 
+**Other manual edits (optional)**
+  - Change footer in [sdg-indicators/_includes/footer.html](https://github.com/ONSdigital/sdg-indicators/blob/develop/_includes/footer.html)
+  - Change favicons to your country's flag in [sdg-indicators/assets/img/favicons](https://github.com/ONSdigital/sdg-indicators/tree/develop/assets/img/favicons) 
+  - Change the development disclaimer in [/sdg-indicators/_includes/components/dev-disclaimer.html](https://github.com/ONSdigital/sdg-indicators/blob/develop/_includes/components/dev-disclaimer.html)
+  - There are various files in the [_pages directory](https://github.com/ONSdigital/sdg-indicators/tree/develop/_pages) of sdg-indicators which you may wish to update using [markdown](https://guides.github.com/features/mastering-markdown/) (e.g. [Publications](https://onsdigital.github.io/sdg-indicators/publications/)) 
 
-### 5. Install [Ruby](https://rubyinstaller.org/) and Gems **(5-10 minutes)**
+## 5. Install [Ruby](https://rubyinstaller.org/) and Gems **(5-10 minutes)**
 
 If you already have Ruby installed, skip this step.
 
@@ -105,7 +108,7 @@ You must install **Ruby** to use the **Jekyll** [_gem_](http://guides.rubygems.o
 If a gem isn't recognised, try adding Ruby > bin to your Computer's [Environmental Variables](http://www.oxfordmathcenter.com/drupal7/node/13). You can check if a command or gem is recognised using --version.
 - For example, `git --version` will show the version of git currently being used by the Git Bash console
 
-### 6. Install Linux Subsystem for Windows **(5 minutes)**
+## 6. Install Linux Subsystem for Windows **(5 minutes)**
 
 If you already have Linux for Windows, skip this step.
 
@@ -116,7 +119,7 @@ If you already have Linux for Windows, skip this step.
   - Enter a UNIX username and password
   - These don’t have to match your Windows username and password, but will be used within the Linux environment
 
-### 7. Install Ruby on Unbuntu  **(10 minutes)**
+## 7. Install Ruby on Unbuntu  **(10 minutes)**
 
 If you already have Ruby on Ubuntu, skip this step.
 
@@ -125,7 +128,7 @@ If you already have Ruby on Ubuntu, skip this step.
 - Run `sudo apt-get update`
 - Run `sudo apt-get install build-essential ruby2.4 ruby2.4-dev`
 
-### 8. Set up [Travis](https://travis-ci.org/) - part 1: activate forked repositories **(5 minutes)**
+## 8. Set up [Travis](https://travis-ci.org/) - part 1: activate forked repositories **(5 minutes)**
 
 We use Travis as a continuous integration service to run tests on the code each time a change to the NRP is made and to ensure these tests successfully run.
 
@@ -135,7 +138,7 @@ We use Travis as a continuous integration service to run tests on the code each 
   - Enable Travis CI builds for your fork of the `sdg-indicators` and `sdg-data` repositories by clicking the toggle next to your forked repo. If you don't see them yet, click 'Sync with GitHub' and they should appear.
   - For `sdg-data` go to the the Travis settings and limit 'concurrent jobs' to `1`
 
-### 9. Set up [Travis](https://travis-ci.org/) - part 2: generate deploy keys **(10-20 minutes)**
+## 9. Set up [Travis](https://travis-ci.org/) - part 2: generate deploy keys **(10-20 minutes)**
 
 We use [SSH keys](https://help.ubuntu.com/community/SSH/OpenSSH/Keys), instead of passwords, to authenticate and securely transfer the website files from Travis back to GitHub, or to a production web server. You need to generate a separate deploy key pair for each deployment (preview/staging and live/production).
 
@@ -197,7 +200,7 @@ Finally, you must repeat this entire process from stage 1 for `sdg-indicators`, 
 
 The next step, encrypting the tar file, requires us to use the Linux Subsystem for Windows and Ubuntu (**Steps 6 + 7**).
 
-### 10. Set up [Travis](https://travis-ci.org/) - part 3: uploading deploy keys **(5-10 minutes)**
+## 10. Set up [Travis](https://travis-ci.org/) - part 3: uploading deploy keys **(5-10 minutes)**
 
 - In Unbuntu install Travis gem - `gem install travis` 
 - Run `travis login`, and enter your Github username and password
@@ -219,7 +222,7 @@ openssl aes-256-cbc -K $encrypted_XXXXXXXXXXXX_key -iv $encrypted_XXXXXXXXXXXX_i
 5. Check that `keys.tar.enc` is saved in scripts/deploy, and also copy a version to the repository root (e.g. sdg-data/).
 5. Repeat from Step 1, changing the directory to **sdg-indicators**
 
-### 11. Set up [Travis](https://travis-ci.org/) - part 4: set up live/production site **(5-15 minutes)**
+## 11. Set up [Travis](https://travis-ci.org/) - part 4: set up live/production site **(5-15 minutes)**
 
 1. Create two new repositories which will be used to host your live/production site. Go to Github, and create a new organisation with the name: **sustainabledevelopment-[Country]**.
 2. Next, create two [new repositories](https://help.github.com/articles/create-a-repo/), being sure to 'initialize this repository with a README file' when prompted...
@@ -242,7 +245,7 @@ Live/production repos use `deploy_key.pub`
 
 ***
 
-### 12. `Stage`, `Commit`, and `Push` changes to Github **(5 minutes)**
+## 12. Stage, Commit, and Push changes to Github **(5 minutes)**
 
 Remember you will need to `stage`, `commit` and `push` these changes to your remote branches on GitHub for others to view them. You will need to do this for both repositories.
 
