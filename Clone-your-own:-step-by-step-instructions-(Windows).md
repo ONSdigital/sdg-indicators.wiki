@@ -72,23 +72,23 @@ The `sdg-indicators` repository contains [`_config.yml`](https://github.com/ONSd
 
 **SDG-indicators**
 - _config.yml + _config_prod.yml
-  - title**:**  change UK to [COUNTRY]
-  - remotedatabaseurl**:**  https://{#NAME}.github.io/sdg-data
-  - Jekyll_get_data > json**:**  https://{#NAME}.github.io/sdg-data/meta/all.json
-  - Jekyll_get_data > json**:**  https://{#NAME}.github.io/sdg-data/headline/all.json
-  - Jekyll_get_data > json**:**  https://{#NAME}.github.io/sdg-data/meta/schema.json
-  - Org_name**:**  [COUNTRY]
-  - Country > name**:**  [COUNTRY]
-  - Country > adjective**:**  [COUNTRY]
+  - title:  change UK to [COUNTRY]
+  - remotedatabaseurl:  https://{#NAME}.github.io/sdg-data
+  - Jekyll_get_data > json:  https://{#NAME}.github.io/sdg-data/meta/all.json
+  - Jekyll_get_data > json:  https://{#NAME}.github.io/sdg-data/headline/all.json
+  - Jekyll_get_data > json:  https://{#NAME}.github.io/sdg-data/meta/schema.json
+  - Org_name:  [COUNTRY]
+  - Country > name:  [COUNTRY]
+  - Country > adjective:  [COUNTRY]
 - Clear the Google Analytics UA code ('ga_prod') in _config_prod.yml
 - Go to the sdg-indicators repo on GitHub, navigate to the ‘Settings’ tab and change the GitHub Pages ‘Source’ section to ‘gh-pages’
 
 **SDG-data**
-- .travis.yml**:** Install > Pip install: git+git://github.com/{#NAME}/sdg-build@${SDG_REF}
+- .travis.yml: Install > Pip install: git+git://github.com/{#NAME}/sdg-build@${SDG_REF}
 **Note: this is the SSH / HTTPS URL you cloned it with in Step 3
 
 **SDG-build**
-- setup.py**:**  url= 'https://github.com/{#NAME}/sdg-build'
+- setup.py:  url= 'https://github.com/{#NAME}/sdg-build'
 
 **Other manual edits (optional)**
   - Change footer in [sdg-indicators/_includes/footer.html](https://github.com/ONSdigital/sdg-indicators/blob/develop/_includes/footer.html)
