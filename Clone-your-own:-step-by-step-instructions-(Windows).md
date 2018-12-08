@@ -206,7 +206,7 @@ Enter same passphrase again:
 5. You need to add deploy_key_ds.pub to your GitHub account. Copy it using the Git Bash terminal:
 - `clip < [#PATH]/deploy_key_ds.pub` or just open the file in notepad and copy it manually
 Open Github 'Settings' for this repo (sdg-data/sdg-indicators) and go to 'SSH and GPG keys'.
-- Add a new SSH key, and then paste the key into the textbox. Be sure to 'Allow write access'. - If it says '**...RSA PRIVATE KEY**' then do not save it - you have copied the private key by mistake. Otherwise, save the SSH key as 'Deploy Key'. It will turn green once you start making changes through Travis.
+- Add a new SSH key, and then paste the key into the textbox. Be sure to 'Allow write access'. If it says '**...RSA PRIVATE KEY**' then do not save it - you have copied the private key by mistake. Otherwise, save the SSH key as 'Deploy Key'. It will turn green once you start making changes through Travis.
 
 6. When this has completed, repeat the process from stage 2, simply changing `deploy_key_ds` to `deploy_key`. you can save time by pressing the UP arrow on your keyboard to revisit previous commands.
 
@@ -230,17 +230,25 @@ The next step, encrypting the tar file, requires us to use the Linux Subsystem f
 - In Unbuntu install Travis gem - `gem install travis` 
 - Run `travis login`, and enter your Github username and password
 
+**Note**: For a VM, instead open Ubuntu and use...
+
+- `sudo gem install –http-proxy http://proxy.dsc.dmz:8080 travis`
+- `https_proxy=http://proxy.dsc.dmz:8080 travis login`
+
 ***
 
-To generate these keys, repeat these steps in your local clone of `sdg-indicators` and `sdg-data`:
+To generate these keys, repeat these steps in your local clone of `sdg-indicators` and `sdg-data`. Note that Ubuntu uses `cd /mnt/c/ ...` to define the file path:
 
 1. Change directory to the **sdg-data** scripts/deploy folder, and run `cd /mnt/c/Users/[User]/**sdg-data**/scripts/deploy`
-2. Run `travis encrypt-file keys.tar --add`. This will generate your encrypted key: 
+2. Run `travis encrypt-file keys.tar --add` (or for a VM, `https_proxy=http://proxy.dsc.dmz:8080 travis encrypt -file keys.tar --add`).
 
-```
-openssl aes-256-cbc -K $encrypted_XXXXXXXXXXXX_key -iv $encrypted_XXXXXXXXXXXX_iv -in keys.enc -out keys.tar -d
-```
-3. Copy the `_key` / `_iv` variable and replace the code in the following files...
+This will generate your encrypted key, and you will get an output which looks like this (where 'XXXXXXXXXXXX' is your unique key identifier code):
+
+*openssl aes-256-cbc -K $encrypted_XXXXXXXXXXXX_key -iv $encrypted_XXXXXXXXXXXX_iv -in keys.enc -out keys.tar -d*
+
+**Note**: If using a VM, you may have to navigate to config.yml or _travis.yml to find the unique key identifier code (it will have been added automatically).
+
+3. Copy the key identifier code (XXXXXXXXXXXX) and replace the code in the following files...
   - scripts/deploy/deploy_staging.sh
   - scripts/deploy/deploy.sh
 4. Run `rm keys.tar` to delete the unencrypted key !
@@ -272,7 +280,7 @@ Live/production repos use `deploy_key.pub`
 
 ## 12. Stage, Commit, and Push changes to Github **(5 minutes)**
 
-Remember you will need to `stage`, `commit` and `push` these changes to your remote branches on GitHub for others to view them. You will need to do this for both repositories.
+Remember you will need to `stage`, `commit` and `push` these changes to your remote branches on GitHub for others to view them. Do this for sdg-data, sdg-indicators, and sdg-build.
 
 - To stage your changes run one of the options below in Git Bash
   - `git status` - optional, but shows you the changes that have been made to that repo
