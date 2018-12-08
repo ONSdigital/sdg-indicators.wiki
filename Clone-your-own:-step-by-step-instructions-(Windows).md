@@ -20,6 +20,9 @@ _______________
 <b>Prerequisites</b>:  Windows 10 (64-bit)  
 
 To complete the Cloning of the UK National Reporting Platform you will need to install Git, Ruby, Python, Windows Subsystem for Linux, Ubuntu App, and Ruby for Linux. You will be prompted to install software as needed whilst progressing through the step-by-step guide below, which may aid understanding of its use, or, alternatively, these can all be installed before.
+
+**Note**: If you are using a Virtual Machine (VM), it is recommended to have Windows 10 / Windows Server 2019, in order to install the Linux Subsystem.
+
 </td>
 </tr>
 </table>
@@ -54,13 +57,13 @@ To refer to a branch from your current filepath, you can use the cd ./ shortcut 
      - `git clone git@github.com:{#NAME}/sdg-build.git`
      - {#NAME} is your GitHub username
    - You can find these by opening each forked repo, clicking the green 'Clone or download' button, and copying the SSH URL. To paste into Git Bash, use **SHIFT + INSERT**.
-   - **Note**: you might get the error "fatal: Could not read from remote repository" - this can occur if you are using a Virtual Machine (VM). Resolve the problem by using the **HTTPS URL** instead of the **SSH URL** from the 'Clone or download' button. Before running `git clone ...` you will need to set the proxies as follows:
+   - **Note**: you might get the error "fatal: Could not read from remote repository" - this can occur if you are using a VM. Resolve the problem by using the **HTTPS URL** instead of the **SSH URL** from the 'Clone or download' button. Before running `git clone ...` you will need to set the proxies as follows:
      - `git config --global http.proxy http://10.173.132.9:8080`
      - `git config --global https.proxy http://10.173.132.9:8080`
 
 ## 4. Making changes to the repositories for your country **(10-20 minutes)**
 
-- If you haven't already, install Python through [Anaconda](https://www.anaconda.com/download/). Now using Python we can run scripts in Git Bash to reset data and metadata.
+- If you haven't already, install Python through [Anaconda](https://www.anaconda.com/download/). Now using Python we can run scripts *in Git Bash* to reset data and metadata.
   - Ensure your working directory is in `sdg-data`
   - Run `cd ./scripts`
   - Run `python3 ./reset_csvs.py` OR `python ./reset_csvs.py`
@@ -100,18 +103,25 @@ The `sdg-indicators` repository contains [`_config.yml`](https://github.com/ONSd
 
 If you already have Ruby installed, skip this step.
 
-You must install **Ruby** to use the **Jekyll** [_gem_](http://guides.rubygems.org/what-is-a-gem/) which is a static site generator used for hosting the National Reporting Platform on GitHub. There will be two stages to the installation: Basic and MSYS2 (for MSYS2 installation, press Enter to select all options). Once Ruby is installed...
+You must install **Ruby** to use the **Jekyll** [_gem_](http://guides.rubygems.org/what-is-a-gem/) which is a static site generator used for hosting the National Reporting Platform on GitHub. There will be two stages to the installation: Basic and MSYS2 (for MSYS2 installation, press Enter to select all options). Once Ruby is installed, open the Ruby Command Prompt...
 
-- Change your working directory to your clone of sdg-indicators by running `cd [PATH]/sdg-indicators` (see **Step 3**)
+- Change your working directory in Git Bash to your clone of sdg-indicators by running `cd [PATH]/sdg-indicators` (see **Step 3**)
 - Run `gem install bundler`
 - Run `bundle install` - this will install [html proofer](https://github.com/gjtorikian/html-proofer) and [Jekyll](https://jekyllrb.com/) Gems for Ruby
+
+**Note**: If you're using a VM, or encountering errors, try these alternate instructions...
+
+- Run `gem install bundler`
+- Specify the proxy with `gem install --http-proxy http://proxy.dsc.dmz:8080 bundler`
+- Open [sdg-indicators/Gemfile](https://github.com/ONSDigital/sdg-indicators/blob/develop/Gemfile) and change the source https://rubygems.org to http://rubygems.org
+- Enter `http_proxy=http://proxy.dsc.dmz:8080 bundle install` in the Ruby Command Prompt
 
 If a gem isn't recognised, try adding Ruby > bin to your Computer's [Environmental Variables](http://www.oxfordmathcenter.com/drupal7/node/13). You can check if a command or gem is recognised using --version.
 - For example, `git --version` will show the version of git currently being used by the Git Bash console
 
 ## 6. Install Linux Subsystem for Windows **(5 minutes)**
 
-If you already have Linux for Windows, skip this step.
+If you already have Linux for Windows, skip this step. If you are using a VM, it is recommended to have Windows 10 / Windows Server 2019, in order to install the Linux Subsystem.
 
 - Go to Control Panel > Programs > Turn Windows Features On Or Off. Enable the “Windows Subsystem for Linux” option in the list, and then click the “OK” button.
   - Click “Restart now” when you’re prompted to restart your computer. The feature won’t work until you reboot.
@@ -120,14 +130,27 @@ If you already have Linux for Windows, skip this step.
   - Enter a UNIX username and password
   - These don’t have to match your Windows username and password, but will be used within the Linux environment
 
+**Note**: On a VM, you may not have access to the Windows Store unless you're using Windows 10. If this is the case, you can install Ubuntu [here](https://docs.microsoft.com/en-us/windows/wsl/install-manual).
+
 ## 7. Install Ruby on Unbuntu  **(10 minutes)**
 
 If you already have Ruby on Ubuntu, skip this step.
 
+- Open Ubuntu
 - Run `sudo apt-get install software-properties-common`
 - Run `sudo apt-add-repository ppa:brightbox/ruby-ng`
 - Run `sudo apt-get update`
 - Run `sudo apt-get install build-essential ruby2.4 ruby2.4-dev`
+
+**Note**: If you encounter errors or are using a VM, first set the Proxy and then add the repository using a slightly different command (sudo -E) to preserve the environment...
+
+- Open Ubuntu
+- Run `sudo apt-get install software-properties-common`
+- Run `export http_proxy=http://proxy.dsc.dmz:8080`
+- Run `export https_proxy=https://proxy.dsc.dmz:8080`
+- Run `sudo -E apt-add-repository ppa:brightbox/ruby-ng`
+- Run `sudo -E apt-get update`
+- Run `sudo -E apt-get install build-essential ruby2.4 ruby2.4-dev`
 
 ## 8. Set up [Travis](https://travis-ci.org/) - part 1: activate forked repositories **(5 minutes)**
 
@@ -182,7 +205,8 @@ Enter same passphrase again:
 ```
 5. You need to add deploy_key_ds.pub to your GitHub account. Copy it using the Git Bash terminal:
 - `clip < [#PATH]/deploy_key_ds.pub` or just open the file in notepad and copy it manually
-Open Github 'Settings' for this repo (sdg-data/sdg-indicators) and go to 'SSH and GPG keys'. Add a new SSH key, and then paste the key into the textbox. If it says '...RSA PRIVATE KEY' then do not save it - you have copied the private key by mistake. Otherwise, save the SSH key as 'Deploy Key'. It will turn green once you start making changes through Travis.
+Open Github 'Settings' for this repo (sdg-data/sdg-indicators) and go to 'SSH and GPG keys'.
+- Add a new SSH key, and then paste the key into the textbox. Be sure to 'Allow write access'. - If it says '**...RSA PRIVATE KEY**' then do not save it - you have copied the private key by mistake. Otherwise, save the SSH key as 'Deploy Key'. It will turn green once you start making changes through Travis.
 
 6. When this has completed, repeat the process from stage 2, simply changing `deploy_key_ds` to `deploy_key`. you can save time by pressing the UP arrow on your keyboard to revisit previous commands.
 
