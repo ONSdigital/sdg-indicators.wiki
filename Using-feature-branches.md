@@ -52,9 +52,6 @@ Once your feature is on the develop branch i.e. visible on the staging site, car
 
 ![](https://github.com/ONSdigital/sdg-indicators/blob/develop/public/image3.png)
 
-<a name="myfootnote4">4</a>. Testing changes to the feature branch
-
-image
 <a name="myfootnote4">4</a>. Merging the feature branch into the develop branch
 
 ![](https://github.com/ONSdigital/sdg-indicators/blob/develop/public/image5.png)
