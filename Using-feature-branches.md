@@ -40,8 +40,21 @@ Once you are happing that your new feature is fully working and not producing an
 Once your feature is on the develop branch i.e. visible on the staging site, carry out some final checks then push to the master branch (to live) as you usually would.
 
 ## Example
-<a name="myfootnote1">1</a>. image
-<a name="myfootnote2">2</a>. image
-<a name="myfootnote3">3</a>. image
-<a name="myfootnote4">4</a>. image
-<a name="myfootnote5">5</a>. image
+<a name="myfootnote1">1</a>. Creating a new feature branch
+ 
+![alt text ](https://github.com/ONSdigital/sdg-indicators/blob/develop/public/image1.png)
+
+<a name="myfootnote2">2</a>. Making changes to the feature branch 
+
+![](https://github.com/ONSdigital/sdg-indicators/blob/develop/public/image2.png)
+
+<a name="myfootnote3">3</a>. Viewing the built feature branch
+
+![](https://github.com/ONSdigital/sdg-indicators/blob/develop/public/image3.png)
+
+<a name="myfootnote4">4</a>. Testing changes to the feature branch
+
+image
+<a name="myfootnote5">5</a>. Merging the feature branch into the develop branch
+
+![](https://github.com/ONSdigital/sdg-indicators/blob/develop/public/image5.png)
