@@ -20,13 +20,13 @@ Whenever you want to make changes relating to this feature, make sure you're on 
 ### Viewing the built feature branch<sup>[3](#myfootnote3)</sup>
 Once you have made some changes to the feature branch, a new version of the NRP will be built [here](http://sdg.mango-solutions.com/) where you can view and test your changes
 
-### Testing changes to the feature branch<sup>[4](#myfootnote4)</sup>
+### Testing changes to the feature branch<sup>
 
 * If you have uploaded data make sure that it appearing as it should
 * If you have made changes to code test all aspects of the site that you expect to have changed
 * Use CTRL+SHIFT+I to inspect the web page to make sure no errors are being generated with the code
 
-### Merging the feature branch into the develop branch<sup>[5](#myfootnote5)</sup>
+### Merging the feature branch into the develop branch<sup>[4](#myfootnote4)</sup>
 Once you are happing that your new feature is fully working and not producing any errors, create a pull request to merge your feature branch to the develop branch:
 1. Go to the base of the repository and click ‘New pull request’
 2. Make sure that the base branch is set to ‘develop’ and the compare branch is set to your feature branch and click ‘Create pull request’
@@ -55,6 +55,6 @@ Once your feature is on the develop branch i.e. visible on the staging site, car
 <a name="myfootnote4">4</a>. Testing changes to the feature branch
 
 image
-<a name="myfootnote5">5</a>. Merging the feature branch into the develop branch
+<a name="myfootnote4">4</a>. Merging the feature branch into the develop branch
 
 ![](https://github.com/ONSdigital/sdg-indicators/blob/develop/public/image5.png)
