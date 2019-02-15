@@ -10,4 +10,4 @@ Multiple Languages | ❌ English only | ✅ English and Spanish
 High-contrast accessible version | ✅ Yes | ❌ No
 Describe multiple data sources | ✅ Yes | ❌ No
 Automated testing | ✅ Yes (csv format checking and [`html-proofer`](https://github.com/gjtorikian/html-proofer)) | ❌ No 
-Training materials | ✅ Available [here](https://github.com/datasciencecampus/sdg-indicators/wiki) | ✅ Available [here](https://sdg.data.gov/training/)
+Training materials | ✅ Available [here](https://github.com/datasciencecampus/sdg-indicators/wiki) | ✅ Available [here](https://sdg.data.gov/guidance/)
