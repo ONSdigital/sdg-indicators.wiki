@@ -14,7 +14,7 @@ In the past we have used Staging or 'Sandpit' sites to test features before push
 1. Go to the 'develop' branch of the repository that you wish to make changes to (usually sdg-data).
 2. Click the drop-down button as if you were going to change to a different branch, type the name of the branch you want to create and click 'Create branch: ...'. 
 
-**Note**: Don't use dots, spaces or uppercase characters - for example, '1.2.1 MAP' could be formatted '1-2-1-map'.
+**Note**: Don't use dots, spaces or uppercase - for example, '1.2.1 MAP' could be formatted '1-2-1-map'.
 
 ### Making changes to the feature branch<sup>[2](#myfootnote2)</sup>
 Make edits as usual, ensuring that you are on the correct feature branch (the selected branch can sometimes reset when you return to the root directory).
@@ -28,10 +28,10 @@ If you made this branch in the 'sdg-indicators' repository, a new version of the
 
 Edits made in 'sdg-data' (that includes any data and metadata changes) need to be staged in an 'sdg-indicators' branch. This can be achieved by creating a related deploy branch in 'sdg-indicators' (formatted '[sdg-data branch]-deploy'), and then pointing the four relevant '_config.yml' fields to your 'sdg-data' branch, as in the example below.
 
-remotedatabaseurl: `http://sdg.mango-solutions.com/data/[**sdg-data branch**]`
-jekyll_get_json/meta/json: `http://sdg.mango-solutions.com/data/[**sdg-data branch**]/meta/all.json`
-jekyll_get_json/headlines/json: `http://sdg.mango-solutions.com/data/[**sdg-data branch**]/headline/all.json`
-jekyll_get_json/schema/json: `http://sdg.mango-solutions.com/data/[**sdg-data branch**]/meta/schema.json`
+- remotedatabaseurl: `http://sdg.mango-solutions.com/data/[**sdg-data branch**]`
+- jekyll_get_json/meta/json: `http://sdg.mango-solutions.com/data/[**sdg-data branch**]/meta/all.json`
+- jekyll_get_json/headlines/json: `http://sdg.mango-solutions.com/data/[**sdg-data branch**]/headline/all.json`
+- jekyll_get_json/schema/json: `http://sdg.mango-solutions.com/data/[**sdg-data branch**]/meta/schema.json`
 
 * [Example pull request](https://github.com/ONSdigital/sdg-data/pull/607)
 
