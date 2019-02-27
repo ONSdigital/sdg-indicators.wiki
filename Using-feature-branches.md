@@ -6,7 +6,7 @@ In the past we have used Staging or 'Sandpit' sites to test features before push
 
 * All work relating to one feature is isolated from all other feature work and the main branch. This means that we don’t have to wait for all features being tested on the Staging site to be approved before we can push to Live.
 * When merging the feature branch into the develop branch (Staging site), commits can be 'squashed' before merging them, making the history of the develop branch cleaner and easier to follow.
-* Reduced time spend preparing, as the feature branches are much quicker to set up than a seperate 'Sandpit' repo.
+* Reduced time spent preparing, as the feature branches are much quicker to set up than a seperate 'Sandpit' repo.
 * Reduced chance of incorrect code/data being pushed to the Live site, as designated feature branches help testers to focus on very specific changes.
 
 ## How do you use a feature branch?
@@ -32,6 +32,8 @@ Edits made in 'sdg-data' (that includes any data and metadata changes) need to b
 - jekyll_get_json/meta/json: `http://sdg.mango-solutions.com/data/[**sdg-data branch**]/meta/all.json`
 - jekyll_get_json/headlines/json: `http://sdg.mango-solutions.com/data/[**sdg-data branch**]/headline/all.json`
 - jekyll_get_json/schema/json: `http://sdg.mango-solutions.com/data/[**sdg-data branch**]/meta/schema.json`
+
+**Note**: When you have merged the changes from the sdg-data feature branch into the sdg-data 'develop' branch (see 'Merging the feature branch into the develop branch'), this sdg-indicators deploy branch can be deleted. 
 
 * [Example pull request](https://github.com/ONSdigital/sdg-data/pull/607)
 
