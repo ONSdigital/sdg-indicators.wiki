@@ -48,8 +48,8 @@ Once you are happy that your new feature is fully working and not producing any 
 1. Go to the base of the repository and click ‘New pull request’.
 2. Make sure that the base branch is set to ‘develop’ and the compare branch is set to your feature branch and click ‘Create pull request’.
 3. Check that the Travis checks have passed and then wait for someone to review your pull request (please note that even though you can merge the pull request without approval, please try not to do so unless it is urgent). Once someone has approved your changes the 'Merge pull request' button will turn green.
-4. Instead of clicking ‘Merge pull request’, select ‘Squash and merge’ from the drop-down menu (using squash and merge means that all of the commits will come under ‘Test search (#2901)’ in the develop branch history).
-5. Once you have successfully merged and closed the feature branch to the develop branch, delete the feature branch.
+4. Instead of clicking ‘Merge pull request’, select ‘Squash and merge’ from the drop-down menu (using squash and merge means that all of the commits from the feature branch will come under a single commit in the develop branch history).
+5. Once you have successfully merged and squashed the feature branch to the develop branch, delete the feature branch.
 
 **Note**: Please don’t use squash and merge when pushing the develop branch to the master branch as we need to keep all of the history for that branch.
 
