@@ -19,6 +19,8 @@ In the past we have used Staging or 'Sandpit' sites to test features before push
 ### Making changes to the feature branch<sup>[2](#myfootnote2)</sup>
 Make edits as usual, ensuring that you are on the correct feature branch (the selected branch can sometimes reset when you return to the root directory).
 
+When committing changes, select `Commit directly to the ##### branch.`
+
 ### Viewing the built feature branch (sdg-indicators)<sup>[3](#myfootnote3)</sup>
 If you made this branch in the 'sdg-indicators' repository, a new version of the NRP will be built [here](http://sdg.mango-solutions.com/) where you can view your changes. If you made this branch in the 'sdg-data' repository, then there is an additional step.
 
