@@ -30,10 +30,10 @@ If you made this branch in the 'sdg-indicators' repository, a new version of the
 
 Edits made in 'sdg-data' (that includes any data and metadata changes) need to be staged in an 'sdg-indicators' branch. This can be achieved by creating a related deploy branch in 'sdg-indicators' (formatted '[sdg-data branch]-deploy'), and then pointing the four relevant '_config.yml' fields to your 'sdg-data' branch, as in the example below.
 
-- remotedatabaseurl: `http://sdg.mango-solutions.com/data/[**sdg-data branch**]`
-- jekyll_get_json/meta/json: `http://sdg.mango-solutions.com/data/[**sdg-data branch**]/meta/all.json`
-- jekyll_get_json/headlines/json: `http://sdg.mango-solutions.com/data/[**sdg-data branch**]/headline/all.json`
-- jekyll_get_json/schema/json: `http://sdg.mango-solutions.com/data/[**sdg-data branch**]/meta/schema.json`
+- remotedatabaseurl: `https://sdg.mango-solutions.com/data/[**sdg-data branch**]`
+- jekyll_get_json/meta/json: `https://sdg.mango-solutions.com/data/[**sdg-data branch**]/meta/all.json`
+- jekyll_get_json/headlines/json: `https://sdg.mango-solutions.com/data/[**sdg-data branch**]/headline/all.json`
+- jekyll_get_json/schema/json: `https://sdg.mango-solutions.com/data/[**sdg-data branch**]/meta/schema.json`
 
 **Note**: When you have merged the changes from the sdg-data feature branch into the sdg-data 'develop' branch (see 'Merging the feature branch into the develop branch'), this sdg-indicators deploy branch can be deleted. 
 
