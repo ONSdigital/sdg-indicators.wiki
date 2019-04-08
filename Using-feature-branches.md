@@ -35,6 +35,8 @@ Edits made in 'sdg-data' (that includes any data and metadata changes) need to b
 - jekyll_get_json/headlines/json: `https://sdg.mango-solutions.com/data/[**sdg-data branch**]/headline/all.json`
 - jekyll_get_json/schema/json: `https://sdg.mango-solutions.com/data/[**sdg-data branch**]/meta/schema.json`
 
+Every time you upload/change something in a sdg-data feature branch, the corresponding sdg-indicator feature branch will need to be rebuilt so that the changes can be viewed. You can do this by going to the sdg-indicators repo on Travis CI, finding the feature branch you're working on and clicking the last build - a 'Restart build' button will show on the top right corner of the build panel.
+
 **Note**: When you have merged the changes from the sdg-data feature branch into the sdg-data 'develop' branch (see 'Merging the feature branch into the develop branch'), this sdg-indicators deploy branch can be deleted. 
 
 * [Example pull request](https://github.com/ONSdigital/sdg-data/pull/607)
