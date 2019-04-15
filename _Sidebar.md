@@ -29,6 +29,8 @@
 
 [[Data Scenarios and Characteristics]]
 
+[[Mapping]]
+
 # Development
 [[Using feature branches]]
 
