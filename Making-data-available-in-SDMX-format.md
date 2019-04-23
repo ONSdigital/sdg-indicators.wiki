@@ -7,6 +7,9 @@ SDMX aims to standardise data and metadata exchange between international organi
 * Applications that take-in your data only have to be set up once (as data is always in same format)
 * Less error-prone as data doesn't have to be transformed or reformatted
 
+## The conversion process
+![Conversion process](https://github.com/ONSdigital/sdg-indicators/blob/develop/public/sdmx_conversion.PNG)
+
 ## Data preparation
 
 
