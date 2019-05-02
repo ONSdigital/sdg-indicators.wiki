@@ -10,6 +10,8 @@ SDMX aims to standardise data and metadata exchange between international organi
 ## The conversion process
 ![Conversion process](https://github.com/ONSdigital/sdg-indicators/blob/develop/public/sdmx_conversion.PNG)
 
+We are currently working on building these Python scripts in to [open-sdg](https://open-sdg.readthedocs.io/en/latest/).
+
 ## Data preparation
 There are a few steps to take when preparing your data so that it can be converted to SDMX-ML:
 
