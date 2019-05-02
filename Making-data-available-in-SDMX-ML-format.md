@@ -48,6 +48,10 @@ If your data doesn't already have these columns some work will need to be done t
 ### Custom disaggregations/breakdowns
 You may have some custom disaggregations e.g. Relationship status or unusual breakdowns e.g. 1.5 to 3 years old (under the Age disaggregation) that are not in the SDG-DSD. To edit the DSD we use [ILOSTAT's DSD Constructor](https://www.ilo.org/ilostat/tools/dsdConstructor/Install.htm) - this allows you to add concepts<sup>[1]</sup> and code lists<sup>[2]</sup>.
 
+To edit a DSD, open the DSD Constructor and click 'Edit DSD' in the toolbar. Then to edit a code list (to add extra breakdowns), double click on the dimension that you want to edit.
+
+We are currently waiting for further guidance from UNSD on how to add custom disaggregations to the SDG-DSD. Once this has been made available, we will link to the guidance here.
+
 1. **Concepts** are dimensions e.g. time, frequency, sex, age and other disaggregations and attributes e.g. observation status, unit of measure, unit multiplier, etc.
 2. Each concept has a **code list** e.g. the code list for the age concept is CL_AGE, which has things such as code T0T4, name: under 5 years old.
 
