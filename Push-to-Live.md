@@ -23,6 +23,7 @@ ________________________________________________________________________
 
 **If you only want to rebuild the site (not actually making any changes to sdg-indicators repository):**
 Go to [Travis-ci.org](https://travis-ci.org/ONSdigital/sdg-indicators) and find the sdg-indicators master branch. Click on `# ... passed` to view the latest build, then click 'Restart build'.
+
 Note: The repo is set up to rebuild automatically every evening (6pm), but this feature can be disabled by going to sdg-indicator [Settings](https://travis-ci.org/ONSdigital/sdg-indicators/settings), and turning off 'Build Pushed Branches'. Manual rebuilds will still succeed. 
 
 **If you have made changes to sdg-indicators and want to push those to the live site:**
