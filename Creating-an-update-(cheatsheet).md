@@ -69,6 +69,7 @@
 ~~strikethrough~~
 
 [Back to top](#contents)
+
 ## Lists
 1. First item of ordered list
 
@@ -89,10 +90,14 @@
 * Another unordered list item
 * Etc...
 
+[Back to top](#contents)
+
 ## Links
 \[link text](www.link-url.com)
 
 [link text](www.link-url.com)
+
+[Back to top](#contents)
 
 ## Tables
 \|Column 1|Column 2 (centred)|Column 3 (right-aligned)|
@@ -105,6 +110,8 @@
 |--------|:--------:|--------:|
 |test    |table     |      1   |
 
+[Back to top](#contents)
+
 ## Horizontal lines
 Some text
 
@@ -114,10 +121,14 @@ Some text
 
 ---
 
+[Back to top](#contents)
+
 # Font Awesome symbols
 <i class="fa fa-[SYMBOL-NAME]"></i>
 e.g. <i class="fa fa-envelope"></i>
 Lots of free symbols which can be found on the [Font Awesome website](https://fontawesome.com/icons?d=gallery)
+
+[Back to top](#contents)
 
 # Images
 ## Uploading an image
@@ -140,6 +151,9 @@ Example code with all attributes:
 
 `<img src="http://sdgdev-813006012.eu-west-1.elb.amazonaws.com/rdu_update/public/blogs/RDU_ONS_SDG.png" alt="RDU and ONS logo inside SDG logo" align="right" height="200px">`
 
+[Back to top](#contents)
+
 # Previewing your preview site
 To preview your preview site, go to:
 http://sdgdev-813006012.eu-west-1.elb.amazonaws.com/[BRANCH-NAME]
+[Back to top](#contents)
