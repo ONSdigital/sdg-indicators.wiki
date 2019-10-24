@@ -1,3 +1,35 @@
+# Contents
+- [Create a preview site](#createapreviewsite)
+- [Create a new post](#createanewpost)
+- [Markdown](#markdown)
+  - [Headings](#headings)
+  - [Emphasis](#emphasis)
+  - [Lists](#lists)
+  - [Links](#links)
+  - [Tables](#tables)
+- [Font Awesome symbols](#fontawesomesymbols)
+- [Images](#images)
+  - [Uploading an image](#uploadinganimage)
+  - [Adding an image to your update](#addinganimagetoyourupdate)
+- [Previewing your preview site](#previewingyourpreviewsite)
+
+# Create a preview site
+1. Go to [sdg-indicators](https://github.com/ONSdigital/sdg-indicators)
+2. Click the `Branch: develop` drop-down
+3. Create branch by typing in [BRANCH-NAME] and then clicking `Create branch: [BRANCH-NAME]`
+
+[Back to top](#contents)
+
+# Create a new post
+1. Make sure the drop down now says `Branch: [BRANCH-NAME]`
+2. Click on the `_posts` folder
+3. Click `Create new file`
+4. Name the file YY-MM-DD-[URL-TEXT].md e.g. 19-10-24-working-with-rdu.md
+5. Add content using the following guidance
+6. To save the file, scroll to bottom, make sure `Commit directly to the [BRANCH-NAME] branch.` is selected and click `Commit new file`
+
+[Back to top](#contents)
+
 # Markdown
 ## Headings
 
@@ -17,6 +49,8 @@
 #### heading 4
 ##### heading 5
 
+[Back to top](#contents)
+
 ## Emphasis
 \*italics*
 
@@ -34,6 +68,7 @@
 
 ~~strikethrough~~
 
+[Back to top](#contents)
 ## Lists
 1. First item of ordered list
 
@@ -53,3 +88,58 @@
 * Unordered list item
 * Another unordered list item
 * Etc...
+
+## Links
+\[link text](www.link-url.com)
+
+[link text](www.link-url.com)
+
+## Tables
+\|Column 1|Column 2 (centred)|Column 3 (right-aligned)|
+
+\|--------|:--------:|--------:| (use colons to align column text)
+
+\|test    |table     |      1   |
+
+|Column 1|Column 2 (centred)|Column 3 (right-aligned)|
+|--------|:--------:|--------:|
+|test    |table     |      1   |
+
+## Horizontal lines
+Some text
+
+\ ---
+
+Some text
+
+---
+
+# Font Awesome symbols
+<i class="fa fa-[SYMBOL-NAME]"></i>
+e.g. <i class="fa fa-envelope"></i>
+Lots of free symbols which can be found on the [Font Awesome website](https://fontawesome.com/icons?d=gallery)
+
+# Images
+## Uploading an image
+1. Go to [sdg-indicators](https://github.com/ONSdigital/sdg-indicators/)
+2. Select [BRANCH-NAME] from `Branch: develop` drop down
+3. Click the `public` folder.
+4. Click the `blog` folder.
+5. Upload the image by clicking `Upload files`
+
+## Adding an image to your update
+Use the following code to add an image to your update:
+`<img src="http://sdgdev-813006012.eu-west-1.elb.amazonaws.com/[BRANCH-NAME]/public/blogs/[IMAGE-NAME]">`
+
+A number of optional attributes can also be added:
+* alt - alternative text for screen readers (NOTE: This should always be used)
+* align - left, right or center
+* height
+
+Example code with all attributes:
+
+`<img src="http://sdgdev-813006012.eu-west-1.elb.amazonaws.com/rdu_update/public/blogs/RDU_ONS_SDG.png" alt="RDU and ONS logo inside SDG logo" align="right" height="200px">`
+
+# Previewing your preview site
+To preview your preview site, go to:
+http://sdgdev-813006012.eu-west-1.elb.amazonaws.com/[BRANCH-NAME]
