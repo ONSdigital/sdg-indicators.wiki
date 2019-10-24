@@ -14,6 +14,7 @@
 - [Previewing your preview site](#previewingyourpreviewsite)
 
 # Create a preview site
+
 1. Go to [sdg-indicators](https://github.com/ONSdigital/sdg-indicators)
 2. Click the `Branch: develop` drop-down
 3. Create branch by typing in [BRANCH-NAME] and then clicking `Create branch: [BRANCH-NAME]`
@@ -21,6 +22,7 @@
 [Back to top](#contents)
 
 # Create a new post
+
 1. Make sure the drop down now says `Branch: [BRANCH-NAME]`
 2. Click on the `_posts` folder
 3. Click `Create new file`
@@ -155,5 +157,7 @@ Example code with all attributes:
 
 # Previewing your preview site
 To preview your preview site, go to:
+
 http://sdgdev-813006012.eu-west-1.elb.amazonaws.com/[BRANCH-NAME]
+
 [Back to top](#contents)
