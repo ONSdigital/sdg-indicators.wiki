@@ -22,7 +22,7 @@ Make edits as usual, ensuring that you are on the correct feature branch (the se
 When committing changes, select `Commit directly to the ##### branch.`
 
 ### Viewing the built feature branch (sdg-indicators)<sup>[3](#myfootnote3)</sup>
-If you made this branch in the 'sdg-indicators' repository, a new version of the NRP will be built [here](http://sdg.mango-solutions.com/) where you can view your changes. If you made this branch in the 'sdg-data' repository, then there is an additional step.
+If you made this branch in the 'sdg-indicators' repository, a new version of the NRP will be built [here](http://sdgdev-813006012.eu-west-1.elb.amazonaws.com/) where you can view your changes. If you made this branch in the 'sdg-data' repository, then there is an additional step.
 
 * [Example pull request](https://github.com/ONSdigital/sdg-indicators/pull/2940)
 
@@ -30,12 +30,9 @@ If you made this branch in the 'sdg-indicators' repository, a new version of the
 
 Edits made in 'sdg-data' (that includes any data and metadata changes) need to be staged in an 'sdg-indicators' branch. This can be achieved by creating a related deploy branch in 'sdg-indicators' (formatted '[sdg-data branch]-deploy'), and then pointing the four relevant '_config.yml' fields to your 'sdg-data' branch, as in the example below.
 
-- remotedatabaseurl: `https://sdg.mango-solutions.com/data/[**sdg-data branch**]`
-- jekyll_get_json/meta/json: `https://sdg.mango-solutions.com/data/[**sdg-data branch**]/meta/all.json`
-- jekyll_get_json/headlines/json: `https://sdg.mango-solutions.com/data/[**sdg-data branch**]/headline/all.json`
-- jekyll_get_json/schema/json: `https://sdg.mango-solutions.com/data/[**sdg-data branch**]/meta/schema.json`
+- remote_data_prefix: `http://sdgdev-813006012.eu-west-1.elb.amazonaws.com/data/[**sdg-data branch**]`
 
-Every time you upload/change something in a sdg-data feature branch, the corresponding sdg-indicator feature branch will need to be rebuilt so that the changes can be viewed. You can do this by going to the sdg-indicators repo on Travis CI, finding the feature branch you're working on and clicking the last build - a 'Restart build' button will show on the top right corner of the build panel.
+Every time you upload/change something in a sdg-data feature branch, the corresponding sdg-indicator feature branch will need to be rebuilt so that the changes can be viewed. You can do this by going to the sdg-indicators repo on Github, checking out the feature branch you're working on and making a small change to force a rebuild. Usually just adding a blank line on README.md will do.
 
 **Note**: When you have merged the changes from the sdg-data feature branch into the sdg-data 'develop' branch (see 'Merging the feature branch into the develop branch'), this sdg-indicators deploy branch can be deleted. 
 
@@ -71,8 +68,14 @@ Once your feature is on the develop branch i.e. visible on the staging site, car
 
 <a name="myfootnote3">3</a>. Viewing the built feature branch
 
-![](https://github.com/ONSdigital/sdg-indicators/blob/develop/public/image3.png)
+![](https://imgur.com/RK6qxnY.png)
 
 <a name="myfootnote4">4</a>. Merging the feature branch into the develop branch
 
 ![](https://github.com/ONSdigital/sdg-indicators/blob/develop/public/image5.png)
+
+## Use Slack to track your branch builds
+
+If you are on the [SDG workspace](https://ons-sdgs.slack.com) on Slack, you can be notified when your branch build is ready by joining the `#feature-branch-deployment` channel. A message will be posted with the branch details, last commit, and a link to visit the branch.
+
+![](https://imgur.com/s5K5PwY.png)
