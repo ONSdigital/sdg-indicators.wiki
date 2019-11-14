@@ -7,6 +7,7 @@
   - [Lists](#lists)
   - [Links](#links)
   - [Tables](#tables)
+  - [Table of contents](#tableofcontents)
 - [Font Awesome symbols](#fontawesomesymbols)
 - [Images](#images)
   - [Uploading an image](#uploadinganimage)
@@ -28,7 +29,18 @@
 3. Click `Create new file`
 4. Name the file YY-MM-DD-[URL-TEXT].md e.g. 19-10-24-working-with-rdu.md
 5. Add content using the following guidance
-6. To save the file, scroll to bottom, make sure `Commit directly to the [BRANCH-NAME] branch.` is selected and click `Commit new file`
+6. Every file must contain the following:
+
+<pre>
+--- 
+layout: post
+title: Funded work
+author: SDGs team
+category: "Data partners"
+excerpt: 
+---
+</pre>
+7. To save the file, scroll to bottom, make sure `Commit directly to the [BRANCH-NAME] branch.` is selected and click `Commit new file`
 
 [Back to top](#contents)
 
@@ -114,6 +126,21 @@
 
 [Back to top](#contents)
 
+## Table of contents
+\[Item 1](#item1)
+
+\[Item 2](#item2)
+
+- [Item 1](#item1)
+- [Item 2](#item2)
+
+### Item 1
+### Item 2
+
+To create links to different parts of the document, add square brackets to the text you want to show as a link and then add (#[HEADING-NAME]) next to it as shown in the example above i.e. no caps or spaces
+
+[Back to top](#contents)
+
 ## Horizontal lines
 Some text
 
@@ -126,8 +153,10 @@ Some text
 [Back to top](#contents)
 
 # Font Awesome symbols
-<i class="fa fa-[SYMBOL-NAME]"></i>
-e.g. <i class="fa fa-envelope"></i>
+`<i class="fa fa-[SYMBOL-NAME]"></i>`
+
+e.g. `<i class="fa fa-envelope"></i>`
+
 Lots of free symbols which can be found on the [Font Awesome website](https://fontawesome.com/icons?d=gallery)
 
 [Back to top](#contents)
