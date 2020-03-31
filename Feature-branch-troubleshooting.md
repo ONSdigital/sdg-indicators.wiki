@@ -123,4 +123,4 @@ If you'd like to see logs for a specific service (for example the service which 
 sudo docker-compose logs -f site.buildbranch
 ```
 
-See [here](services) for a list of all the services
+See [a list of all the services](feature-branch-services)
